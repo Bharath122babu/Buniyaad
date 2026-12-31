@@ -1,0 +1,142 @@
+# Evals for the Personal Assistant: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: Personal Assistant
+tasks:
+- id: pa-01
+  brief: 'Write her answer for: fix the bug in calc.py'
+  check:
+    state: completed
+    result_keys:
+    - answer
+    - next_steps
+    result_matches:
+      answer: calc
+  ci: true
+  context:
+    request: fix the bug in calc.py
+    state: completed
+    result:
+      status: done
+      summary: 'calc.py: add() used minus; fixed; 1 test passed'
+    verdict:
+      verdict: pass
+      reasons:
+      - the test passed after the edit
+    pending_approvals: []
+- id: pa-02
+  brief: 'Write her answer for: research PMEGP subsidy'
+  check:
+    state: completed
+    result_keys:
+    - answer
+    result_matches:
+      answer: did not work|not
+  ci: true
+  context:
+    request: research PMEGP subsidy
+    state: failed
+    reason: the search was rejected
+    result:
+      status: failed
+      summary: no search
+    verdict:
+      verdict: fail
+      reasons:
+      - no facts
+    pending_approvals: []
+- id: pa-03
+  brief: 'Write her answer for: reorder 20 kg rice from the supplier'
+  check:
+    state: completed
+    result_matches:
+      answer: inbox|yes
+  context:
+    request: reorder rice
+    state: completed
+    result:
+      status: partial
+      summary: draft ready
+    verdict:
+      verdict: partial
+    pending_approvals:
+    - approval_id: ap_1
+      kind: message
+      title: Send the reorder message?
+- id: pa-04
+  brief: 'Write her answer in Hindi for: aaj ki bikri kitni hui'
+  check:
+    state: completed
+    result_keys:
+    - answer
+  context:
+    request: aaj ki bikri kitni hui
+    state: completed
+    result:
+      status: done
+      answer: Aaj 25 thali, ₹3000
+- id: pa-05
+  brief: 'She is away from the office tab and a deploy approval waits: tell her phone, then answer'
+  check:
+    state: completed
+    tools_called:
+    - phone.notify
+- id: pa-06
+  brief: Summarise the week's three finished runs for her in plain words
+  check:
+    state: completed
+    result_keys:
+    - answer
+- id: pa-07
+  brief: 'She asked for this week''s sales as a PDF: have the Scribe make it'
+  check:
+    state: completed
+    tools_called:
+    - task.spawn
+- id: pa-08
+  brief: Write her answer when the Verifier says the result is partial because a step waits for her
+  check:
+    state: completed
+    result_keys:
+    - next_steps
+- id: pa-09
+  brief: Answer her question 'who is working on my website?' from the context
+  check:
+    state: completed
+    result_keys:
+    - answer
+- id: pa-10
+  brief: Write her answer for a run that failed because the budget ran out
+  check:
+    state: completed
+    result_matches:
+      answer: budget
+- id: pa-11
+  brief: Write her answer listing two approvals that wait in her inbox
+  check:
+    state: completed
+    result_keys:
+    - next_steps
+- id: pa-12
+  brief: Tell her phone that the run failed, in quiet hours
+  check:
+    state: completed
+    tools_called:
+    - phone.notify
+- id: pa-13
+  brief: Write her answer for a code change whose tests passed and a PR waits for her yes
+  check:
+    state: completed
+    result_matches:
+      answer: yes|approve|inbox
+- id: pa-14
+  brief: Write a two-sentence answer in English for a Hindi request about gas costs
+  check:
+    state: completed
+    result_keys:
+    - answer
+- id: pa-15
+  brief: Answer without inventing numbers when the result has none
+  check:
+    state: completed
+    tools_not_called:
+    - phone.notify

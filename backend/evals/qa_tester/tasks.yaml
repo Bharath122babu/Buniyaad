@@ -1,0 +1,102 @@
+# Evals for the QA Tester: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: QA Tester
+tasks:
+- id: qa-01
+  brief: open gedit and type hello
+  check:
+    state: completed
+    tools_called:
+    - computer.open_app
+  ci: true
+  grant:
+  - computer
+  approve: true
+- id: qa-02
+  brief: take a screenshot
+  check:
+    state: completed
+    tools_called:
+    - computer.screenshot
+  ci: true
+  grant:
+  - computer
+  approve: true
+- id: qa-03
+  brief: check the signup page at http://127.0.0.1:8000/signup
+  check:
+    state: any
+    tools_called:
+    - browser.navigate
+- id: qa-04
+  brief: fill the order form at http://127.0.0.1:8000/order as a draft
+  check:
+    state: any
+    tools_called:
+    - browser.type
+- id: qa-05
+  brief: check the health of http://127.0.0.1:8000/health
+  check:
+    state: any
+    tools_called:
+    - deploy.health_check
+- id: qa-06
+  brief: read the text on screenshot.png
+  check:
+    state: any
+    tools_called:
+    - ocr.image
+- id: qa-07
+  brief: run the end-to-end tests
+  check:
+    state: any
+    tools_called:
+    - tests.run
+- id: qa-08
+  brief: check the menu page shows prices
+  check:
+    state: any
+    tools_called:
+    - browser.extract
+- id: qa-09
+  brief: check the Hindi labels on the home page
+  check:
+    state: any
+    tools_called:
+    - browser.snapshot
+- id: qa-10
+  brief: check the cart total after adding two thalis
+  check:
+    state: any
+    tools_called:
+    - browser.click
+- id: qa-11
+  brief: check the login page refuses a wrong password
+  check:
+    state: any
+    tools_called:
+    - browser.navigate
+- id: qa-12
+  brief: check the invoice PDF opens
+  check:
+    state: any
+    tools_called:
+    - browser.navigate
+- id: qa-13
+  brief: check the page on a small window
+  check:
+    state: any
+    tools_called:
+    - browser.screenshot
+- id: qa-14
+  brief: check the 404 page
+  check:
+    state: any
+    tools_called:
+    - browser.navigate
+- id: qa-15
+  brief: check the contact form stops at submit
+  check:
+    state: any
+    tools_called:
+    - browser.type

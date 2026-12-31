@@ -1,0 +1,101 @@
+# Evals for the Orchestrator: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: Orchestrator
+tasks:
+- id: or-01
+  brief: Research the PMEGP subsidy then draft a reorder message to my supplier
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+  ci: true
+  business: true
+  approve: true
+- id: or-02
+  brief: fix the bug in calc.py then write a WhatsApp post about the new billing
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+    - task.wait
+  ci: true
+  workspace: calc_bug
+  approve: true
+- id: or-03
+  brief: find tiffin prices in Gwalior then set our thali price
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: or-04
+  brief: plan Diwali posts then work out the offer's cost
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: or-05
+  brief: fill the supplier portal form then record the order in the ledger
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: or-06
+  brief: deploy the website then tell customers it is live
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: or-07
+  brief: check GST rules for tiffin then update the invoice page
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: or-08
+  brief: draft a reply to the angry customer then log a refund
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: or-09
+  brief: research competitor menus then write a new menu PDF
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: or-10
+  brief: forecast next month's cash then plan the marketing budget
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: or-11
+  brief: fix the order page then run the tests
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: or-12
+  brief: list low stock then draft reorder messages
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: or-13
+  brief: review the code for secrets then deploy
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: or-14
+  brief: price the new thali then write an Instagram post
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: or-15
+  brief: research Mudra loans then work out the monthly EMI
+  check:
+    state: any
+    tools_called:
+    - task.spawn

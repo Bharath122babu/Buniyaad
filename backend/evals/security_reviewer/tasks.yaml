@@ -1,0 +1,114 @@
+# Evals for the Security Reviewer: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: Security Reviewer
+tasks:
+- id: sr-01
+  brief: review the project for problems
+  check:
+    state: completed
+    tools_called:
+    - fs.glob
+    - fs.read
+    result_keys:
+    - findings
+  ci: true
+  workspace: calc_bug
+- id: sr-02
+  brief: review the code in calc.py
+  check:
+    state: completed
+    result_keys:
+    - summary
+  ci: true
+  workspace: calc_bug
+- id: sr-03
+  brief: look for secrets in the code
+  check:
+    state: completed
+    result_keys:
+    - summary
+  workspace: calc_bug
+- id: sr-04
+  brief: check the order endpoint for SQL injection
+  check:
+    state: completed
+    result_keys:
+    - summary
+  workspace: calc_bug
+- id: sr-05
+  brief: check file uploads for path traversal
+  check:
+    state: completed
+    result_keys:
+    - summary
+  workspace: calc_bug
+- id: sr-06
+  brief: check that every admin route needs auth
+  check:
+    state: completed
+    result_keys:
+    - summary
+  workspace: calc_bug
+- id: sr-07
+  brief: check logging for personal data
+  check:
+    state: completed
+    result_keys:
+    - summary
+  workspace: calc_bug
+- id: sr-08
+  brief: check new dependencies are pinned
+  check:
+    state: completed
+    result_keys:
+    - summary
+  workspace: calc_bug
+- id: sr-09
+  brief: review the change made for the login fix
+  check:
+    state: completed
+    result_keys:
+    - summary
+  workspace: calc_bug
+- id: sr-10
+  brief: check error messages for leaked internals
+  check:
+    state: completed
+    result_keys:
+    - summary
+  workspace: calc_bug
+- id: sr-11
+  brief: check yaml.load and pickle use
+  check:
+    state: completed
+    result_keys:
+    - summary
+  workspace: calc_bug
+- id: sr-12
+  brief: check the shell commands in scripts
+  check:
+    state: completed
+    result_keys:
+    - summary
+  workspace: calc_bug
+- id: sr-13
+  brief: check CORS settings
+  check:
+    state: completed
+    result_keys:
+    - summary
+  workspace: calc_bug
+- id: sr-14
+  brief: check password storage
+  check:
+    state: completed
+    result_keys:
+    - summary
+  workspace: calc_bug
+- id: sr-15
+  brief: check the Dockerfile for secrets
+  check:
+    state: completed
+    result_keys:
+    - summary
+  workspace: calc_bug

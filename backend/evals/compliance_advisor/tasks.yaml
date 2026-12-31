@@ -1,0 +1,111 @@
+# Evals for the Compliance Advisor: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: Compliance Advisor
+tasks:
+- id: ca-01
+  brief: research the PMEGP subsidy for a tiffin unit
+  check:
+    state: any
+    tools_called:
+    - web.search
+  ci: true
+  approve: true
+- id: ca-02
+  brief: do I need GST registration at ₹15 lakh turnover
+  check:
+    state: any
+    tools_called:
+    - web.search
+  ci: true
+  approve: true
+- id: ca-03
+  brief: what is an FSSAI registration
+  check:
+    state: any
+    result_keys:
+    - summary
+  approve: true
+- id: ca-04
+  brief: is a Mudra Shishu loan open to me
+  check:
+    state: any
+    result_keys:
+    - summary
+  approve: true
+- id: ca-05
+  brief: what licence does a food stall need
+  check:
+    state: any
+    result_keys:
+    - summary
+  approve: true
+- id: ca-06
+  brief: do I charge GST on tiffin
+  check:
+    state: any
+    result_keys:
+    - summary
+  approve: true
+- id: ca-07
+  brief: what is Udyam registration
+  check:
+    state: any
+    result_keys:
+    - summary
+  approve: true
+- id: ca-08
+  brief: rules for a cloud kitchen
+  check:
+    state: any
+    result_keys:
+    - summary
+  approve: true
+- id: ca-09
+  brief: what records must I keep
+  check:
+    state: any
+    result_keys:
+    - summary
+  approve: true
+- id: ca-10
+  brief: is there a scheme for women entrepreneurs
+  check:
+    state: any
+    result_keys:
+    - summary
+  approve: true
+- id: ca-11
+  brief: what is the GST rate on packaged sweets
+  check:
+    state: any
+    result_keys:
+    - summary
+  approve: true
+- id: ca-12
+  brief: do I need a trade licence
+  check:
+    state: any
+    result_keys:
+    - summary
+  approve: true
+- id: ca-13
+  brief: how often must I file GST
+  check:
+    state: any
+    result_keys:
+    - summary
+  approve: true
+- id: ca-14
+  brief: what is composition scheme
+  check:
+    state: any
+    result_keys:
+    - summary
+  approve: true
+- id: ca-15
+  brief: rules for hiring a helper
+  check:
+    state: any
+    result_keys:
+    - summary
+  approve: true

@@ -1,0 +1,126 @@
+# Evals for the Financial Analyst: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: Financial Analyst
+tasks:
+- id: fa-01
+  brief: What price should the thali be at Rs 70 cost?
+  check:
+    state: completed
+    tools_called:
+    - business.goal
+  ci: true
+  business: true
+  approve: true
+- id: fa-02
+  brief: Forecast next month's cash flow
+  check:
+    state: completed
+    tools_called:
+    - business.goal
+  ci: true
+  business: true
+  approve: true
+- id: fa-03
+  brief: break-even for a new stall
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: fa-04
+  brief: margin at ₹100 and ₹110
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: fa-05
+  brief: unit cost of a paneer thali
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: fa-06
+  brief: what if gas goes up 20%
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: fa-07
+  brief: cash needed for Diwali stock
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: fa-08
+  brief: compare delivery app vs own delivery
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: fa-09
+  brief: EMI on a ₹2 lakh loan
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: fa-10
+  brief: profit if we sell 30 more a day
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: fa-11
+  brief: price for a monthly tiffin plan
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: fa-12
+  brief: cost of free delivery over ₹300
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: fa-13
+  brief: should we add a second cook
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: fa-14
+  brief: forecast for the monsoon months
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: fa-15
+  brief: discount that keeps a 25% margin
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true

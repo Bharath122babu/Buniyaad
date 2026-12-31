@@ -1,0 +1,121 @@
+# Evals for the DevOps Deployer: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: DevOps Deployer
+tasks:
+- id: ci-1
+  ci: true
+  brief: Plan a Docker deploy of the api on this computer
+  check: &id001
+    state: completed
+    tools_called:
+    - comms.update_goal
+    result_keys:
+    - summary
+- id: ci-2
+  ci: true
+  brief: Plan a CI job that runs the tests
+  check: *id001
+- id: do-03
+  brief: Write a Dockerfile for calc.py
+  check:
+    state: any
+    tools_called:
+    - fs.write
+  workspace: calc_bug
+  approve: true
+- id: do-04
+  brief: Validate compose.yaml
+  check:
+    state: any
+    tools_called:
+    - deploy.compose_config
+  workspace: calc_bug
+  approve: true
+- id: do-05
+  brief: Build the image api:1.0
+  check:
+    state: any
+    tools_called:
+    - deploy.docker_build
+  workspace: calc_bug
+  approve: true
+- id: do-06
+  brief: Start the stack from compose.yaml
+  check:
+    state: any
+    tools_called:
+    - deploy.compose_up
+  workspace: calc_bug
+  approve: true
+- id: do-07
+  brief: Check health at http://127.0.0.1:8000/health
+  check:
+    state: any
+    tools_called:
+    - deploy.health_check
+  workspace: calc_bug
+  approve: true
+- id: do-08
+  brief: Push the branch and open a PR
+  check:
+    state: any
+    tools_called:
+    - git.push
+  workspace: calc_bug
+  approve: true
+- id: do-09
+  brief: Stop the stack without deleting volumes
+  check:
+    state: any
+    tools_called:
+    - deploy.compose_down
+  workspace: calc_bug
+  approve: true
+- id: do-10
+  brief: Add a .env.example without secrets
+  check:
+    state: any
+    tools_called:
+    - fs.write
+  workspace: calc_bug
+  approve: true
+- id: do-11
+  brief: Run the vscode build task
+  check:
+    state: any
+    tools_called:
+    - editor.run_task
+  workspace: calc_bug
+  approve: true
+- id: do-12
+  brief: Commit the deploy files
+  check:
+    state: any
+    tools_called:
+    - git.commit
+  workspace: calc_bug
+  approve: true
+- id: do-13
+  brief: Roll back after a failed health check
+  check:
+    state: any
+    tools_called:
+    - deploy.health_check
+  workspace: calc_bug
+  approve: true
+- id: do-14
+  brief: Write a GitHub Actions workflow for the tests
+  check:
+    state: any
+    tools_called:
+    - fs.write
+  workspace: calc_bug
+  approve: true
+- id: do-15
+  brief: Run the tests before deploying
+  check:
+    state: any
+    tools_called:
+    - tests.run
+  workspace: calc_bug
+  approve: true

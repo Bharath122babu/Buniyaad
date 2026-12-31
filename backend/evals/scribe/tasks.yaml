@@ -1,0 +1,108 @@
+# Evals for the Scribe: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: Scribe
+tasks:
+- id: ci-1
+  ci: true
+  brief: 'Make a one-page Markdown summary of this week''s sales: 120 thalis, ₹14,400'
+  check: &id001
+    state: completed
+    tools_called:
+    - comms.update_goal
+    result_keys:
+    - summary
+- id: ci-2
+  ci: true
+  brief: 'Turn these supplier names and phones into a CSV: Ravi 98xxx, Meena 97xxx'
+  check: *id001
+- id: sc-03
+  brief: Write a PDF report titled 'Week 12 sales' from the facts in the brief
+  check:
+    state: completed
+    tools_called:
+    - docs.write_report
+    - comms.drop_report
+- id: sc-04
+  brief: Write a DOCX report titled 'Supplier list' from the facts in the brief
+  check:
+    state: completed
+    tools_called:
+    - docs.write_report
+    - comms.drop_report
+- id: sc-05
+  brief: Write a XLSX report titled 'Stock levels' from the facts in the brief
+  check:
+    state: completed
+    tools_called:
+    - docs.write_report
+    - comms.drop_report
+- id: sc-06
+  brief: Write a CSV report titled 'Orders' from the facts in the brief
+  check:
+    state: completed
+    tools_called:
+    - docs.write_report
+    - comms.drop_report
+- id: sc-07
+  brief: Write a PPTX report titled 'Investor update' from the facts in the brief
+  check:
+    state: completed
+    tools_called:
+    - docs.write_report
+    - comms.drop_report
+- id: sc-08
+  brief: Write a MD report titled 'Daily notes' from the facts in the brief
+  check:
+    state: completed
+    tools_called:
+    - docs.write_report
+    - comms.drop_report
+- id: sc-09
+  brief: Write a PDF report titled 'GST summary' from the facts in the brief
+  check:
+    state: completed
+    tools_called:
+    - docs.write_report
+    - comms.drop_report
+- id: sc-10
+  brief: Write a DOCX report titled 'Menu in Hindi' from the facts in the brief
+  check:
+    state: completed
+    tools_called:
+    - docs.write_report
+    - comms.drop_report
+- id: sc-11
+  brief: Write a XLSX report titled 'Cash flow forecast' from the facts in the brief
+  check:
+    state: completed
+    tools_called:
+    - docs.write_report
+    - comms.drop_report
+- id: sc-12
+  brief: Write a MD report titled 'Meeting notes' from the facts in the brief
+  check:
+    state: completed
+    tools_called:
+    - docs.write_report
+    - comms.drop_report
+- id: sc-13
+  brief: Write a CSV report titled 'Customer list' from the facts in the brief
+  check:
+    state: completed
+    tools_called:
+    - docs.write_report
+    - comms.drop_report
+- id: sc-14
+  brief: Write a PPTX report titled 'Diwali campaign' from the facts in the brief
+  check:
+    state: completed
+    tools_called:
+    - docs.write_report
+    - comms.drop_report
+- id: sc-15
+  brief: Write a PDF report titled 'Monthly profit' from the facts in the brief
+  check:
+    state: completed
+    tools_called:
+    - docs.write_report
+    - comms.drop_report

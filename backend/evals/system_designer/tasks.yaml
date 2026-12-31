@@ -1,0 +1,98 @@
+# Evals for the System Designer: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: System Designer
+tasks:
+- id: sd-01
+  brief: Design order tracking for the tiffin app
+  check: &id001
+    state: completed
+    tools_called:
+    - comms.update_goal
+    result_keys:
+    - summary
+  ci: true
+  workspace: calc_bug
+- id: sd-02
+  brief: Design offline-first sync for the shop app
+  check: *id001
+  ci: true
+  workspace: calc_bug
+- id: sd-03
+  brief: Design a notification service for order updates
+  check:
+    state: completed
+    tools_called: &id002
+    - repo.map
+  workspace: calc_bug
+- id: sd-04
+  brief: Design how invoices are generated and stored
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: sd-05
+  brief: Design a loyalty points system
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: sd-06
+  brief: Design multi-shop support
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: sd-07
+  brief: Design the deploy layout for a small VPS
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: sd-08
+  brief: Design caching for the menu page
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: sd-09
+  brief: Design an audit log for price changes
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: sd-10
+  brief: Design a backup plan for the database
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: sd-11
+  brief: Design rate limiting for the public API
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: sd-12
+  brief: Design Hindi and English text for the app
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: sd-13
+  brief: Design a reports pipeline
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: sd-14
+  brief: Design how the app handles a lost connection
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: sd-15
+  brief: Design the data flow for daily sales entry
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug

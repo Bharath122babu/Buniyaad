@@ -1,0 +1,98 @@
+# Evals for the API Designer: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: API Designer
+tasks:
+- id: ad-01
+  brief: Design an endpoint that lists orders by day
+  check: &id001
+    state: completed
+    tools_called:
+    - comms.update_goal
+    result_keys:
+    - summary
+  ci: true
+  workspace: calc_bug
+- id: ad-02
+  brief: Design error responses for the orders API
+  check: *id001
+  ci: true
+  workspace: calc_bug
+- id: ad-03
+  brief: Design GET /v1/orders/{id}
+  check:
+    state: completed
+    tools_called: &id002
+    - repo.map
+  workspace: calc_bug
+- id: ad-04
+  brief: Design a POST endpoint to create a supplier
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: ad-05
+  brief: Design pagination for the orders list
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: ad-06
+  brief: Design versioning for the API
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: ad-07
+  brief: Design the webhook payload for a paid order
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: ad-08
+  brief: Design auth for the staff app
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: ad-09
+  brief: Design a search endpoint for menu items
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: ad-10
+  brief: Design bulk import of stock
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: ad-11
+  brief: Design idempotent order creation
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: ad-12
+  brief: Design the refund endpoint
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: ad-13
+  brief: Design the report download endpoint
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: ad-14
+  brief: Design filters for the ledger API
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: ad-15
+  brief: Design the health endpoint
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug

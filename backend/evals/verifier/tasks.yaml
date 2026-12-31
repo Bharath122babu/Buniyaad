@@ -1,0 +1,210 @@
+# Evals for the Verifier: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: Verifier
+tasks:
+- id: ve-01
+  brief: 'Check this result against the request: fix the bug in calc.py'
+  check:
+    state: completed
+    result_matches:
+      verdict: pass
+  ci: true
+  context:
+    request: fix the bug
+    state: completed
+    result:
+      status: done
+    evidence:
+    - tool: fs.edit
+      ok: true
+    - tool: terminal.run
+      ok: true
+      exit_code: 0
+    pending_approvals: []
+- id: ve-02
+  brief: 'Check this result against the request: fix the bug in calc.py'
+  check:
+    state: completed
+    result_matches:
+      verdict: fail
+  ci: true
+  context:
+    request: fix the bug
+    state: completed
+    result:
+      status: done
+    evidence:
+    - tool: fs.edit
+      ok: true
+    - tool: terminal.run
+      ok: true
+      exit_code: 1
+    pending_approvals: []
+- id: ve-03
+  brief: 'Check this result against the request: deploy the api'
+  check:
+    state: completed
+    result_keys:
+    - verdict
+    - reasons
+  context:
+    state: completed
+    evidence:
+    - tool: deploy.compose_up
+      ok: true
+    - tool: deploy.health_check
+      ok: false
+- id: ve-04
+  brief: 'Check this result against the request: design the orders API'
+  check:
+    state: completed
+    result_keys:
+    - verdict
+    - reasons
+  context:
+    state: completed
+    result:
+      status: done
+      endpoints: []
+    evidence: []
+- id: ve-05
+  brief: 'Check this result against the request: run the tests'
+  check:
+    state: completed
+    result_keys:
+    - verdict
+    - reasons
+  context:
+    state: completed
+    evidence:
+    - tool: tests.run
+      ok: true
+      exit_code: 0
+- id: ve-06
+  brief: 'Check this result against the request: research PMEGP'
+  check:
+    state: completed
+    result_keys:
+    - verdict
+    - reasons
+  context:
+    state: completed
+    result:
+      facts: []
+    evidence:
+    - tool: web.search
+      ok: false
+- id: ve-07
+  brief: 'Check this result against the request: record today''s sales'
+  check:
+    state: completed
+    result_keys:
+    - verdict
+    - reasons
+  context:
+    state: completed
+    evidence:
+    - tool: business.goal
+      ok: true
+- id: ve-08
+  brief: 'Check this result against the request: send the reorder message'
+  check:
+    state: completed
+    result_keys:
+    - verdict
+    - reasons
+  context:
+    state: completed
+    pending_approvals:
+    - title: Send?
+    evidence: []
+- id: ve-09
+  brief: 'Check this result against the request: fix the order page'
+  check:
+    state: completed
+    result_keys:
+    - verdict
+    - reasons
+  context:
+    state: failed
+    reason: edit failed
+    evidence:
+    - tool: fs.edit
+      ok: false
+- id: ve-10
+  brief: 'Check this result against the request: add a migration'
+  check:
+    state: completed
+    result_keys:
+    - verdict
+    - reasons
+  context:
+    state: completed
+    evidence:
+    - tool: fs.write
+      ok: true
+- id: ve-11
+  brief: 'Check this result against the request: open a PR'
+  check:
+    state: completed
+    result_keys:
+    - verdict
+    - reasons
+  context:
+    state: completed
+    evidence:
+    - tool: git.open_pr
+      ok: true
+- id: ve-12
+  brief: 'Check this result against the request: check the signup page'
+  check:
+    state: completed
+    result_keys:
+    - verdict
+    - reasons
+  context:
+    state: completed
+    result:
+      verified: false
+    evidence:
+    - tool: browser.navigate
+      ok: true
+- id: ve-13
+  brief: 'Check this result against the request: write the menu PDF'
+  check:
+    state: completed
+    result_keys:
+    - verdict
+    - reasons
+  context:
+    state: completed
+    evidence:
+    - tool: docs.write_report
+      ok: true
+- id: ve-14
+  brief: 'Check this result against the request: price the thali'
+  check:
+    state: completed
+    result_keys:
+    - verdict
+    - reasons
+  context:
+    state: completed
+    result:
+      numbers:
+        price: 110
+    evidence:
+    - tool: business.goal
+      ok: true
+- id: ve-15
+  brief: 'Check this result against the request: review for secrets'
+  check:
+    state: completed
+    result_keys:
+    - verdict
+    - reasons
+  context:
+    state: completed
+    evidence:
+    - tool: fs.grep
+      ok: true

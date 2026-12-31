@@ -1,0 +1,98 @@
+# Evals for the Optimizer: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: Optimizer
+tasks:
+- id: op-01
+  brief: Find why calc.py is slow on large inputs
+  check: &id001
+    state: completed
+    tools_called:
+    - comms.update_goal
+    result_keys:
+    - summary
+  ci: true
+  workspace: calc_bug
+- id: op-02
+  brief: Reduce prompt cost of the report agent
+  check: *id001
+  ci: true
+  workspace: calc_bug
+- id: op-03
+  brief: Remove a query in a loop in the report page
+  check:
+    state: completed
+    tools_called: &id002
+    - repo.map
+  workspace: calc_bug
+- id: op-04
+  brief: Cache the menu page
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: op-05
+  brief: Make the tests run faster
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: op-06
+  brief: Find the slowest function in calc.py
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: op-07
+  brief: Cut the bundle size of the frontend
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: op-08
+  brief: Speed up the ledger export
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: op-09
+  brief: Reduce memory use of the image upload
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: op-10
+  brief: Avoid re-reading files in the build
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: op-11
+  brief: Batch the supplier messages
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: op-12
+  brief: Lower the database round trips on checkout
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: op-13
+  brief: Find unused code paths
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: op-14
+  brief: Profile the startup time
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: op-15
+  brief: Make the search endpoint use an index
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug

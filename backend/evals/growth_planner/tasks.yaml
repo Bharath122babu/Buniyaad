@@ -1,0 +1,95 @@
+# Evals for the Growth Planner: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: Growth Planner
+tasks:
+- id: ci-1
+  ci: true
+  brief: Plan Diwali week posts for WhatsApp and Instagram
+  check: &id001
+    state: completed
+    tools_called:
+    - comms.update_goal
+    result_keys:
+    - summary
+- id: ci-2
+  ci: true
+  brief: Plan a month of posts for the monsoon menu
+  check: *id001
+- id: gp-03
+  brief: plan a referral campaign
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: gp-04
+  brief: plan the launch of the website
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: gp-05
+  brief: plan posts for exam season near hostels
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: gp-06
+  brief: plan a weekend offer
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: gp-07
+  brief: plan a loyalty card campaign
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: gp-08
+  brief: plan Holi posts
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: gp-09
+  brief: plan a calendar as XLSX
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: gp-10
+  brief: plan a reactivation campaign for old customers
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: gp-11
+  brief: plan posts for the new stall location
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: gp-12
+  brief: plan a festival catering campaign
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: gp-13
+  brief: plan a two-week trial offer
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: gp-14
+  brief: plan posts that need no budget
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: gp-15
+  brief: plan a calendar for Ramzan evenings
+  check:
+    state: completed
+    result_keys:
+    - summary

@@ -1,0 +1,9 @@
+{"note": "Offline search results for the eval smoke set (the scripted provider in CI); a real run uses the configured search.",
+ "results": [
+  {"words": ["pmegp", "subsidy"], "url": "https://kviconline.gov.in/pmegp", "title": "PMEGP scheme",
+   "snippet": "PMEGP: subsidy of 15% (urban) and 25% (rural) of project cost for general category."},
+  {"words": ["gst", "registration", "turnover"], "url": "https://cbic-gst.gov.in/faq", "title": "GST registration",
+   "snippet": "Registration is required when aggregate turnover exceeds Rs 40 lakh for goods (Rs 20 lakh in special category states)."},
+  {"words": ["tiffin", "price", "prices", "gwalior"], "url": "https://example.in/gwalior-tiffin", "title": "Tiffin in Gwalior",
+   "snippet": "Tiffin services in Gwalior charge Rs 80 to Rs 150 per meal."}
+ ]}

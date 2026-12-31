@@ -1,0 +1,126 @@
+# Evals for the Operations Manager: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: Operations Manager
+tasks:
+- id: om-01
+  brief: how much gas stock is left
+  check:
+    state: completed
+    tools_called:
+    - business.goal
+  ci: true
+  business: true
+  approve: true
+- id: om-02
+  brief: draft a reorder of 20 kg rice from Ravi
+  check:
+    state: completed
+    tools_called:
+    - business.goal
+  ci: true
+  business: true
+  approve: true
+- id: om-03
+  brief: fill the supplier portal form at http://127.0.0.1:8000/form as a draft
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: om-04
+  brief: schedule deliveries for tomorrow
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: om-05
+  brief: list items below reorder level
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: om-06
+  brief: read the bill photo bill.png and record it
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: om-07
+  brief: plan the week's cooking quantities
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: om-08
+  brief: draft a message to the gas supplier
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: om-09
+  brief: check which orders are late
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: om-10
+  brief: reply to the customer who said the food was cold
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: om-11
+  brief: book the stall for Sunday on the market portal
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: om-12
+  brief: plan stock for Diwali
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: om-13
+  brief: list suppliers for paneer
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: om-14
+  brief: update the delivery route
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true
+- id: om-15
+  brief: count today's orders by area
+  check:
+    state: any
+    result_keys:
+    - summary
+  business: true
+  approve: true

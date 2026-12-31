@@ -1,0 +1,95 @@
+# Evals for the Content Writer: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: Content Writer
+tasks:
+- id: ci-1
+  ci: true
+  brief: Write a WhatsApp message for the ₹120 thali
+  check: &id001
+    state: completed
+    tools_called:
+    - comms.update_goal
+    result_keys:
+    - summary
+- id: ci-2
+  ci: true
+  brief: Write an Instagram caption for Diwali sweets
+  check: *id001
+- id: cw-03
+  brief: write a Hindi SMS about free delivery over ₹300
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: cw-04
+  brief: write the menu description for paneer thali
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: cw-05
+  brief: write a polite price-rise notice
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: cw-06
+  brief: write a Google listing description
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: cw-07
+  brief: write a poster headline for the stall
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: cw-08
+  brief: write a thank-you message for regular customers
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: cw-09
+  brief: write an apology for a late delivery
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: cw-10
+  brief: write a referral offer message
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: cw-11
+  brief: write a Holi greeting with the offer
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: cw-12
+  brief: write a product sheet as DOCX
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: cw-13
+  brief: write three short ad lines
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: cw-14
+  brief: write a festival menu note
+  check:
+    state: completed
+    result_keys:
+    - summary
+- id: cw-15
+  brief: write a welcome message for new customers
+  check:
+    state: completed
+    result_keys:
+    - summary

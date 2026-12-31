@@ -1,0 +1,127 @@
+# Evals for the Engineering Lead: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: Engineering Lead
+tasks:
+- id: el-01
+  brief: calc.py has a bug; make test_calc.py pass
+  check:
+    state: completed
+    tools_called:
+    - task.spawn
+    - task.wait
+  ci: true
+  workspace: calc_bug
+  approve: true
+- id: el-02
+  brief: run the tests
+  check:
+    state: completed
+    tools_called:
+    - task.spawn
+  ci: true
+  workspace: calc_bug
+  approve: true
+- id: el-03
+  brief: add a subtract function to calc.py with a test
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+  workspace: calc_bug
+  approve: true
+- id: el-04
+  brief: review the project for security problems
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+  workspace: calc_bug
+  approve: true
+- id: el-05
+  brief: design an orders API for the tiffin app
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+  workspace: calc_bug
+  approve: true
+- id: el-06
+  brief: add a database table for suppliers with a migration
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+  workspace: calc_bug
+  approve: true
+- id: el-07
+  brief: make calc.py faster without changing behaviour
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+  workspace: calc_bug
+  approve: true
+- id: el-08
+  brief: write a Dockerfile and deploy locally
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+  workspace: calc_bug
+  approve: true
+- id: el-09
+  brief: add a page that shows today's orders
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+  workspace: calc_bug
+  approve: true
+- id: el-10
+  brief: test the signup page at http://127.0.0.1:8000/signup
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+  workspace: calc_bug
+  approve: true
+- id: el-11
+  brief: rename add to add_numbers everywhere
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+  workspace: calc_bug
+  approve: true
+- id: el-12
+  brief: add input validation to the order endpoint
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+  workspace: calc_bug
+  approve: true
+- id: el-13
+  brief: set up CI that runs the tests
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+  workspace: calc_bug
+  approve: true
+- id: el-14
+  brief: fix the failing test and open a PR
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+  workspace: calc_bug
+  approve: true
+- id: el-15
+  brief: split the work for an invoice feature into tickets
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+  workspace: calc_bug
+  approve: true

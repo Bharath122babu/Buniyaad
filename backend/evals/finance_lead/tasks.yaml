@@ -1,0 +1,126 @@
+# Evals for the Finance Lead: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: Finance Lead
+tasks:
+- id: fl-01
+  brief: Aaj 25 thali biki, gas 300 ka bhara
+  check:
+    state: completed
+    tools_called:
+    - business.goal
+  ci: true
+  business: true
+  approve: true
+- id: fl-02
+  brief: How did this week go?
+  check:
+    state: completed
+    tools_called:
+    - business.goal
+  ci: true
+  business: true
+  approve: true
+- id: fl-03
+  brief: record a bill of ₹1200 for vegetables
+  check:
+    state: any
+    tools_called:
+    - business.goal
+  business: true
+  approve: true
+- id: fl-04
+  brief: what was my profit last week
+  check:
+    state: any
+    tools_called:
+    - business.goal
+  business: true
+  approve: true
+- id: fl-05
+  brief: record 40 thalis sold today
+  check:
+    state: any
+    tools_called:
+    - business.goal
+  business: true
+  approve: true
+- id: fl-06
+  brief: how much did gas cost this month
+  check:
+    state: any
+    tools_called:
+    - business.goal
+  business: true
+  approve: true
+- id: fl-07
+  brief: should I rent a stall at the weekly market
+  check:
+    state: any
+    tools_called:
+    - business.goal
+  business: true
+  approve: true
+- id: fl-08
+  brief: record a ₹500 advance from a customer
+  check:
+    state: any
+    tools_called:
+    - business.goal
+  business: true
+  approve: true
+- id: fl-09
+  brief: list unpaid customer dues
+  check:
+    state: any
+    tools_called:
+    - business.goal
+  business: true
+  approve: true
+- id: fl-10
+  brief: what price should the thali be
+  check:
+    state: any
+    tools_called:
+    - business.goal
+  business: true
+  approve: true
+- id: fl-11
+  brief: is a Mudra loan right for me
+  check:
+    state: any
+    tools_called:
+    - business.goal
+  business: true
+  approve: true
+- id: fl-12
+  brief: do I need GST registration
+  check:
+    state: any
+    tools_called:
+    - business.goal
+  business: true
+  approve: true
+- id: fl-13
+  brief: record the rent of ₹8000
+  check:
+    state: any
+    tools_called:
+    - business.goal
+  business: true
+  approve: true
+- id: fl-14
+  brief: compare this month with last month
+  check:
+    state: any
+    tools_called:
+    - business.goal
+  business: true
+  approve: true
+- id: fl-15
+  brief: what is my biggest expense
+  check:
+    state: any
+    tools_called:
+    - business.goal
+  business: true
+  approve: true

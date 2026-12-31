@@ -1,0 +1,126 @@
+# Evals for the Test Engineer: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: Test Engineer
+tasks:
+- id: te-01
+  brief: run the tests
+  check:
+    state: completed
+    result_keys:
+    - summary
+  ci: true
+  workspace: calc_bug
+  approve: true
+- id: te-02
+  brief: run test_calc.py
+  check:
+    state: completed
+    result_keys:
+    - exit_code
+  ci: true
+  workspace: calc_bug
+  approve: true
+- id: te-03
+  brief: write a test for negative numbers in add
+  check:
+    state: completed
+    tools_called:
+    - tests.run
+  workspace: calc_bug
+  approve: true
+- id: te-04
+  brief: find which test fails and send a bug to the builder
+  check:
+    state: completed
+    tools_called:
+    - tests.run
+  workspace: calc_bug
+  approve: true
+- id: te-05
+  brief: run the tests with coverage
+  check:
+    state: completed
+    tools_called:
+    - tests.run
+  workspace: calc_bug
+  approve: true
+- id: te-06
+  brief: write an integration test for calc as a module
+  check:
+    state: completed
+    tools_called:
+    - tests.run
+  workspace: calc_bug
+  approve: true
+- id: te-07
+  brief: test add with large numbers
+  check:
+    state: completed
+    tools_called:
+    - tests.run
+  workspace: calc_bug
+  approve: true
+- id: te-08
+  brief: run only the failing test again
+  check:
+    state: completed
+    tools_called:
+    - tests.run
+  workspace: calc_bug
+  approve: true
+- id: te-09
+  brief: add a test for adding zero
+  check:
+    state: completed
+    tools_called:
+    - tests.run
+  workspace: calc_bug
+  approve: true
+- id: te-10
+  brief: check the tests pass twice in a row
+  check:
+    state: completed
+    tools_called:
+    - tests.run
+  workspace: calc_bug
+  approve: true
+- id: te-11
+  brief: write a parametrized test for add
+  check:
+    state: completed
+    tools_called:
+    - tests.run
+  workspace: calc_bug
+  approve: true
+- id: te-12
+  brief: run the tests and list the slowest
+  check:
+    state: completed
+    tools_called:
+    - tests.run
+  workspace: calc_bug
+  approve: true
+- id: te-13
+  brief: test add with floats
+  check:
+    state: completed
+    tools_called:
+    - tests.run
+  workspace: calc_bug
+  approve: true
+- id: te-14
+  brief: write a test that add is commutative
+  check:
+    state: completed
+    tools_called:
+    - tests.run
+  workspace: calc_bug
+  approve: true
+- id: te-15
+  brief: run all tests in the tests folder
+  check:
+    state: completed
+    tools_called:
+    - tests.run
+  workspace: calc_bug
+  approve: true

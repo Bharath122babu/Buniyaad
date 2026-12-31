@@ -1,0 +1,98 @@
+# Evals for the Data Designer: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: Data Designer
+tasks:
+- id: dd-01
+  brief: Store supplier phone numbers
+  check: &id001
+    state: completed
+    tools_called:
+    - comms.update_goal
+    result_keys:
+    - summary
+  ci: true
+  workspace: calc_bug
+- id: dd-02
+  brief: Speed up orders by day with an index
+  check: *id001
+  ci: true
+  workspace: calc_bug
+- id: dd-03
+  brief: Design a table for loyalty points
+  check:
+    state: completed
+    tools_called: &id002
+    - repo.map
+  workspace: calc_bug
+- id: dd-04
+  brief: Design a migration that renames amount to total
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: dd-05
+  brief: Design soft delete for menu items
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: dd-06
+  brief: Design the schema for invoices
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: dd-07
+  brief: Design the stock movements table
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: dd-08
+  brief: Design a customers table without personal data in logs
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: dd-09
+  brief: Design partitioning for a year of orders
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: dd-10
+  brief: Design the down migration for the suppliers table
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: dd-11
+  brief: Design a price history table
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: dd-12
+  brief: Design unique constraints for phone numbers
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: dd-13
+  brief: Design foreign keys for orders and items
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: dd-14
+  brief: Design the audit table
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug
+- id: dd-15
+  brief: Design a seed data set for tests
+  check:
+    state: completed
+    tools_called: *id002
+  workspace: calc_bug

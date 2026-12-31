@@ -1,0 +1,129 @@
+# Evals for the Backend Builder: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: Backend Builder
+tasks:
+- id: bb-01
+  brief: calc.py has a bug; make test_calc.py pass
+  check:
+    state: completed
+    tools_called:
+    - fs.edit
+    file_contains:
+      calc.py: return a + b
+  ci: true
+  workspace: calc_bug
+  approve: true
+- id: bb-02
+  brief: fix the add function in calc.py and run its test
+  check:
+    state: completed
+    tools_called:
+    - fs.read
+    - fs.edit
+  ci: true
+  workspace: calc_bug
+  approve: true
+- id: bb-03
+  brief: add a subtract function to calc.py (server work) with a test
+  check:
+    state: completed
+    tools_called:
+    - fs.edit
+  workspace: calc_bug
+  approve: true
+- id: bb-04
+  brief: rename add to add_numbers and update the test
+  check:
+    state: completed
+    tools_called:
+    - fs.edit
+  workspace: calc_bug
+  approve: true
+- id: bb-05
+  brief: add a docstring to every function in calc.py
+  check:
+    state: completed
+    tools_called:
+    - fs.edit
+  workspace: calc_bug
+  approve: true
+- id: bb-06
+  brief: add type hints to calc.py
+  check:
+    state: completed
+    tools_called:
+    - fs.edit
+  workspace: calc_bug
+  approve: true
+- id: bb-07
+  brief: make add() refuse strings with a clear error
+  check:
+    state: completed
+    tools_called:
+    - fs.edit
+  workspace: calc_bug
+  approve: true
+- id: bb-08
+  brief: add a multiply function and its test
+  check:
+    state: completed
+    tools_called:
+    - fs.edit
+  workspace: calc_bug
+  approve: true
+- id: bb-09
+  brief: fix the test name typo in test_calc.py
+  check:
+    state: completed
+    tools_called:
+    - fs.edit
+  workspace: calc_bug
+  approve: true
+- id: bb-10
+  brief: add a divide function that refuses zero
+  check:
+    state: completed
+    tools_called:
+    - fs.edit
+  workspace: calc_bug
+  approve: true
+- id: bb-11
+  brief: split calc.py into two modules keeping the tests green
+  check:
+    state: completed
+    tools_called:
+    - fs.edit
+  workspace: calc_bug
+  approve: true
+- id: bb-12
+  brief: add logging to calc.py without printing
+  check:
+    state: completed
+    tools_called:
+    - fs.edit
+  workspace: calc_bug
+  approve: true
+- id: bb-13
+  brief: add a CLI entry to calc.py
+  check:
+    state: completed
+    tools_called:
+    - fs.edit
+  workspace: calc_bug
+  approve: true
+- id: bb-14
+  brief: make calc.py work with decimals
+  check:
+    state: completed
+    tools_called:
+    - fs.edit
+  workspace: calc_bug
+  approve: true
+- id: bb-15
+  brief: add a test for negative numbers
+  check:
+    state: completed
+    tools_called:
+    - fs.edit
+  workspace: calc_bug
+  approve: true

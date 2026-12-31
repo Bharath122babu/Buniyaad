@@ -1,0 +1,96 @@
+# Evals for the Marketing Lead: 15 tasks, each with a machine-checkable pass check (ff/evals/harness.py).
+# Tasks marked ci run offline against the scripted provider in CI; the rest need a model endpoint.
+agent: Marketing Lead
+tasks:
+- id: ml-01
+  brief: write a WhatsApp offer for the new thali
+  check:
+    state: completed
+    tools_called:
+    - task.spawn
+  ci: true
+- id: ml-02
+  brief: plan the Diwali campaign calendar
+  check:
+    state: completed
+    tools_called:
+    - task.spawn
+  ci: true
+- id: ml-03
+  brief: research tiffin prices in Gwalior and draft an offer
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: ml-04
+  brief: find competitors near the bus stand
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: ml-05
+  brief: write an Instagram post for Holi
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: ml-06
+  brief: plan a month of posts
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: ml-07
+  brief: write the menu description in Hindi
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: ml-08
+  brief: research what customers say about tiffin services
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: ml-09
+  brief: draft an SMS for regular customers
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: ml-10
+  brief: plan a launch for the new website
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: ml-11
+  brief: write a Google listing description
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: ml-12
+  brief: research festival dates for the next quarter
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: ml-13
+  brief: draft a referral offer
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: ml-14
+  brief: plan posts for the monsoon menu
+  check:
+    state: any
+    tools_called:
+    - task.spawn
+- id: ml-15
+  brief: write a poster text
+  check:
+    state: any
+    tools_called:
+    - task.spawn

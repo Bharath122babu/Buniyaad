@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="386" viewBox="0 0 1200 386" role="img" aria-labelledby="title desc">
+<title id="title">Buniyaad • From the first idea to the last payment</title>
+<desc id="desc">A founder's idea flows through four stations. Plan an offer, take orders, reconcile cash and test the next change.</desc>
+<defs>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#50838b" opacity=".32"/></pattern>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1829"/><stop offset="1" stop-color="#093d40"/></linearGradient>
+<style>
+text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#f7f7e8}
+.tag{font-size:14px;font-weight:bold;letter-spacing:3px;fill:#acf3cf}
+.n{font-size:16px;fill:#7de1cd;font-weight:bold}.h{font-size:24px;font-weight:700}.p{font-size:16px;fill:#c1d3d4}
+.flow{stroke-dasharray:9 15;animation:flow 1.5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-48}}
+.pulse{transform-origin:1068px 86px;animation:wave 3s ease-in-out infinite}
+@keyframes wave{0%,100%{opacity:.25;transform:scale(.88)}50%{opacity:1;transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.flow,.pulse{animation:none}}
+</style></defs>
+<rect width="1200" height="386" fill="url(#bg)" rx="26"/><rect width="1200" height="386" fill="url(#grid)" rx="26"/>
+<text x="54" y="48" class="tag">GHCI 27　/　FOUNDER’S EDGE</text>
+<text x="49" y="137" font-size="86" font-weight="800" letter-spacing="-4">Buniyaad<tspan fill="#ffd373">.</tspan></text>
+<text x="55" y="179" font-size="24">From the first idea to the last payment.</text>
+<g fill="none" stroke="#90e4cd"><circle cx="1068" cy="86" r="61" class="pulse"/><circle cx="1068" cy="86" r="44" opacity=".5"/></g>
+<path d="m1038 90 30-17 30 17-30 17z" fill="#60c7b2"/><path d="m1038 77 30-17 30 17-30 17z" fill="#ffd373"/>
+<path d="M54 279H1150" stroke="#82e7cb" stroke-width="3" class="flow"/>
+<g fill="#112e3e" stroke="#426266"><rect x="52" y="214" width="244" height="130" rx="16"/><rect x="335" y="214" width="244" height="130" rx="16"/><rect x="618" y="214" width="244" height="130" rx="16"/><rect x="901" y="214" width="244" height="130" rx="16"/></g>
+<g class="n"><text x="74" y="245" class="n">01　/　START</text><text x="357" y="245" class="n">02　/　SELL</text><text x="640" y="245" class="n">03　/　RUN</text><text x="923" y="245" class="n">04　/　LEARN</text></g>
+<g class="h"><text x="74" y="282">One lunch plate</text><text x="357" y="282">28 plates sold</text><text x="640" y="282">₹1,680 received</text><text x="923" y="282">14 of 30 daily</text></g>
+<text x="74" y="316" class="p">₹60 each · pickup</text><text x="357" y="316" class="p">Two simulated shifts</text><text x="640" y="316" class="p">₹0 outstanding at close</text><text x="923" y="316" class="p">Test a smaller batch</text>
+</svg>

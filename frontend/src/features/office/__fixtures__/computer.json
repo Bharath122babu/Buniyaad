@@ -1,0 +1,1704 @@
+{
+ "run": {
+  "run_id": "run_85e918f712620bb7",
+  "text": "/computer open a terminal and type hello",
+  "status": "completed",
+  "pod": "engineering",
+  "created_at": "2026-12-29T18:51:35.635832Z",
+  "finished_at": "2026-12-29T18:51:37.982888Z",
+  "route": [
+   {
+    "level": "L0",
+    "decision": "engineering",
+    "detail": {
+     "text": "/computer open a terminal and type hello",
+     "rule": "slash command",
+     "command": "/computer"
+    }
+   },
+   {
+    "level": "L3",
+    "decision": "QA Tester",
+    "detail": {
+     "pod": "engineering",
+     "candidates": [
+      {
+       "agent": "QA Tester",
+       "score": 13.0,
+       "covers": 1.0,
+       "lead": true,
+       "devices_free": true
+      },
+      {
+       "agent": "Screen reader",
+       "score": 11.0,
+       "covers": 1.0,
+       "lead": false,
+       "devices_free": true
+      }
+     ],
+     "rule": "coverage x10 + lead 2 + free devices 1"
+    }
+   },
+   {
+    "level": "L4",
+    "decision": "vision",
+    "detail": {
+     "agent": "QA Tester",
+     "rule": "the agent's own tier"
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "task_id": "t_e9601038aca63c7a",
+    "parent_id": null,
+    "agent": "Conductor",
+    "pod": null,
+    "state": "completed",
+    "brief": "/computer open a terminal and type hello",
+    "result": {
+     "answer": "Did: open xterm, type hello (dry run: nothing real was touched). Active window: xterm."
+    },
+    "budget": {
+     "tokens": 400000,
+     "tool_calls": 300
+    },
+    "spent": {
+     "tokens": 33376,
+     "tool_calls": 7
+    },
+    "model_tier": "small"
+   },
+   {
+    "task_id": "t_ff97708a1b541b6e",
+    "parent_id": "t_e9601038aca63c7a",
+    "agent": "QA Tester",
+    "pod": "engineering",
+    "state": "completed",
+    "brief": "open a terminal and type hello",
+    "result": {
+     "status": "done",
+     "verified": true,
+     "evidence": [
+      "mode dry_run",
+      "active window 'xterm'",
+      "the screen changed after typing"
+     ],
+     "steps": 7,
+     "summary": "Did: open xterm, type hello (dry run: nothing real was touched). Active window: xterm."
+    },
+    "budget": {
+     "tokens": 200000,
+     "tool_calls": 210
+    },
+    "spent": {
+     "tokens": 29455,
+     "tool_calls": 7
+    },
+    "model_tier": "vision"
+   },
+   {
+    "task_id": "t_766205c9963df18b",
+    "parent_id": "t_e9601038aca63c7a",
+    "agent": "Verifier",
+    "pod": "engineering",
+    "state": "completed",
+    "brief": "Check this result against the request: /computer open a terminal and type hello",
+    "result": {
+     "verdict": "pass",
+     "reasons": [
+      "computer.click ok",
+      "computer.type ok",
+      "computer.key ok",
+      "computer.screenshot ok"
+     ],
+     "missing": []
+    },
+    "budget": {
+     "tokens": 40000,
+     "tool_calls": 87
+    },
+    "spent": {
+     "tokens": 2133,
+     "tool_calls": 0
+    },
+    "model_tier": "cheap"
+   },
+   {
+    "task_id": "t_eb2e6c0c93f22982",
+    "parent_id": "t_e9601038aca63c7a",
+    "agent": "Personal Assistant",
+    "pod": "front",
+    "state": "completed",
+    "brief": "Write her answer for: /computer open a terminal and type hello",
+    "result": {
+     "answer": "Did: open xterm, type hello (dry run: nothing real was touched). Active window: xterm.",
+     "next_steps": []
+    },
+    "budget": {
+     "tokens": 30000,
+     "tool_calls": 146
+    },
+    "spent": {
+     "tokens": 1788,
+     "tool_calls": 0
+    },
+    "model_tier": "cheap"
+   }
+  ],
+  "answer": "Did: open xterm, type hello (dry run: nothing real was touched). Active window: xterm.",
+  "error": null,
+  "approvals": [
+   "ap_943357be7d45a3ff",
+   "ap_52733467db412005"
+  ]
+ },
+ "events": [
+  {
+   "seq": 1,
+   "at": "2026-12-29T18:51:35.634932Z",
+   "kind": "task_created",
+   "task_id": "t_e9601038aca63c7a",
+   "agent": "Conductor",
+   "cause_seq": null,
+   "data": {
+    "parent_id": null,
+    "birth": 7,
+    "depth": 0,
+    "budget": {
+     "tokens": 400000,
+     "cost_micros": 5000000,
+     "wall_seconds": 3600.0,
+     "tool_calls": 300
+    }
+   }
+  },
+  {
+   "seq": 2,
+   "at": "2026-12-29T18:51:35.641240Z",
+   "kind": "task_state",
+   "task_id": "t_e9601038aca63c7a",
+   "agent": "Conductor",
+   "cause_seq": null,
+   "data": {
+    "from": "submitted",
+    "to": "working",
+    "reason": null
+   }
+  },
+  {
+   "seq": 3,
+   "at": "2026-12-29T18:51:35.642709Z",
+   "kind": "task_started",
+   "task_id": "t_e9601038aca63c7a",
+   "agent": "Conductor",
+   "cause_seq": null,
+   "data": {
+    "agent": "Conductor",
+    "request": "/computer open a terminal and type hello"
+   }
+  },
+  {
+   "seq": 4,
+   "at": "2026-12-29T18:51:35.645731Z",
+   "kind": "routed",
+   "task_id": null,
+   "agent": null,
+   "cause_seq": null,
+   "data": {
+    "level": "L0",
+    "decision": "engineering",
+    "detail": {
+     "text": "/computer open a terminal and type hello",
+     "rule": "slash command",
+     "command": "/computer"
+    }
+   }
+  },
+  {
+   "seq": 5,
+   "at": "2026-12-29T18:51:35.649146Z",
+   "kind": "routed",
+   "task_id": null,
+   "agent": null,
+   "cause_seq": null,
+   "data": {
+    "level": "L3",
+    "decision": "QA Tester",
+    "detail": {
+     "pod": "engineering",
+     "candidates": [
+      {
+       "agent": "QA Tester",
+       "score": 13.0,
+       "covers": 1.0,
+       "lead": true,
+       "devices_free": true
+      },
+      {
+       "agent": "Screen reader",
+       "score": 11.0,
+       "covers": 1.0,
+       "lead": false,
+       "devices_free": true
+      }
+     ],
+     "rule": "coverage x10 + lead 2 + free devices 1"
+    }
+   }
+  },
+  {
+   "seq": 6,
+   "at": "2026-12-29T18:51:35.651361Z",
+   "kind": "routed",
+   "task_id": null,
+   "agent": null,
+   "cause_seq": null,
+   "data": {
+    "level": "L4",
+    "decision": "vision",
+    "detail": {
+     "agent": "QA Tester",
+     "rule": "the agent's own tier"
+    }
+   }
+  },
+  {
+   "seq": 7,
+   "at": "2026-12-29T18:51:35.656061Z",
+   "kind": "task_created",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "parent_id": "t_e9601038aca63c7a",
+    "birth": 8,
+    "depth": 1,
+    "budget": {
+     "tokens": 200000,
+     "cost_micros": 3500000,
+     "wall_seconds": 2520.0,
+     "tool_calls": 210
+    }
+   }
+  },
+  {
+   "seq": 8,
+   "at": "2026-12-29T18:51:35.657773Z",
+   "kind": "delegated",
+   "task_id": "t_e9601038aca63c7a",
+   "agent": "Conductor",
+   "cause_seq": null,
+   "data": {
+    "child": "t_ff97708a1b541b6e",
+    "agent": "QA Tester",
+    "tier": "vision",
+    "objective": "open a terminal and type hello",
+    "budget": {
+     "tokens": 200000,
+     "cost_micros": 3500000,
+     "wall_seconds": 2520.0,
+     "tool_calls": 210
+    },
+    "tools": "all of its own"
+   }
+  },
+  {
+   "seq": 9,
+   "at": "2026-12-29T18:51:35.663861Z",
+   "kind": "task_state",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "from": "submitted",
+    "to": "working",
+    "reason": null
+   }
+  },
+  {
+   "seq": 10,
+   "at": "2026-12-29T18:51:35.665542Z",
+   "kind": "task_started",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "agent": "QA Tester",
+    "tier": "vision",
+    "tools": [
+     "computer.screenshot",
+     "computer.zoom",
+     "computer.cursor",
+     "computer.elements",
+     "computer.click",
+     "computer.drag",
+     "computer.move",
+     "computer.scroll",
+     "computer.type",
+     "computer.key",
+     "computer.hold_key",
+     "computer.wait",
+     "computer.open_app",
+     "terminal.list",
+     "terminal.open",
+     "terminal.run",
+     "terminal.read",
+     "task.spawn",
+     "task.wait",
+     "board.read"
+    ],
+    "brief": {
+     "objective": "open a terminal and type hello",
+     "output_format": "one JSON object as your role describes",
+     "boundaries": "stay within the computer pod's work; everything that leaves this computer or that others see waits for her yes",
+     "done_when": "the request is done, or a step waits for her"
+    }
+   }
+  },
+  {
+   "seq": 11,
+   "at": "2026-12-29T18:51:35.676977Z",
+   "kind": "model_called",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "ok": true,
+    "tier": "vision",
+    "model": "scripted:vision",
+    "tokens_in": 2936,
+    "tokens_out": 1,
+    "cached_tokens": null,
+    "tool_calls": 1,
+    "step": 1,
+    "tools_offered": 20
+   }
+  },
+  {
+   "seq": 12,
+   "at": "2026-12-29T18:51:35.685316Z",
+   "kind": "lease_acquired",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "resources": [
+     "desktop:0"
+    ],
+    "fences": {
+     "desktop:0": 1
+    }
+   }
+  },
+  {
+   "seq": 13,
+   "at": "2026-12-29T18:51:35.686738Z",
+   "kind": "tool_started",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "call_id": "call_08915b9b3c88",
+    "tool": "computer.screenshot",
+    "tier": "T0",
+    "approved": false,
+    "fences": {
+     "desktop:0": 1
+    },
+    "arguments": {}
+   }
+  },
+  {
+   "seq": 14,
+   "at": "2026-12-29T18:51:35.729425Z",
+   "kind": "tool_finished",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": 13,
+   "data": {
+    "call_id": "call_08915b9b3c88",
+    "tool": "computer.screenshot",
+    "ok": true,
+    "ms": 41,
+    "result": {
+     "image_png_b64": "<7251 bytes of PNG, not shown as text>",
+     "width": 1280,
+     "height": 800,
+     "scale": 1.0,
+     "active_window": {
+      "title": "Dry run",
+      "app": "dry_run"
+     },
+     "cursor": [
+      640,
+      400
+     ],
+     "marks": [],
+     "mode": "dry_run",
+     "paused": false,
+     "backend": "dry_run",
+     "screen": [
+      1280,
+      800
+     ],
+     "action": "screenshot",
+     "notes": [
+      "No accessibility marks on this screen; click by coordinate."
+     ],
+     "changed": false
+    }
+   }
+  },
+  {
+   "seq": 15,
+   "at": "2026-12-29T18:51:35.741575Z",
+   "kind": "model_called",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "ok": true,
+    "tier": "vision",
+    "model": "scripted:vision",
+    "tokens_in": 3203,
+    "tokens_out": 4,
+    "cached_tokens": null,
+    "tool_calls": 1,
+    "step": 2,
+    "tools_offered": 20
+   }
+  },
+  {
+   "seq": 16,
+   "at": "2026-12-29T18:51:35.749594Z",
+   "kind": "tool_started",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "call_id": "call_9caaa6430b13",
+    "tool": "computer.open_app",
+    "tier": "T1",
+    "approved": false,
+    "fences": {
+     "desktop:0": 1
+    },
+    "arguments": {
+     "name": "xterm"
+    }
+   }
+  },
+  {
+   "seq": 17,
+   "at": "2026-12-29T18:51:35.754560Z",
+   "kind": "tool_finished",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": 16,
+   "data": {
+    "call_id": "call_9caaa6430b13",
+    "tool": "computer.open_app",
+    "ok": false,
+    "ms": 2,
+    "status": "needs_approval",
+    "error": "Open the terminal xterm?"
+   }
+  },
+  {
+   "seq": 18,
+   "at": "2026-12-29T18:51:35.759156Z",
+   "kind": "task_state",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "from": "working",
+    "to": "input_required",
+    "reason": "Open the terminal xterm?"
+   }
+  },
+  {
+   "seq": 19,
+   "at": "2026-12-29T18:51:35.760010Z",
+   "kind": "approval_requested",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "approval_id": "ap_943357be7d45a3ff",
+    "kind": "desktop_action",
+    "title": "Open the terminal xterm?",
+    "call_id": "call_9caaa6430b13",
+    "tool": "computer.open_app"
+   }
+  },
+  {
+   "seq": 20,
+   "at": "2026-12-29T18:51:35.918833Z",
+   "kind": "approval_decided",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "approval_id": "ap_943357be7d45a3ff",
+    "kind": "desktop_action",
+    "decision": "approved",
+    "answer": null
+   }
+  },
+  {
+   "seq": 21,
+   "at": "2026-12-29T18:51:35.924296Z",
+   "kind": "task_state",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "from": "input_required",
+    "to": "working",
+    "reason": "resumed"
+   }
+  },
+  {
+   "seq": 22,
+   "at": "2026-12-29T18:51:35.931590Z",
+   "kind": "lease_acquired",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "resources": [
+     "desktop:0"
+    ],
+    "fences": {
+     "desktop:0": 2
+    }
+   }
+  },
+  {
+   "seq": 23,
+   "at": "2026-12-29T18:51:35.932858Z",
+   "kind": "tool_started",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "call_id": "call_9caaa6430b13",
+    "tool": "computer.open_app",
+    "tier": "T1",
+    "approved": true,
+    "fences": {
+     "desktop:0": 2
+    },
+    "arguments": {
+     "name": "xterm"
+    }
+   }
+  },
+  {
+   "seq": 24,
+   "at": "2026-12-29T18:51:35.936467Z",
+   "kind": "desktop.action",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": 23,
+   "data": {
+    "action": "open_app",
+    "resource": "desktop:0",
+    "mode": "dry_run",
+    "name": "xterm"
+   }
+  },
+  {
+   "seq": 25,
+   "at": "2026-12-29T18:51:35.963766Z",
+   "kind": "tool_finished",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": 23,
+   "data": {
+    "call_id": "call_9caaa6430b13",
+    "tool": "computer.open_app",
+    "ok": true,
+    "ms": 28,
+    "result": {
+     "image_png_b64": "<8436 bytes of PNG, not shown as text>",
+     "width": 1280,
+     "height": 800,
+     "scale": 1.0,
+     "active_window": {
+      "title": "xterm",
+      "app": "xterm"
+     },
+     "cursor": [
+      640,
+      400
+     ],
+     "marks": [],
+     "mode": "dry_run",
+     "paused": false,
+     "backend": "dry_run",
+     "screen": [
+      1280,
+      800
+     ],
+     "action": "opened xterm",
+     "notes": [
+      "No accessibility marks on this screen; click by coordinate."
+     ],
+     "changed": true
+    }
+   }
+  },
+  {
+   "seq": 26,
+   "at": "2026-12-29T18:51:35.976636Z",
+   "kind": "model_called",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "ok": true,
+    "tier": "vision",
+    "model": "scripted:vision",
+    "tokens_in": 3395,
+    "tokens_out": 4,
+    "cached_tokens": null,
+    "tool_calls": 1,
+    "step": 3,
+    "tools_offered": 20
+   }
+  },
+  {
+   "seq": 27,
+   "at": "2026-12-29T18:51:35.983665Z",
+   "kind": "tool_started",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "call_id": "call_4811c83ab817",
+    "tool": "computer.wait",
+    "tier": "T0",
+    "approved": false,
+    "fences": {
+     "desktop:0": 2
+    },
+    "arguments": {
+     "seconds": 1.5
+    }
+   }
+  },
+  {
+   "seq": 28,
+   "at": "2026-12-29T18:51:37.508658Z",
+   "kind": "tool_finished",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": 27,
+   "data": {
+    "call_id": "call_4811c83ab817",
+    "tool": "computer.wait",
+    "ok": true,
+    "ms": 1523,
+    "result": {
+     "image_png_b64": "<8436 bytes of PNG, not shown as text>",
+     "width": 1280,
+     "height": 800,
+     "scale": 1.0,
+     "active_window": {
+      "title": "xterm",
+      "app": "xterm"
+     },
+     "cursor": [
+      640,
+      400
+     ],
+     "marks": [],
+     "mode": "dry_run",
+     "paused": false,
+     "backend": "dry_run",
+     "screen": [
+      1280,
+      800
+     ],
+     "action": "waited 1.5 s",
+     "notes": [
+      "No accessibility marks on this screen; click by coordinate."
+     ],
+     "changed": false
+    }
+   }
+  },
+  {
+   "seq": 29,
+   "at": "2026-12-29T18:51:37.522184Z",
+   "kind": "model_called",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "ok": true,
+    "tier": "vision",
+    "model": "scripted:vision",
+    "tokens_in": 3584,
+    "tokens_out": 6,
+    "cached_tokens": null,
+    "tool_calls": 1,
+    "step": 4,
+    "tools_offered": 20
+   }
+  },
+  {
+   "seq": 30,
+   "at": "2026-12-29T18:51:37.529926Z",
+   "kind": "tool_started",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "call_id": "call_b46a9f9c45d2",
+    "tool": "computer.click",
+    "tier": "T1",
+    "approved": false,
+    "fences": {
+     "desktop:0": 2
+    },
+    "arguments": {
+     "coordinate": [
+      60,
+      60
+     ]
+    }
+   }
+  },
+  {
+   "seq": 31,
+   "at": "2026-12-29T18:51:37.533378Z",
+   "kind": "desktop.action",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": 30,
+   "data": {
+    "action": "click",
+    "resource": "desktop:0",
+    "mode": "dry_run",
+    "target": "[60, 60]",
+    "button": "left",
+    "count": 1
+   }
+  },
+  {
+   "seq": 32,
+   "at": "2026-12-29T18:51:37.560533Z",
+   "kind": "tool_finished",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": 30,
+   "data": {
+    "call_id": "call_b46a9f9c45d2",
+    "tool": "computer.click",
+    "ok": true,
+    "ms": 28,
+    "result": {
+     "image_png_b64": "<10620 bytes of PNG, not shown as text>",
+     "width": 1280,
+     "height": 800,
+     "scale": 1.0,
+     "active_window": {
+      "title": "xterm",
+      "app": "xterm"
+     },
+     "cursor": [
+      60,
+      60
+     ],
+     "marks": [],
+     "mode": "dry_run",
+     "paused": false,
+     "backend": "dry_run",
+     "screen": [
+      1280,
+      800
+     ],
+     "action": "left click at [60, 60]",
+     "notes": [
+      "No accessibility marks on this screen; click by coordinate."
+     ],
+     "changed": true
+    }
+   }
+  },
+  {
+   "seq": 33,
+   "at": "2026-12-29T18:51:37.571720Z",
+   "kind": "model_called",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "ok": true,
+    "tier": "vision",
+    "model": "scripted:vision",
+    "tokens_in": 3780,
+    "tokens_out": 4,
+    "cached_tokens": null,
+    "tool_calls": 1,
+    "step": 5,
+    "tools_offered": 20
+   }
+  },
+  {
+   "seq": 34,
+   "at": "2026-12-29T18:51:37.577250Z",
+   "kind": "tool_started",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "call_id": "call_ebbcde1918f8",
+    "tool": "computer.type",
+    "tier": "T1",
+    "approved": false,
+    "fences": {
+     "desktop:0": 2
+    },
+    "arguments": {
+     "chars": 5
+    }
+   }
+  },
+  {
+   "seq": 35,
+   "at": "2026-12-29T18:51:37.580771Z",
+   "kind": "desktop.action",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": 34,
+   "data": {
+    "action": "type",
+    "resource": "desktop:0",
+    "mode": "dry_run",
+    "chars": 5
+   }
+  },
+  {
+   "seq": 36,
+   "at": "2026-12-29T18:51:37.608439Z",
+   "kind": "tool_finished",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": 34,
+   "data": {
+    "call_id": "call_ebbcde1918f8",
+    "tool": "computer.type",
+    "ok": true,
+    "ms": 29,
+    "result": {
+     "image_png_b64": "<11715 bytes of PNG, not shown as text>",
+     "width": 1280,
+     "height": 800,
+     "scale": 1.0,
+     "active_window": {
+      "title": "xterm",
+      "app": "xterm"
+     },
+     "cursor": [
+      60,
+      60
+     ],
+     "marks": [],
+     "mode": "dry_run",
+     "paused": false,
+     "backend": "dry_run",
+     "screen": [
+      1280,
+      800
+     ],
+     "action": "typed 5 characters",
+     "notes": [
+      "No accessibility marks on this screen; click by coordinate."
+     ],
+     "changed": true
+    }
+   }
+  },
+  {
+   "seq": 37,
+   "at": "2026-12-29T18:51:37.620192Z",
+   "kind": "model_called",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "ok": true,
+    "tier": "vision",
+    "model": "scripted:vision",
+    "tokens_in": 3969,
+    "tokens_out": 5,
+    "cached_tokens": null,
+    "tool_calls": 1,
+    "step": 6,
+    "tools_offered": 20
+   }
+  },
+  {
+   "seq": 38,
+   "at": "2026-12-29T18:51:37.626170Z",
+   "kind": "tool_started",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "call_id": "call_cc534c336f56",
+    "tool": "computer.key",
+    "tier": "T1",
+    "approved": false,
+    "fences": {
+     "desktop:0": 2
+    },
+    "arguments": {
+     "keys": "Return"
+    }
+   }
+  },
+  {
+   "seq": 39,
+   "at": "2026-12-29T18:51:37.630763Z",
+   "kind": "tool_finished",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": 38,
+   "data": {
+    "call_id": "call_cc534c336f56",
+    "tool": "computer.key",
+    "ok": false,
+    "ms": 2,
+    "status": "needs_approval",
+    "error": "Run this command in the terminal?"
+   }
+  },
+  {
+   "seq": 40,
+   "at": "2026-12-29T18:51:37.634417Z",
+   "kind": "task_state",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "from": "working",
+    "to": "input_required",
+    "reason": "Run this command in the terminal?"
+   }
+  },
+  {
+   "seq": 41,
+   "at": "2026-12-29T18:51:37.635676Z",
+   "kind": "approval_requested",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "approval_id": "ap_52733467db412005",
+    "kind": "terminal_command",
+    "title": "Run this command in the terminal?",
+    "call_id": "call_cc534c336f56",
+    "tool": "computer.key"
+   }
+  },
+  {
+   "seq": 42,
+   "at": "2026-12-29T18:51:37.805081Z",
+   "kind": "approval_decided",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "approval_id": "ap_52733467db412005",
+    "kind": "terminal_command",
+    "decision": "approved",
+    "answer": null
+   }
+  },
+  {
+   "seq": 43,
+   "at": "2026-12-29T18:51:37.809955Z",
+   "kind": "task_state",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "from": "input_required",
+    "to": "working",
+    "reason": "resumed"
+   }
+  },
+  {
+   "seq": 44,
+   "at": "2026-12-29T18:51:37.815567Z",
+   "kind": "lease_acquired",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "resources": [
+     "desktop:0"
+    ],
+    "fences": {
+     "desktop:0": 3
+    }
+   }
+  },
+  {
+   "seq": 45,
+   "at": "2026-12-29T18:51:37.816608Z",
+   "kind": "tool_started",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "call_id": "call_cc534c336f56",
+    "tool": "computer.key",
+    "tier": "T1",
+    "approved": true,
+    "fences": {
+     "desktop:0": 3
+    },
+    "arguments": {
+     "keys": "Return"
+    }
+   }
+  },
+  {
+   "seq": 46,
+   "at": "2026-12-29T18:51:37.820475Z",
+   "kind": "desktop.action",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": 45,
+   "data": {
+    "action": "key",
+    "resource": "desktop:0",
+    "mode": "dry_run",
+    "keys": "enter",
+    "repeat": 1
+   }
+  },
+  {
+   "seq": 47,
+   "at": "2026-12-29T18:51:37.847344Z",
+   "kind": "tool_finished",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": 45,
+   "data": {
+    "call_id": "call_cc534c336f56",
+    "tool": "computer.key",
+    "ok": true,
+    "ms": 28,
+    "result": {
+     "image_png_b64": "<12846 bytes of PNG, not shown as text>",
+     "width": 1280,
+     "height": 800,
+     "scale": 1.0,
+     "active_window": {
+      "title": "xterm",
+      "app": "xterm"
+     },
+     "cursor": [
+      60,
+      60
+     ],
+     "marks": [],
+     "mode": "dry_run",
+     "paused": false,
+     "backend": "dry_run",
+     "screen": [
+      1280,
+      800
+     ],
+     "action": "pressed enter",
+     "notes": [
+      "No accessibility marks on this screen; click by coordinate."
+     ],
+     "changed": true
+    }
+   }
+  },
+  {
+   "seq": 48,
+   "at": "2026-12-29T18:51:37.859672Z",
+   "kind": "model_called",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "ok": true,
+    "tier": "vision",
+    "model": "scripted:vision",
+    "tokens_in": 4157,
+    "tokens_out": 1,
+    "cached_tokens": null,
+    "tool_calls": 1,
+    "step": 7,
+    "tools_offered": 20
+   }
+  },
+  {
+   "seq": 49,
+   "at": "2026-12-29T18:51:37.865257Z",
+   "kind": "tool_started",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "call_id": "call_a99dc476d6aa",
+    "tool": "computer.screenshot",
+    "tier": "T0",
+    "approved": false,
+    "fences": {
+     "desktop:0": 3
+    },
+    "arguments": {}
+   }
+  },
+  {
+   "seq": 50,
+   "at": "2026-12-29T18:51:37.890326Z",
+   "kind": "tool_finished",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": 49,
+   "data": {
+    "call_id": "call_a99dc476d6aa",
+    "tool": "computer.screenshot",
+    "ok": true,
+    "ms": 23,
+    "result": {
+     "image_png_b64": "<12846 bytes of PNG, not shown as text>",
+     "width": 1280,
+     "height": 800,
+     "scale": 1.0,
+     "active_window": {
+      "title": "xterm",
+      "app": "xterm"
+     },
+     "cursor": [
+      60,
+      60
+     ],
+     "marks": [],
+     "mode": "dry_run",
+     "paused": false,
+     "backend": "dry_run",
+     "screen": [
+      1280,
+      800
+     ],
+     "action": "screenshot",
+     "notes": [
+      "No accessibility marks on this screen; click by coordinate."
+     ],
+     "changed": false
+    }
+   }
+  },
+  {
+   "seq": 51,
+   "at": "2026-12-29T18:51:37.902717Z",
+   "kind": "model_called",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "ok": true,
+    "tier": "vision",
+    "model": "scripted:vision",
+    "tokens_in": 4346,
+    "tokens_out": 60,
+    "cached_tokens": null,
+    "tool_calls": 0,
+    "step": 8,
+    "tools_offered": 20
+   }
+  },
+  {
+   "seq": 52,
+   "at": "2026-12-29T18:51:37.905920Z",
+   "kind": "task_state",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "from": "working",
+    "to": "completed",
+    "reason": null
+   }
+  },
+  {
+   "seq": 53,
+   "at": "2026-12-29T18:51:37.906912Z",
+   "kind": "task_finished",
+   "task_id": "t_ff97708a1b541b6e",
+   "agent": "QA Tester",
+   "cause_seq": null,
+   "data": {
+    "state": "completed",
+    "reason": null,
+    "summary": "Did: open xterm, type hello (dry run: nothing real was touched). Active window: xterm.",
+    "spent": {
+     "tokens": 29455,
+     "cost_micros": 0,
+     "wall_seconds": 0.038,
+     "tool_calls": 7
+    }
+   }
+  },
+  {
+   "seq": 54,
+   "at": "2026-12-29T18:51:37.918453Z",
+   "kind": "task_created",
+   "task_id": "t_766205c9963df18b",
+   "agent": "Verifier",
+   "cause_seq": null,
+   "data": {
+    "parent_id": "t_e9601038aca63c7a",
+    "birth": 9,
+    "depth": 1,
+    "budget": {
+     "tokens": 40000,
+     "cost_micros": 1500000,
+     "wall_seconds": 1079.989,
+     "tool_calls": 87
+    }
+   }
+  },
+  {
+   "seq": 55,
+   "at": "2026-12-29T18:51:37.919951Z",
+   "kind": "delegated",
+   "task_id": "t_e9601038aca63c7a",
+   "agent": "Conductor",
+   "cause_seq": null,
+   "data": {
+    "child": "t_766205c9963df18b",
+    "agent": "Verifier",
+    "tier": "cheap",
+    "objective": "Check this result against the request: /computer open a terminal and type hello",
+    "budget": {
+     "tokens": 40000,
+     "cost_micros": 1500000,
+     "wall_seconds": 1079.9886,
+     "tool_calls": 87
+    },
+    "tools": "all of its own"
+   }
+  },
+  {
+   "seq": 56,
+   "at": "2026-12-29T18:51:37.924402Z",
+   "kind": "task_state",
+   "task_id": "t_766205c9963df18b",
+   "agent": "Verifier",
+   "cause_seq": null,
+   "data": {
+    "from": "submitted",
+    "to": "working",
+    "reason": null
+   }
+  },
+  {
+   "seq": 57,
+   "at": "2026-12-29T18:51:37.926185Z",
+   "kind": "task_started",
+   "task_id": "t_766205c9963df18b",
+   "agent": "Verifier",
+   "cause_seq": null,
+   "data": {
+    "agent": "Verifier",
+    "tier": "cheap",
+    "tools": [
+     "board.read",
+     "code.diff"
+    ],
+    "brief": {
+     "objective": "Check this result against the request: /computer open a terminal and type hello",
+     "output_format": "JSON: verdict (pass|fail|partial), reasons, missing",
+     "boundaries": "judge only from the evidence; do not redo the work",
+     "done_when": "you have a verdict",
+     "context": {
+      "request": "/computer open a terminal and type hello",
+      "agent": "QA Tester",
+      "state": "completed",
+      "reason": null,
+      "result": {
+       "status": "done",
+       "verified": true,
+       "evidence": [
+        "mode dry_run",
+        "active window 'xterm'",
+        "the screen changed after typing"
+       ],
+       "steps": 7,
+       "summary": "Did: open xterm, type hello (dry run: nothing real was touched). Active window: xterm."
+      },
+      "result_ref": "bb:result/t_ff97708a1b541b6e@1",
+      "evidence": [
+       {
+        "tool": "computer.screenshot",
+        "ok": true,
+        "agent": "QA Tester"
+       },
+       {
+        "tool": "computer.open_app",
+        "ok": false,
+        "agent": "QA Tester",
+        "status": "needs_approval",
+        "error": "Open the terminal xterm?"
+       },
+       {
+        "tool": "computer.open_app",
+        "ok": true,
+        "agent": "QA Tester"
+       },
+       {
+        "tool": "computer.wait",
+        "ok": true,
+        "agent": "QA Tester"
+       },
+       {
+        "tool": "computer.click",
+        "ok": true,
+        "agent": "QA Tester"
+       },
+       {
+        "tool": "computer.type",
+        "ok": true,
+        "agent": "QA Tester"
+       },
+       {
+        "tool": "computer.key",
+        "ok": false,
+        "agent": "QA Tester",
+        "status": "needs_approval",
+        "error": "Run this command in the terminal?"
+       },
+       {
+        "tool": "computer.key",
+        "ok": true,
+        "agent": "QA Tester"
+       },
+       {
+        "tool": "computer.screenshot",
+        "ok": true,
+        "agent": "QA Tester"
+       }
+      ],
+      "pending_approvals": []
+     }
+    }
+   }
+  },
+  {
+   "seq": 58,
+   "at": "2026-12-29T18:51:37.934871Z",
+   "kind": "model_called",
+   "task_id": "t_766205c9963df18b",
+   "agent": "Verifier",
+   "cause_seq": null,
+   "data": {
+    "ok": true,
+    "tier": "cheap",
+    "model": "scripted:cheap",
+    "tokens_in": 2100,
+    "tokens_out": 33,
+    "cached_tokens": null,
+    "tool_calls": 0,
+    "step": 1,
+    "tools_offered": 2
+   }
+  },
+  {
+   "seq": 59,
+   "at": "2026-12-29T18:51:37.938008Z",
+   "kind": "task_state",
+   "task_id": "t_766205c9963df18b",
+   "agent": "Verifier",
+   "cause_seq": null,
+   "data": {
+    "from": "working",
+    "to": "completed",
+    "reason": null
+   }
+  },
+  {
+   "seq": 60,
+   "at": "2026-12-29T18:51:37.939198Z",
+   "kind": "task_finished",
+   "task_id": "t_766205c9963df18b",
+   "agent": "Verifier",
+   "cause_seq": null,
+   "data": {
+    "state": "completed",
+    "reason": null,
+    "summary": null,
+    "spent": {
+     "tokens": 2133,
+     "cost_micros": 0,
+     "wall_seconds": 0.003,
+     "tool_calls": 0
+    }
+   }
+  },
+  {
+   "seq": 61,
+   "at": "2026-12-29T18:51:37.953214Z",
+   "kind": "task_created",
+   "task_id": "t_eb2e6c0c93f22982",
+   "agent": "Personal Assistant",
+   "cause_seq": null,
+   "data": {
+    "parent_id": "t_e9601038aca63c7a",
+    "birth": 10,
+    "depth": 1,
+    "budget": {
+     "tokens": 30000,
+     "cost_micros": 2500000,
+     "wall_seconds": 1799.98,
+     "tool_calls": 146
+    }
+   }
+  },
+  {
+   "seq": 62,
+   "at": "2026-12-29T18:51:37.955366Z",
+   "kind": "delegated",
+   "task_id": "t_e9601038aca63c7a",
+   "agent": "Conductor",
+   "cause_seq": null,
+   "data": {
+    "child": "t_eb2e6c0c93f22982",
+    "agent": "Personal Assistant",
+    "tier": "cheap",
+    "objective": "Write her answer for: /computer open a terminal and type hello",
+    "budget": {
+     "tokens": 30000,
+     "cost_micros": 2500000,
+     "wall_seconds": 1799.9795,
+     "tool_calls": 146
+    },
+    "tools": "all of its own"
+   }
+  },
+  {
+   "seq": 63,
+   "at": "2026-12-29T18:51:37.958752Z",
+   "kind": "task_state",
+   "task_id": "t_eb2e6c0c93f22982",
+   "agent": "Personal Assistant",
+   "cause_seq": null,
+   "data": {
+    "from": "submitted",
+    "to": "working",
+    "reason": null
+   }
+  },
+  {
+   "seq": 64,
+   "at": "2026-12-29T18:51:37.960188Z",
+   "kind": "task_started",
+   "task_id": "t_eb2e6c0c93f22982",
+   "agent": "Personal Assistant",
+   "cause_seq": null,
+   "data": {
+    "agent": "Personal Assistant",
+    "tier": "cheap",
+    "tools": [
+     "board.read"
+    ],
+    "brief": {
+     "objective": "Write her answer for: /computer open a terminal and type hello",
+     "output_format": "JSON: answer, next_steps",
+     "boundaries": "only facts from the result; plain words",
+     "done_when": "the answer is written",
+     "context": {
+      "request": "/computer open a terminal and type hello",
+      "state": "completed",
+      "reason": null,
+      "result": {
+       "status": "done",
+       "verified": true,
+       "evidence": [
+        "mode dry_run",
+        "active window 'xterm'",
+        "the screen changed after typing"
+       ],
+       "steps": 7,
+       "summary": "Did: open xterm, type hello (dry run: nothing real was touched). Active window: xterm."
+      },
+      "verdict": {
+       "verdict": "pass",
+       "reasons": [
+        "computer.click ok",
+        "computer.type ok",
+        "computer.key ok",
+        "computer.screenshot ok"
+       ],
+       "missing": []
+      },
+      "pending_approvals": []
+     }
+    }
+   }
+  },
+  {
+   "seq": 65,
+   "at": "2026-12-29T18:51:37.968355Z",
+   "kind": "model_called",
+   "task_id": "t_eb2e6c0c93f22982",
+   "agent": "Personal Assistant",
+   "cause_seq": null,
+   "data": {
+    "ok": true,
+    "tier": "cheap",
+    "model": "scripted:cheap",
+    "tokens_in": 1758,
+    "tokens_out": 30,
+    "cached_tokens": null,
+    "tool_calls": 0,
+    "step": 1,
+    "tools_offered": 1
+   }
+  },
+  {
+   "seq": 66,
+   "at": "2026-12-29T18:51:37.971688Z",
+   "kind": "task_state",
+   "task_id": "t_eb2e6c0c93f22982",
+   "agent": "Personal Assistant",
+   "cause_seq": null,
+   "data": {
+    "from": "working",
+    "to": "completed",
+    "reason": null
+   }
+  },
+  {
+   "seq": 67,
+   "at": "2026-12-29T18:51:37.972584Z",
+   "kind": "task_finished",
+   "task_id": "t_eb2e6c0c93f22982",
+   "agent": "Personal Assistant",
+   "cause_seq": null,
+   "data": {
+    "state": "completed",
+    "reason": null,
+    "summary": null,
+    "spent": {
+     "tokens": 1788,
+     "cost_micros": 0,
+     "wall_seconds": 0.003,
+     "tool_calls": 0
+    }
+   }
+  },
+  {
+   "seq": 68,
+   "at": "2026-12-29T18:51:37.977984Z",
+   "kind": "answer",
+   "task_id": "t_e9601038aca63c7a",
+   "agent": "Conductor",
+   "cause_seq": null,
+   "data": {
+    "text": "Did: open xterm, type hello (dry run: nothing real was touched). Active window: xterm."
+   }
+  },
+  {
+   "seq": 69,
+   "at": "2026-12-29T18:51:37.980464Z",
+   "kind": "task_state",
+   "task_id": "t_e9601038aca63c7a",
+   "agent": "Conductor",
+   "cause_seq": null,
+   "data": {
+    "from": "working",
+    "to": "completed",
+    "reason": null
+   }
+  },
+  {
+   "seq": 70,
+   "at": "2026-12-29T18:51:37.983330Z",
+   "kind": "run_finished",
+   "task_id": "t_e9601038aca63c7a",
+   "agent": "Conductor",
+   "cause_seq": null,
+   "data": {
+    "status": "completed",
+    "error": null
+   }
+  }
+ ],
+ "approvals": [
+  {
+   "approval_id": "ap_52733467db412005",
+   "goal_id": null,
+   "run_id": "run_85e918f712620bb7",
+   "step_id": "t_ff97708a1b541b6e",
+   "kind": "terminal_command",
+   "title": "Run this command in the terminal?",
+   "detail": "The agent wants to press Enter in the terminal window 'xterm' (dry_run desktop). That runs the line it typed:\n$ hello\nA terminal command runs with your permissions and can change or delete anything you can, so it waits for your yes.",
+   "payload": {
+    "tool": "computer.key",
+    "args": {
+     "keys": "Return"
+    },
+    "command": "hello",
+    "window": "xterm",
+    "via": "key",
+    "unsure": false,
+    "mode": "dry_run",
+    "keys": "enter"
+   },
+   "status": "approved",
+   "answer": null,
+   "result": {
+    "ok": true,
+    "result": {
+     "resumed_task": "t_ff97708a1b541b6e",
+     "decision": "approved"
+    }
+   },
+   "created_at": "2026-12-29T18:51:37.633179",
+   "decided_at": "2026-12-29T18:51:37.803589"
+  },
+  {
+   "approval_id": "ap_943357be7d45a3ff",
+   "goal_id": null,
+   "run_id": "run_85e918f712620bb7",
+   "step_id": "t_ff97708a1b541b6e",
+   "kind": "desktop_action",
+   "title": "Open the terminal xterm?",
+   "detail": "The agent wants to start the terminal emulator 'xterm'. A terminal runs any command typed into it with your permissions, so opening it waits for your yes, and so does every command before the agent presses Enter in it.",
+   "payload": {
+    "tool": "computer.open_app",
+    "args": {
+     "name": "xterm"
+    }
+   },
+   "status": "approved",
+   "answer": null,
+   "result": {
+    "ok": true,
+    "result": {
+     "resumed_task": "t_ff97708a1b541b6e",
+     "decision": "approved"
+    }
+   },
+   "created_at": "2026-12-29T18:51:35.757731",
+   "decided_at": "2026-12-29T18:51:35.916842"
+  }
+ ]
+}

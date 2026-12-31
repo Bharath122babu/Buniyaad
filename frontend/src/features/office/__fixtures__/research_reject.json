@@ -1,0 +1,788 @@
+{
+ "run": {
+  "run_id": "run_2aad9cc102eb93b7",
+  "text": "/research tiffin prices in Gwalior",
+  "status": "completed",
+  "pod": "marketing",
+  "created_at": "2026-12-29T18:51:38.099668Z",
+  "finished_at": "2026-12-29T18:51:38.243116Z",
+  "route": [
+   {
+    "level": "L0",
+    "decision": "marketing",
+    "detail": {
+     "text": "/research tiffin prices in Gwalior",
+     "rule": "slash command",
+     "command": "/research"
+    }
+   },
+   {
+    "level": "L3",
+    "decision": "Market Researcher",
+    "detail": {
+     "pod": "marketing",
+     "candidates": [
+      {
+       "agent": "Market Researcher",
+       "score": 13.0,
+       "covers": 1.0,
+       "lead": true,
+       "devices_free": true
+      },
+      {
+       "agent": "Reader",
+       "score": 1.0,
+       "covers": 0.0,
+       "lead": false,
+       "devices_free": true
+      }
+     ],
+     "rule": "coverage x10 + lead 2 + free devices 1"
+    }
+   },
+   {
+    "level": "L4",
+    "decision": "cheap",
+    "detail": {
+     "agent": "Market Researcher",
+     "rule": "the agent's own tier"
+    }
+   }
+  ],
+  "tasks": [
+   {
+    "task_id": "t_2c6ef72097d0c977",
+    "parent_id": null,
+    "agent": "Conductor",
+    "pod": null,
+    "state": "completed",
+    "brief": "/research tiffin prices in Gwalior",
+    "result": {
+     "answer": "the search did not run: she said no to this call; do not try it again or a variant of it."
+    },
+    "budget": {
+     "tokens": 400000,
+     "tool_calls": 300
+    },
+    "spent": {
+     "tokens": 7174,
+     "tool_calls": 0
+    },
+    "model_tier": "small"
+   },
+   {
+    "task_id": "t_84a0c137640e73ee",
+    "parent_id": "t_2c6ef72097d0c977",
+    "agent": "Market Researcher",
+    "pod": "marketing",
+    "state": "completed",
+    "brief": "tiffin prices in Gwalior",
+    "result": {
+     "status": "partial",
+     "facts": [],
+     "conflicts": [],
+     "summary": "the search did not run: she said no to this call; do not try it again or a variant of it."
+    },
+    "budget": {
+     "tokens": 120000,
+     "tool_calls": 210
+    },
+    "spent": {
+     "tokens": 3593,
+     "tool_calls": 0
+    },
+    "model_tier": "cheap"
+   },
+   {
+    "task_id": "t_84bc748c3e2a08d8",
+    "parent_id": "t_2c6ef72097d0c977",
+    "agent": "Verifier",
+    "pod": "engineering",
+    "state": "completed",
+    "brief": "Check this result against the request: /research tiffin prices in Gwalior",
+    "result": {
+     "verdict": "partial",
+     "reasons": [
+      "work done so far is backed by tool results"
+     ],
+     "missing": [
+      "a step waits for her yes"
+     ]
+    },
+    "budget": {
+     "tokens": 40000,
+     "tool_calls": 90
+    },
+    "spent": {
+     "tokens": 1829,
+     "tool_calls": 0
+    },
+    "model_tier": "cheap"
+   },
+   {
+    "task_id": "t_fc4dacf17d16bc5f",
+    "parent_id": "t_2c6ef72097d0c977",
+    "agent": "Personal Assistant",
+    "pod": "front",
+    "state": "completed",
+    "brief": "Write her answer for: /research tiffin prices in Gwalior",
+    "result": {
+     "answer": "the search did not run: she said no to this call; do not try it again or a variant of it.",
+     "next_steps": []
+    },
+    "budget": {
+     "tokens": 30000,
+     "tool_calls": 150
+    },
+    "spent": {
+     "tokens": 1752,
+     "tool_calls": 0
+    },
+    "model_tier": "cheap"
+   }
+  ],
+  "answer": "the search did not run: she said no to this call; do not try it again or a variant of it.",
+  "error": null,
+  "approvals": [
+   "ap_6efb0e1f26133a0e"
+  ]
+ },
+ "events": [
+  {
+   "seq": 1,
+   "at": "2026-12-29T18:51:38.098750Z",
+   "kind": "task_created",
+   "task_id": "t_2c6ef72097d0c977",
+   "agent": "Conductor",
+   "cause_seq": null,
+   "data": {
+    "parent_id": null,
+    "birth": 11,
+    "depth": 0,
+    "budget": {
+     "tokens": 400000,
+     "cost_micros": 5000000,
+     "wall_seconds": 3600.0,
+     "tool_calls": 300
+    }
+   }
+  },
+  {
+   "seq": 2,
+   "at": "2026-12-29T18:51:38.105373Z",
+   "kind": "task_state",
+   "task_id": "t_2c6ef72097d0c977",
+   "agent": "Conductor",
+   "cause_seq": null,
+   "data": {
+    "from": "submitted",
+    "to": "working",
+    "reason": null
+   }
+  },
+  {
+   "seq": 3,
+   "at": "2026-12-29T18:51:38.106714Z",
+   "kind": "task_started",
+   "task_id": "t_2c6ef72097d0c977",
+   "agent": "Conductor",
+   "cause_seq": null,
+   "data": {
+    "agent": "Conductor",
+    "request": "/research tiffin prices in Gwalior"
+   }
+  },
+  {
+   "seq": 4,
+   "at": "2026-12-29T18:51:38.108320Z",
+   "kind": "routed",
+   "task_id": null,
+   "agent": null,
+   "cause_seq": null,
+   "data": {
+    "level": "L0",
+    "decision": "marketing",
+    "detail": {
+     "text": "/research tiffin prices in Gwalior",
+     "rule": "slash command",
+     "command": "/research"
+    }
+   }
+  },
+  {
+   "seq": 5,
+   "at": "2026-12-29T18:51:38.109915Z",
+   "kind": "routed",
+   "task_id": null,
+   "agent": null,
+   "cause_seq": null,
+   "data": {
+    "level": "L3",
+    "decision": "Market Researcher",
+    "detail": {
+     "pod": "marketing",
+     "candidates": [
+      {
+       "agent": "Market Researcher",
+       "score": 13.0,
+       "covers": 1.0,
+       "lead": true,
+       "devices_free": true
+      },
+      {
+       "agent": "Reader",
+       "score": 1.0,
+       "covers": 0.0,
+       "lead": false,
+       "devices_free": true
+      }
+     ],
+     "rule": "coverage x10 + lead 2 + free devices 1"
+    }
+   }
+  },
+  {
+   "seq": 6,
+   "at": "2026-12-29T18:51:38.111583Z",
+   "kind": "routed",
+   "task_id": null,
+   "agent": null,
+   "cause_seq": null,
+   "data": {
+    "level": "L4",
+    "decision": "cheap",
+    "detail": {
+     "agent": "Market Researcher",
+     "rule": "the agent's own tier"
+    }
+   }
+  },
+  {
+   "seq": 7,
+   "at": "2026-12-29T18:51:38.116858Z",
+   "kind": "task_created",
+   "task_id": "t_84a0c137640e73ee",
+   "agent": "Market Researcher",
+   "cause_seq": null,
+   "data": {
+    "parent_id": "t_2c6ef72097d0c977",
+    "birth": 12,
+    "depth": 1,
+    "budget": {
+     "tokens": 120000,
+     "cost_micros": 3500000,
+     "wall_seconds": 2520.0,
+     "tool_calls": 210
+    }
+   }
+  },
+  {
+   "seq": 8,
+   "at": "2026-12-29T18:51:38.118214Z",
+   "kind": "delegated",
+   "task_id": "t_2c6ef72097d0c977",
+   "agent": "Conductor",
+   "cause_seq": null,
+   "data": {
+    "child": "t_84a0c137640e73ee",
+    "agent": "Market Researcher",
+    "tier": "cheap",
+    "objective": "tiffin prices in Gwalior",
+    "budget": {
+     "tokens": 120000,
+     "cost_micros": 3500000,
+     "wall_seconds": 2520.0,
+     "tool_calls": 210
+    },
+    "tools": "all of its own"
+   }
+  },
+  {
+   "seq": 9,
+   "at": "2026-12-29T18:51:38.121190Z",
+   "kind": "task_state",
+   "task_id": "t_84a0c137640e73ee",
+   "agent": "Market Researcher",
+   "cause_seq": null,
+   "data": {
+    "from": "submitted",
+    "to": "working",
+    "reason": null
+   }
+  },
+  {
+   "seq": 10,
+   "at": "2026-12-29T18:51:38.122831Z",
+   "kind": "task_started",
+   "task_id": "t_84a0c137640e73ee",
+   "agent": "Market Researcher",
+   "cause_seq": null,
+   "data": {
+    "agent": "Market Researcher",
+    "tier": "cheap",
+    "tools": [
+     "web.search",
+     "web.fetch",
+     "task.spawn",
+     "task.wait",
+     "board.read"
+    ],
+    "brief": {
+     "objective": "tiffin prices in Gwalior",
+     "output_format": "one JSON object as your role describes",
+     "boundaries": "stay within the research pod's work; everything that leaves this computer or that others see waits for her yes",
+     "done_when": "the request is done, or a step waits for her"
+    }
+   }
+  },
+  {
+   "seq": 11,
+   "at": "2026-12-29T18:51:38.131167Z",
+   "kind": "model_called",
+   "task_id": "t_84a0c137640e73ee",
+   "agent": "Market Researcher",
+   "cause_seq": null,
+   "data": {
+    "ok": true,
+    "tier": "cheap",
+    "model": "scripted:cheap",
+    "tokens_in": 1716,
+    "tokens_out": 12,
+    "cached_tokens": null,
+    "tool_calls": 1,
+    "step": 1,
+    "tools_offered": 5
+   }
+  },
+  {
+   "seq": 12,
+   "at": "2026-12-29T18:51:38.137710Z",
+   "kind": "task_state",
+   "task_id": "t_84a0c137640e73ee",
+   "agent": "Market Researcher",
+   "cause_seq": null,
+   "data": {
+    "from": "working",
+    "to": "input_required",
+    "reason": "Researcher: run web.search?"
+   }
+  },
+  {
+   "seq": 13,
+   "at": "2026-12-29T18:51:38.138596Z",
+   "kind": "approval_requested",
+   "task_id": "t_84a0c137640e73ee",
+   "agent": "Market Researcher",
+   "cause_seq": null,
+   "data": {
+    "approval_id": "ap_6efb0e1f26133a0e",
+    "kind": "web_request",
+    "title": "Researcher: run web.search?",
+    "call_id": "call_77f4a44a0b72",
+    "tool": "web.search"
+   }
+  },
+  {
+   "seq": 14,
+   "at": "2026-12-29T18:51:38.158030Z",
+   "kind": "approval_decided",
+   "task_id": "t_84a0c137640e73ee",
+   "agent": "Market Researcher",
+   "cause_seq": null,
+   "data": {
+    "approval_id": "ap_6efb0e1f26133a0e",
+    "kind": "web_request",
+    "decision": "rejected",
+    "answer": null
+   }
+  },
+  {
+   "seq": 15,
+   "at": "2026-12-29T18:51:38.163354Z",
+   "kind": "task_state",
+   "task_id": "t_84a0c137640e73ee",
+   "agent": "Market Researcher",
+   "cause_seq": null,
+   "data": {
+    "from": "input_required",
+    "to": "working",
+    "reason": "resumed"
+   }
+  },
+  {
+   "seq": 16,
+   "at": "2026-12-29T18:51:38.172560Z",
+   "kind": "model_called",
+   "task_id": "t_84a0c137640e73ee",
+   "agent": "Market Researcher",
+   "cause_seq": null,
+   "data": {
+    "ok": true,
+    "tier": "cheap",
+    "model": "scripted:cheap",
+    "tokens_in": 1826,
+    "tokens_out": 39,
+    "cached_tokens": null,
+    "tool_calls": 0,
+    "step": 2,
+    "tools_offered": 5
+   }
+  },
+  {
+   "seq": 17,
+   "at": "2026-12-29T18:51:38.176015Z",
+   "kind": "task_state",
+   "task_id": "t_84a0c137640e73ee",
+   "agent": "Market Researcher",
+   "cause_seq": null,
+   "data": {
+    "from": "working",
+    "to": "completed",
+    "reason": null
+   }
+  },
+  {
+   "seq": 18,
+   "at": "2026-12-29T18:51:38.176897Z",
+   "kind": "task_finished",
+   "task_id": "t_84a0c137640e73ee",
+   "agent": "Market Researcher",
+   "cause_seq": null,
+   "data": {
+    "state": "completed",
+    "reason": null,
+    "summary": "the search did not run: she said no to this call; do not try it again or a variant of it.",
+    "spent": {
+     "tokens": 3593,
+     "cost_micros": 0,
+     "wall_seconds": 0.006,
+     "tool_calls": 0
+    }
+   }
+  },
+  {
+   "seq": 19,
+   "at": "2026-12-29T18:51:38.186545Z",
+   "kind": "task_created",
+   "task_id": "t_84bc748c3e2a08d8",
+   "agent": "Verifier",
+   "cause_seq": null,
+   "data": {
+    "parent_id": "t_2c6ef72097d0c977",
+    "birth": 13,
+    "depth": 1,
+    "budget": {
+     "tokens": 40000,
+     "cost_micros": 1500000,
+     "wall_seconds": 1079.999,
+     "tool_calls": 90
+    }
+   }
+  },
+  {
+   "seq": 20,
+   "at": "2026-12-29T18:51:38.187969Z",
+   "kind": "delegated",
+   "task_id": "t_2c6ef72097d0c977",
+   "agent": "Conductor",
+   "cause_seq": null,
+   "data": {
+    "child": "t_84bc748c3e2a08d8",
+    "agent": "Verifier",
+    "tier": "cheap",
+    "objective": "Check this result against the request: /research tiffin prices in Gwalior",
+    "budget": {
+     "tokens": 40000,
+     "cost_micros": 1500000,
+     "wall_seconds": 1079.9982,
+     "tool_calls": 90
+    },
+    "tools": "all of its own"
+   }
+  },
+  {
+   "seq": 21,
+   "at": "2026-12-29T18:51:38.191130Z",
+   "kind": "task_state",
+   "task_id": "t_84bc748c3e2a08d8",
+   "agent": "Verifier",
+   "cause_seq": null,
+   "data": {
+    "from": "submitted",
+    "to": "working",
+    "reason": null
+   }
+  },
+  {
+   "seq": 22,
+   "at": "2026-12-29T18:51:38.192858Z",
+   "kind": "task_started",
+   "task_id": "t_84bc748c3e2a08d8",
+   "agent": "Verifier",
+   "cause_seq": null,
+   "data": {
+    "agent": "Verifier",
+    "tier": "cheap",
+    "tools": [
+     "board.read",
+     "code.diff"
+    ],
+    "brief": {
+     "objective": "Check this result against the request: /research tiffin prices in Gwalior",
+     "output_format": "JSON: verdict (pass|fail|partial), reasons, missing",
+     "boundaries": "judge only from the evidence; do not redo the work",
+     "done_when": "you have a verdict",
+     "context": {
+      "request": "/research tiffin prices in Gwalior",
+      "agent": "Market Researcher",
+      "state": "completed",
+      "reason": null,
+      "result": {
+       "status": "partial",
+       "facts": [],
+       "conflicts": [],
+       "summary": "the search did not run: she said no to this call; do not try it again or a variant of it."
+      },
+      "result_ref": "bb:result/t_84a0c137640e73ee@1",
+      "evidence": [],
+      "pending_approvals": []
+     }
+    }
+   }
+  },
+  {
+   "seq": 23,
+   "at": "2026-12-29T18:51:38.201466Z",
+   "kind": "model_called",
+   "task_id": "t_84bc748c3e2a08d8",
+   "agent": "Verifier",
+   "cause_seq": null,
+   "data": {
+    "ok": true,
+    "tier": "cheap",
+    "model": "scripted:cheap",
+    "tokens_in": 1798,
+    "tokens_out": 31,
+    "cached_tokens": null,
+    "tool_calls": 0,
+    "step": 1,
+    "tools_offered": 2
+   }
+  },
+  {
+   "seq": 24,
+   "at": "2026-12-29T18:51:38.205240Z",
+   "kind": "task_state",
+   "task_id": "t_84bc748c3e2a08d8",
+   "agent": "Verifier",
+   "cause_seq": null,
+   "data": {
+    "from": "working",
+    "to": "completed",
+    "reason": null
+   }
+  },
+  {
+   "seq": 25,
+   "at": "2026-12-29T18:51:38.206140Z",
+   "kind": "task_finished",
+   "task_id": "t_84bc748c3e2a08d8",
+   "agent": "Verifier",
+   "cause_seq": null,
+   "data": {
+    "state": "completed",
+    "reason": null,
+    "summary": null,
+    "spent": {
+     "tokens": 1829,
+     "cost_micros": 0,
+     "wall_seconds": 0.003,
+     "tool_calls": 0
+    }
+   }
+  },
+  {
+   "seq": 26,
+   "at": "2026-12-29T18:51:38.215379Z",
+   "kind": "task_created",
+   "task_id": "t_fc4dacf17d16bc5f",
+   "agent": "Personal Assistant",
+   "cause_seq": null,
+   "data": {
+    "parent_id": "t_2c6ef72097d0c977",
+    "birth": 14,
+    "depth": 1,
+    "budget": {
+     "tokens": 30000,
+     "cost_micros": 2500000,
+     "wall_seconds": 1799.996,
+     "tool_calls": 150
+    }
+   }
+  },
+  {
+   "seq": 27,
+   "at": "2026-12-29T18:51:38.216932Z",
+   "kind": "delegated",
+   "task_id": "t_2c6ef72097d0c977",
+   "agent": "Conductor",
+   "cause_seq": null,
+   "data": {
+    "child": "t_fc4dacf17d16bc5f",
+    "agent": "Personal Assistant",
+    "tier": "cheap",
+    "objective": "Write her answer for: /research tiffin prices in Gwalior",
+    "budget": {
+     "tokens": 30000,
+     "cost_micros": 2500000,
+     "wall_seconds": 1799.9955,
+     "tool_calls": 150
+    },
+    "tools": "all of its own"
+   }
+  },
+  {
+   "seq": 28,
+   "at": "2026-12-29T18:51:38.219964Z",
+   "kind": "task_state",
+   "task_id": "t_fc4dacf17d16bc5f",
+   "agent": "Personal Assistant",
+   "cause_seq": null,
+   "data": {
+    "from": "submitted",
+    "to": "working",
+    "reason": null
+   }
+  },
+  {
+   "seq": 29,
+   "at": "2026-12-29T18:51:38.221391Z",
+   "kind": "task_started",
+   "task_id": "t_fc4dacf17d16bc5f",
+   "agent": "Personal Assistant",
+   "cause_seq": null,
+   "data": {
+    "agent": "Personal Assistant",
+    "tier": "cheap",
+    "tools": [
+     "board.read"
+    ],
+    "brief": {
+     "objective": "Write her answer for: /research tiffin prices in Gwalior",
+     "output_format": "JSON: answer, next_steps",
+     "boundaries": "only facts from the result; plain words",
+     "done_when": "the answer is written",
+     "context": {
+      "request": "/research tiffin prices in Gwalior",
+      "state": "completed",
+      "reason": null,
+      "result": {
+       "status": "partial",
+       "facts": [],
+       "conflicts": [],
+       "summary": "the search did not run: she said no to this call; do not try it again or a variant of it."
+      },
+      "verdict": {
+       "verdict": "partial",
+       "reasons": [
+        "work done so far is backed by tool results"
+       ],
+       "missing": [
+        "a step waits for her yes"
+       ]
+      },
+      "pending_approvals": []
+     }
+    }
+   }
+  },
+  {
+   "seq": 30,
+   "at": "2026-12-29T18:51:38.229401Z",
+   "kind": "model_called",
+   "task_id": "t_fc4dacf17d16bc5f",
+   "agent": "Personal Assistant",
+   "cause_seq": null,
+   "data": {
+    "ok": true,
+    "tier": "cheap",
+    "model": "scripted:cheap",
+    "tokens_in": 1722,
+    "tokens_out": 30,
+    "cached_tokens": null,
+    "tool_calls": 0,
+    "step": 1,
+    "tools_offered": 1
+   }
+  },
+  {
+   "seq": 31,
+   "at": "2026-12-29T18:51:38.232421Z",
+   "kind": "task_state",
+   "task_id": "t_fc4dacf17d16bc5f",
+   "agent": "Personal Assistant",
+   "cause_seq": null,
+   "data": {
+    "from": "working",
+    "to": "completed",
+    "reason": null
+   }
+  },
+  {
+   "seq": 32,
+   "at": "2026-12-29T18:51:38.233294Z",
+   "kind": "task_finished",
+   "task_id": "t_fc4dacf17d16bc5f",
+   "agent": "Personal Assistant",
+   "cause_seq": null,
+   "data": {
+    "state": "completed",
+    "reason": null,
+    "summary": null,
+    "spent": {
+     "tokens": 1752,
+     "cost_micros": 0,
+     "wall_seconds": 0.003,
+     "tool_calls": 0
+    }
+   }
+  },
+  {
+   "seq": 33,
+   "at": "2026-12-29T18:51:38.238837Z",
+   "kind": "answer",
+   "task_id": "t_2c6ef72097d0c977",
+   "agent": "Conductor",
+   "cause_seq": null,
+   "data": {
+    "text": "the search did not run: she said no to this call; do not try it again or a variant of it."
+   }
+  },
+  {
+   "seq": 34,
+   "at": "2026-12-29T18:51:38.240951Z",
+   "kind": "task_state",
+   "task_id": "t_2c6ef72097d0c977",
+   "agent": "Conductor",
+   "cause_seq": null,
+   "data": {
+    "from": "working",
+    "to": "completed",
+    "reason": null
+   }
+  },
+  {
+   "seq": 35,
+   "at": "2026-12-29T18:51:38.243472Z",
+   "kind": "run_finished",
+   "task_id": "t_2c6ef72097d0c977",
+   "agent": "Conductor",
+   "cause_seq": null,
+   "data": {
+    "status": "completed",
+    "error": null
+   }
+  }
+ ],
+ "approvals": []
+}

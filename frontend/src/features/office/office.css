@@ -1,0 +1,26 @@
+/* The office's own utilities, loaded with its lazy chunk so the founder app's first stylesheet
+   does not grow (as the Workbench does). The theme is the app's; only utilities used in this
+   folder are generated here. */
+@import "tailwindcss/theme.css" theme(reference);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+.astra-top,.astra-menu{position:absolute;top:12px;z-index:12;color:white;font:600 14px system-ui}
+.astra-top{left:12px;display:flex;gap:6px}
+.astra-top a,.astra-top button,.astra-menu summary,.astra-menu nav{color:white;text-decoration:none;list-style:none;cursor:pointer;border:1px solid #ffffff36;border-radius:12px;padding:11px 14px;background:#0b1d2ced;box-shadow:0 4px 16px #0002}
+.astra-top a{background:#00675a}
+.astra-menu{right:12px}
+.astra-menu summary{width:fit-content;margin-left:auto}
+.astra-menu nav{margin-top:8px;width:min(364px,94vw);max-height:73vh;overflow:auto}
+@media(max-width:940px){.astra-top+div[role=status]{top:64px;width:max-content;max-width:96%}.astra-top a,.astra-top button,.astra-menu summary{padding:9px;font-size:12px}}
+
+/* Leave the center clear for the task above the agent's desk. */
+@media (min-width: 1150px) {
+  .astra-top + div[role=status] {
+    left: auto;
+    right: 122px;
+    translate: none;
+    transform: none;
+    max-width: 41vw;
+    justify-content: flex-end;
+  }
+}

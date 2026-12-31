@@ -1,0 +1,321 @@
+.ap {
+  --ink: #203932;
+  --edge: #dfe4df;
+  display: grid;
+  grid-template-columns: 238px minmax(0, 1fr);
+  min-height: 100dvh;
+  background: #fcfcf9;
+  color: var(--ink);
+  font:
+    14px/1.55 system-ui,
+    sans-serif;
+}
+.ap aside {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: #eff2eb;
+  border-right: 1px solid var(--edge);
+  padding: 22px 16px;
+  max-height: 100dvh;
+  overflow: auto;
+}
+.ap aside strong {
+  font-size: 18px;
+  letter-spacing: -1px;
+  padding: 0 4px 24px;
+}
+.ap b {
+  color: #ba552e;
+  font-size: 30px;
+  vertical-align: middle;
+}
+.ap button,
+.ap select,
+.ap input:not([type="checkbox"]),
+.ap a {
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: white;
+  padding: 9px 13px;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  max-width: 100%;
+}
+.ap button,
+.ap select,
+.ap summary {
+  cursor: pointer;
+}
+.ap button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.ap aside :is(button, a),
+.ap .mail > div:first-child > button {
+  background: none;
+  border-color: transparent;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.ap button:hover:not(:disabled),
+.ap a:hover,
+.ap .on,
+.ap aside .on,
+.ap .mail > div:first-child > .on {
+  background: #dbe7dc;
+}
+.ap .primary,
+.ap .primary:hover:not(:disabled) {
+  background: #175a49;
+  color: white;
+  border-color: #175a49;
+}
+.ap .primary:hover:not(:disabled) {
+  background: #113d34;
+}
+.ap small,
+.ap p,
+.ap footer,
+.ap summary {
+  font-size: 13px;
+  color: #596d65;
+}
+.ap small {
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  font-size: 11px;
+}
+.ap aside small {
+  margin: 26px 12px 8px;
+}
+.ap aside p,
+.ap footer {
+  padding: 8px 12px;
+}
+.ap footer {
+  margin-top: auto;
+}
+.ap header,
+.ap .actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ap header {
+  border-bottom: 1px solid var(--edge);
+  justify-content: space-between;
+  padding: 17px 4%;
+  font-weight: 600;
+}
+.ap section {
+  max-width: 870px;
+  margin: auto;
+  padding: clamp(44px, 10vh, 112px) 24px 50px;
+}
+.ap h1,
+.ap h2 {
+  font:
+    normal clamp(32px, 4vw, 49px)/1.2 Georgia,
+    serif;
+  letter-spacing: -1.5px;
+  margin: 12px 0 28px;
+}
+.ap h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+.ap article,
+.ap form {
+  background: white;
+  border: 1px solid #d4ddd5;
+  border-radius: 19px;
+  padding: 17px;
+  box-shadow: 0 5px 20px #17312608;
+  margin: 10px 0;
+}
+.ap textarea {
+  width: 100%;
+  border: 0;
+  padding: 8px;
+  font: 16px/1.6 system-ui;
+  min-height: 115px;
+  resize: vertical;
+  background: white;
+}
+.ap textarea:focus {
+  outline: 1px solid #90b9ac;
+  border-radius: 10px;
+}
+.ap .actions {
+  font-size: 13px;
+}
+.ap .actions > :last-child {
+  margin-left: auto;
+}
+.ap .code,
+.ap pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 13px/1.65 monospace;
+  background: #f6f7f4;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 16px 0;
+  max-height: 345px;
+  overflow: auto;
+}
+.ap .code {
+  min-height: 160px;
+}
+.ap .suggest {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 28px 0;
+  font-size: 13px;
+}
+.ap details {
+  margin-top: 22px;
+}
+.ap [role="status"] {
+  background: #fff2d9;
+  padding: 14px 4%;
+  overflow-wrap: anywhere;
+}
+.ap .mail {
+  display: grid;
+  grid-template-columns: minmax(260px, 35%) minmax(0, 1fr);
+  gap: 30px;
+  padding-top: 45px;
+  max-width: 1150px;
+}
+.ap .mail > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 76vh;
+  overflow: auto;
+  padding-right: 14px;
+  border-right: 1px solid var(--edge);
+}
+.ap .mail input {
+  min-width: 90px;
+  flex: 1;
+}
+.ap .mail article {
+  margin-top: 36px;
+}
+.ap main,
+.ap .mail > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  .ap,
+  .ap .mail {
+    display: block;
+  }
+  .ap aside {
+    flex-direction: row;
+    white-space: nowrap;
+    overflow: auto;
+    padding: 9px;
+  }
+  .ap aside strong {
+    padding: 0 12px;
+  }
+  .ap aside small,
+  .ap aside p,
+  .ap footer {
+    display: none;
+  }
+  .ap .mail > div:first-child {
+    max-height: 230px;
+    margin-bottom: 20px;
+  }
+  .ap section {
+    padding: 25px 14px;
+  }
+}
+.ap .lineCard {
+  background: #f4f7f2;
+  border: 1px solid #d8e3d9;
+  border-radius: 15px;
+  padding: 16px 18px;
+  margin: 18px auto;
+  font-size: 13px;
+}
+.ap .lineTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.ap .lineCard ol {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ap .lineCard li {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  text-align: center;
+  font-weight: 500;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.ap .lineCard li:not(:last-child):before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 100%;
+  height: 3px;
+  top: 14px;
+  background: #ced9d1;
+}
+.ap .lineCard li span {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #456458;
+  background: #fff;
+  border: 1px solid #b2c8b9;
+}
+.ap .lineCard li[data-state="done"] span,
+.ap .lineCard li[data-state="done"]:before {
+  background: #19654f;
+  color: #fff;
+}
+.ap .lineCard li[data-state="current"] span {
+  background: #ffdca5;
+  box-shadow: 0 0 0 4px #ed9e3a33;
+}
+.ap .lineCard li[data-state="stop"] span {
+  background: #a3372a;
+  color: white;
+}
+.ap .lineCard .actions {
+  margin-top: 15px;
+}
+.ap .lineCard .actions p {
+  max-width: 70%;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 590px) {
+  .ap .lineCard li {
+    font-size: 10px;
+  }
+  .ap .lineCard {
+    padding: 10px;
+  }
+}

@@ -1,0 +1,6 @@
+/* The Workbench's own utilities, loaded with its lazy chunk so the founder app's first stylesheet
+   does not grow. The theme is the app's (index.css emits its variables); only utilities used in
+   this folder are generated here. */
+@import "tailwindcss/theme.css" theme(reference);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";

@@ -1,0 +1,10 @@
+OpenAI Codex
+Copyright 2025 OpenAI
+
+Portions of ff/tools/fs/patch.py and ff/tools/fs/seek.py are a Python port of
+codex-rs/apply-patch (src/parser.rs, src/streaming_parser.rs, src/seek_sequence.rs,
+src/file_update.rs) from https://github.com/openai/codex (branch main, fetched
+2026-12-29), licensed under the Apache License, Version 2.0 (CODEX-LICENSE.txt).
+Changes: ported to Python; paths confined to the workspace; files staged and
+committed all-or-nothing; a pure-addition chunk with an @@ context line inserts
+after that line instead of at end of file.

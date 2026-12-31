@@ -1,0 +1,12 @@
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.hypothesis
+**/*.egg-info
+frontend/dist
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/*.agents.lock
+.git

@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><title>Links</title></head>
+<body>
+<a href="https://fixtures.test/page2.html">Next page</a>
+<a href="https://fixtures.test/page2.html" target="_blank">Open in new tab</a>
+<a href="https://evil.example/steal">Bad site</a>
+<a href="https://fixtures.test/hop">Redirecting link</a>
+<a href="https://fixtures.test/report.txt" download="../../etc/report?.txt">Download report</a>
+<button id="del" onclick="if (confirm('Delete this item permanently?')) { this.textContent = 'Deleted'; }">Remove item</button>
+<button id="ask" onclick="var v = prompt('Your city?', ''); document.getElementById('out').textContent = 'City: ' + v;">Ask city</button>
+<button id="pop" onclick="window.open('https://evil.example/popup')">Popup</button>
+<p id="out"></p>
+</body></html>

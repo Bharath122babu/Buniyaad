@@ -1,0 +1,11 @@
+<!doctype html>
+<html><head><title>Dynamic</title></head>
+<body>
+<button id="add" onclick="var b=document.createElement('button');b.textContent='Added '+(document.querySelectorAll('.added').length+1);b.className='added';document.body.appendChild(b)">Add item</button>
+<button id="toggle" onclick="this.textContent = this.textContent === 'Show more' ? 'Show less' : 'Show more'">Show more</button>
+<button id="hide" onclick="document.getElementById('victim').hidden = true">Hide victim</button>
+<button id="victim">Victim</button>
+<input id="name" aria-label="Your name">
+<p id="later"></p>
+<button id="slow" onclick="setTimeout(function(){document.getElementById('later').textContent='Loaded results'}, 300)">Load slowly</button>
+</body></html>

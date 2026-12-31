@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><title>Udyam registration</title>
+<style>.card{cursor:pointer} .gone{display:none} .ghost{visibility:hidden}</style></head>
+<body>
+<h1>Register your business</h1>
+<form id="reg" action="https://fixtures.test/register" method="post">
+  <label for="email">Email address</label><input id="email" type="email" name="email" required>
+  <label>Business name <input name="biz" value="Sunita Tiffins"></label>
+  <input aria-label="Mobile number" name="mobile" type="tel">
+  <span id="pin-label">Area PIN code</span><input aria-labelledby="pin-label" name="pincode">
+  <input placeholder="District" name="district">
+  <input title="GST number if any" name="gst">
+  <input type="password" id="pw" name="password"><label for="pw">Password</label>
+  <input name="otp_code" placeholder="OTP">
+  <select name="state"><option value="mp">Madhya Pradesh</option><option value="up" selected>Uttar Pradesh</option></select>
+  <label><input type="checkbox" name="terms"> I agree to the terms</label>
+  <textarea name="about" placeholder="About the business"></textarea>
+  <button type="button" id="check">Check name</button>
+  <button>Register</button>
+</form>
+<form role="search" action="https://fixtures.test/search" method="get">
+  <input type="search" name="q" aria-label="Search schemes"><button>Search</button>
+</form>
+<button hidden>Hidden button</button>
+<button aria-hidden="true">Aria hidden button</button>
+<div class="gone"><button>Inside display none</button></div>
+<button class="ghost">Invisible button</button>
+<button disabled>Disabled button</button>
+<div class="card" id="card"><span>Tiffin plan card</span></div>
+<div onclick="void 0">Onclick div</div>
+<div tabindex="0">Focusable div</div>
+<span role="button">Role button</span>
+<a href="https://fixtures.test/page2.html"><img alt="Go to page two"></a>
+<input type="submit" value="">
+<input type="hidden" name="token" value="x">
+</body></html>

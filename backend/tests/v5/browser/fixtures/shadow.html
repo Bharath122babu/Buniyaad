@@ -1,0 +1,11 @@
+<!doctype html>
+<html><head><title>Widgets</title></head>
+<body>
+<div id="host"></div>
+<iframe id="frame" style="height:100px" srcdoc="<button>Frame button</button><a href='https://fixtures.test/page2.html'>Frame link</a>"></iframe>
+<div contenteditable="true" aria-label="Notes"></div>
+<script>
+  var root = document.getElementById('host').attachShadow({mode: 'open'});
+  root.innerHTML = '<button id="sb">Shadow button</button>';
+</script>
+</body></html>

@@ -89,3 +89,10 @@ def sunita_ops() -> list[dict[str, Any]]:
         {"op": "replace", "path": "/products", "value": s["products"]},
         {"op": "replace", "path": "/plan", "value": s["plan"]},
     ]
+
+
+@pytest.fixture(autouse=True)
+def isolated_inference_ledger(tmp_path, monkeypatch):
+    from ff.agentsys import ledger
+    original = ledger.Ledger
+    monkeypatch.setattr(ledger, "Ledger", lambda: original(tmp_path / "test-usage.sqlite3"))

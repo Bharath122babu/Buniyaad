@@ -1,0 +1,424 @@
+{
+  "started_utc": "2026-12-31T10:14:51.658594+00:00",
+  "elapsed_seconds": 153.8,
+  "seed": 27,
+  "virtual_hours": 5,
+  "events": [
+    {
+      "at": "2026-12-30 09:00",
+      "kind": "ready",
+      "available": 30
+    },
+    {
+      "at": "2026-12-30 09:10",
+      "kind": "reserved",
+      "order": "ticket30_0",
+      "qty": 3,
+      "available": 27
+    },
+    {
+      "at": "2026-12-30 09:15",
+      "kind": "payment",
+      "order": "ticket30_0",
+      "amount": 3000,
+      "method": "UPI"
+    },
+    {
+      "at": "2026-12-30 09:20",
+      "kind": "deliver",
+      "order": "ticket30_0"
+    },
+    {
+      "at": "2026-12-30 09:28",
+      "kind": "reserved",
+      "order": "ticket30_1",
+      "qty": 2,
+      "available": 25
+    },
+    {
+      "at": "2026-12-30 09:33",
+      "kind": "payment",
+      "order": "ticket30_1",
+      "amount": 12000,
+      "method": "cash"
+    },
+    {
+      "at": "2026-12-30 09:38",
+      "kind": "deliver",
+      "order": "ticket30_1"
+    },
+    {
+      "at": "2026-12-30 09:46",
+      "kind": "reserved",
+      "order": "ticket30_2",
+      "qty": 3,
+      "available": 22
+    },
+    {
+      "at": "2026-12-30 09:51",
+      "kind": "payment",
+      "order": "ticket30_2",
+      "amount": 18000,
+      "method": "UPI"
+    },
+    {
+      "at": "2026-12-30 09:56",
+      "kind": "deliver",
+      "order": "ticket30_2"
+    },
+    {
+      "at": "2026-12-30 10:04",
+      "kind": "reserved",
+      "order": "ticket30_3",
+      "qty": 2,
+      "available": 20
+    },
+    {
+      "at": "2026-12-30 10:09",
+      "kind": "payment",
+      "order": "ticket30_3",
+      "amount": 12000,
+      "method": "cash"
+    },
+    {
+      "at": "2026-12-30 10:14",
+      "kind": "deliver",
+      "order": "ticket30_3"
+    },
+    {
+      "at": "2026-12-30 10:22",
+      "kind": "reserved",
+      "order": "ticket30_4",
+      "qty": 2,
+      "available": 18
+    },
+    {
+      "at": "2026-12-30 10:27",
+      "kind": "payment",
+      "order": "ticket30_4",
+      "amount": 12000,
+      "method": "UPI"
+    },
+    {
+      "at": "2026-12-30 10:32",
+      "kind": "deliver",
+      "order": "ticket30_4"
+    },
+    {
+      "at": "2026-12-30 10:40",
+      "kind": "reserved",
+      "order": "ticket30_5",
+      "qty": 1,
+      "available": 17
+    },
+    {
+      "at": "2026-12-30 10:45",
+      "kind": "payment",
+      "order": "ticket30_5",
+      "amount": 6000,
+      "method": "cash"
+    },
+    {
+      "at": "2026-12-30 10:50",
+      "kind": "deliver",
+      "order": "ticket30_5"
+    },
+    {
+      "at": "2026-12-30 10:58",
+      "kind": "reserved",
+      "order": "ticket30_6",
+      "qty": 1,
+      "available": 16
+    },
+    {
+      "at": "2026-12-30 11:03",
+      "kind": "payment",
+      "order": "ticket30_6",
+      "amount": 6000,
+      "method": "UPI"
+    },
+    {
+      "at": "2026-12-30 11:08",
+      "kind": "deliver",
+      "order": "ticket30_6"
+    },
+    {
+      "at": "2026-12-30 11:16",
+      "kind": "reserved",
+      "order": "ticket30_7",
+      "qty": 1,
+      "available": 15
+    },
+    {
+      "at": "2026-12-30 11:21",
+      "kind": "cancel",
+      "order": "ticket30_7"
+    },
+    {
+      "at": "2026-12-30 11:25",
+      "kind": "expense",
+      "amount": 3500,
+      "note": "Market trip"
+    },
+    {
+      "at": "2026-12-30 11:30",
+      "kind": "close",
+      "sales": 84000,
+      "due": 15000
+    },
+    {
+      "at": "2026-12-31 09:00",
+      "kind": "add",
+      "product": "first",
+      "qty": 14
+    },
+    {
+      "at": "2026-12-31 09:00",
+      "kind": "payment",
+      "order": "ticket30_0",
+      "method": "cash",
+      "amount": 15000
+    },
+    {
+      "at": "2026-12-31 09:00",
+      "kind": "ready",
+      "available": 30
+    },
+    {
+      "at": "2026-12-31 09:10",
+      "kind": "reserved",
+      "order": "ticket31_0",
+      "qty": 2,
+      "available": 28
+    },
+    {
+      "at": "2026-12-31 09:15",
+      "kind": "payment",
+      "order": "ticket31_0",
+      "amount": 12000,
+      "method": "UPI"
+    },
+    {
+      "at": "2026-12-31 09:20",
+      "kind": "deliver",
+      "order": "ticket31_0"
+    },
+    {
+      "at": "2026-12-31 09:28",
+      "kind": "reserved",
+      "order": "ticket31_1",
+      "qty": 3,
+      "available": 25
+    },
+    {
+      "at": "2026-12-31 09:33",
+      "kind": "payment",
+      "order": "ticket31_1",
+      "amount": 18000,
+      "method": "cash"
+    },
+    {
+      "at": "2026-12-31 09:38",
+      "kind": "deliver",
+      "order": "ticket31_1"
+    },
+    {
+      "at": "2026-12-31 09:46",
+      "kind": "reserved",
+      "order": "ticket31_2",
+      "qty": 2,
+      "available": 23
+    },
+    {
+      "at": "2026-12-31 09:51",
+      "kind": "payment",
+      "order": "ticket31_2",
+      "amount": 12000,
+      "method": "UPI"
+    },
+    {
+      "at": "2026-12-31 09:56",
+      "kind": "deliver",
+      "order": "ticket31_2"
+    },
+    {
+      "at": "2026-12-31 10:04",
+      "kind": "reserved",
+      "order": "ticket31_3",
+      "qty": 2,
+      "available": 21
+    },
+    {
+      "at": "2026-12-31 10:09",
+      "kind": "payment",
+      "order": "ticket31_3",
+      "amount": 12000,
+      "method": "cash"
+    },
+    {
+      "at": "2026-12-31 10:14",
+      "kind": "deliver",
+      "order": "ticket31_3"
+    },
+    {
+      "at": "2026-12-31 10:22",
+      "kind": "reserved",
+      "order": "ticket31_4",
+      "qty": 2,
+      "available": 19
+    },
+    {
+      "at": "2026-12-31 10:27",
+      "kind": "payment",
+      "order": "ticket31_4",
+      "amount": 12000,
+      "method": "UPI"
+    },
+    {
+      "at": "2026-12-31 10:32",
+      "kind": "deliver",
+      "order": "ticket31_4"
+    },
+    {
+      "at": "2026-12-31 10:40",
+      "kind": "reserved",
+      "order": "ticket31_5",
+      "qty": 2,
+      "available": 17
+    },
+    {
+      "at": "2026-12-31 10:45",
+      "kind": "payment",
+      "order": "ticket31_5",
+      "amount": 12000,
+      "method": "cash"
+    },
+    {
+      "at": "2026-12-31 10:50",
+      "kind": "deliver",
+      "order": "ticket31_5"
+    },
+    {
+      "at": "2026-12-31 10:58",
+      "kind": "reserved",
+      "order": "ticket31_6",
+      "qty": 1,
+      "available": 16
+    },
+    {
+      "at": "2026-12-31 11:03",
+      "kind": "payment",
+      "order": "ticket31_6",
+      "amount": 6000,
+      "method": "UPI"
+    },
+    {
+      "at": "2026-12-31 11:08",
+      "kind": "deliver",
+      "order": "ticket31_6"
+    },
+    {
+      "at": "2026-12-31 11:16",
+      "kind": "reserved",
+      "order": "ticket31_7",
+      "qty": 1,
+      "available": 15
+    },
+    {
+      "at": "2026-12-31 11:21",
+      "kind": "cancel",
+      "order": "ticket31_7"
+    },
+    {
+      "at": "2026-12-31 11:25",
+      "kind": "expense",
+      "amount": 3500,
+      "note": "Market trip"
+    },
+    {
+      "at": "2026-12-31 11:30",
+      "kind": "close",
+      "sales": 84000,
+      "due": 0
+    }
+  ],
+  "units": "paise",
+  "mode": "live drafting",
+  "plan": {
+    "warnings": [],
+    "monthly": 2706000,
+    "remaining": 2200000
+  },
+  "agent_outputs": [
+    {
+      "role": "Market researcher",
+      "text": "Hypothesis 1: A cost-conscious undergraduate student in Gwalior seeking convenient, home-style vegetarian meals.  \nHypothesis 2: Would students regularly choose a nearby pickup option for home-cooked vegetarian meals over existing mess or hostel food?",
+      "model": "kilo:nvidia/nemotron-3.5-lightning:free",
+      "input": 100,
+      "output": 1169
+    },
+    {
+      "role": "Launch planner",
+      "text": "Item: Daily home-style veg thali with staples & seasonal veg, packed for pickup. Experiment: 3-day campus pop-up; track orders, ask \"Would you choose this over mess?\" Post: \"Home-cooked veg lunch plates for Gwalior students! Pickup only, near campus. Fresh daily. Order by morning for noon pickup. DM to join.\" Retention: weekly menu vote to retain interest.",
+      "model": "kilo:nvidia/nemotron-3.5-lightning:free",
+      "input": 173,
+      "output": 2674
+    },
+    {
+      "role": "Content writer",
+      "text": "Sunita Tiffins lunch ₹60 Gwalior pickup only.",
+      "model": "kilo:nvidia/nemotron-3.5-lightning:free",
+      "input": 216,
+      "output": 1333
+    },
+    {
+      "role": "Operations analyst",
+      "text": "Sold 14 units each day vs 30 target, short 16 daily. Concrete test: limit pickup lunch availability to a known student group for one day and tally units claimed to gauge demand relative to the 30-unit target.",
+      "model": "kilo:nvidia/nemotron-3.5-lightning:free",
+      "input": 297,
+      "output": 1839
+    }
+  ],
+  "tokens": 7801,
+  "simulated_feed": [
+    {
+      "channel": "simulation only",
+      "day": "2026-12-30",
+      "post": "Sunita Tiffins lunch ₹60 Gwalior pickup only."
+    }
+  ],
+  "shifts": [
+    {
+      "day": "2026-12-30",
+      "hours": "09:00–11:30 IST",
+      "units": 14,
+      "remaining": 16,
+      "sales": 84000,
+      "due": 15000,
+      "received": 69000,
+      "expense": 3500,
+      "contribution": 51800
+    },
+    {
+      "day": "2026-12-31",
+      "hours": "09:00–11:30 IST",
+      "units": 14,
+      "remaining": 16,
+      "sales": 84000,
+      "due": 0,
+      "received": 99000,
+      "expense": 3500,
+      "contribution": 51800
+    }
+  ],
+  "checks": [
+    "Marketing read the shared goal, Finance note stayed outside Marketing",
+    "Marketing draft saved to the department stream",
+    "16 orders replayed twice",
+    "2 cancellations",
+    "14 deliveries",
+    "advance settled next day",
+    "stock and cash reconcile",
+    "event chain verified"
+  ]
+}

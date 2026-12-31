@@ -1,0 +1,13 @@
+{
+  "minimum_samples": 20,
+  "minimum_success": 0.90,
+  "minimum_tool_accuracy": 0.95,
+  "models": [],
+  "template": {
+    "id": null, "provider": null, "context_window": null, "max_output": null,
+    "tokenizer": null, "input_price": null, "output_price": null, "cached_price": null,
+    "verified": [], "capability_fields": ["tools","parallel_tools","json","vision","reasoning","streaming"],
+    "latency_ms": null, "ttft_ms": null, "tokens_per_second": null, "rate_limits": null,
+    "reliability": null, "coding_score": null, "recovery_rate": null, "benchmarks": {}
+  }
+}

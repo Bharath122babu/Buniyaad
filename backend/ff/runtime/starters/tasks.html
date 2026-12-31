@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ASTRA_PROJECT_NAME</title><style>body{font:15px system-ui;color:#193b37;background:#f4f7f5;margin:0 auto;max-width:860px;padding:5%}h1{letter-spacing:-1px;font-size:34px;margin:12px 0;overflow-wrap:anywhere}small{color:#067e69;font-weight:700;letter-spacing:2px}button,input,a{font:inherit;border-radius:8px;border:1px solid #ccdcd6;padding:9px;background:white;text-decoration:none;color:inherit}button,a{cursor:pointer}button:hover,a,form button{background:#135c50;color:white}span{flex:1;min-width:85px;overflow-wrap:anywhere}form,#list div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}#item{flex:1;min-width:100px}#qty{width:75px}#list div{padding:10px;border-radius:11px;background:white}#list button{font-size:13px}p{line-height:1.6}article{padding:30px 0}</style></head><body><small>TASK BOARD</small><h1>ASTRA_PROJECT_NAME</h1><p id="total"></p><form id="form"><input id="item" aria-label="New entry" placeholder="New task" required maxlength="100"><button>Add</button></form><section id="list"></section><button id="csv">Export CSV</button><p id="note"></p><script>(function startProject(kind,title){
+ const $=id=>document.getElementById(id);
+ const key='astra-v1-'+kind+'-'+title;
+ let rows=kind==='stock'?[['Linen shirt',8],['Denim jacket',2],['Canvas tote',14]]:[['Define the brief',0],['Review prototype',0],['Prepare delivery',0]];
+ try{rows=JSON.parse(localStorage.getItem(key))||rows}catch{}
+ function button(text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;return b}
+ function draw(){
+ $('list').replaceChildren();
+ for(const [i,[name,value]] of rows.entries()){
+ const line=document.createElement('div'),n=document.createElement('span');n.textContent=name;line.append(n);
+ if(kind==='stock'){
+ const qty=document.createElement('b');qty.textContent=value+(value<=3?' · Low':' in stock');if(value<=3)qty.style.color='#b64a21';
+ line.append(qty,button('−',()=>{rows[i][1]=Math.max(0,value-1);save()}),button('+',()=>{rows[i][1]=Math.min(999999,value+1);save()}))
+ }else line.append(button(value?'✓ Done':'Mark done',()=>{rows[i][1]=1-value;save()}));
+ line.append(button('Remove',()=>{rows.splice(i,1);save()}));$('list').append(line)
+ }
+ $('total').textContent=kind==='stock'?rows.length+' products · '+rows.reduce((a,b)=>a+b[1],0)+' units':rows.filter(r=>r[1]).length+' of '+rows.length+' tasks completed';
+ }
+ function save(){try{localStorage.setItem(key,JSON.stringify(rows))}catch{$('note').textContent='In-memory session only. Export to keep your data.'}draw()}
+ $('form').onsubmit=e=>{e.preventDefault();const v=$('item').value.trim();if(v){rows.push([v,kind==='stock'?Number($('qty').value):0]);$('item').value='';save()}};
+ $('csv').onclick=()=>{const content=[kind==='stock'?'Product,Quantity':'Task,Done',...rows.map(([n,v])=>'"'+n.replace(/^(\s*[=+@-])/,"'$1").replaceAll('"','""')+'",'+v)].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/csv'}));a.download='export.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ draw()
+})("tasks",document.title)</script></body></html>

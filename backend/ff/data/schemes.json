@@ -1,0 +1,78 @@
+{
+  "version": "2026-12-29-draft",
+  "note": "Eligibility rules and benefit text are a team draft written from general knowledge. Every entry has verified=false. Check each against the official scheme page and fill source_url before showing it to real founders.",
+  "schemes": [
+    {
+      "id": "udyam_registration",
+      "name": {"hi": "उद्यम रजिस्ट्रेशन", "en": "Udyam Registration"},
+      "authority": "Ministry of MSME, Government of India",
+      "benefit": {"hi": "छोटे काम का मुफ़्त सरकारी रजिस्ट्रेशन। कई योजनाओं में इसकी ज़रूरत होती है।", "en": "Free government registration for small businesses. Many schemes ask for it."},
+      "documents": {"hi": ["आधार", "बैंक खाता"], "en": ["Aadhaar", "Bank account"]},
+      "rule": true,
+      "level": "likely",
+      "source_name": "Udyam Registration portal, Ministry of MSME",
+      "source_url": null,
+      "verified": false
+    },
+    {
+      "id": "pm_mudra_shishu",
+      "name": {"hi": "प्रधानमंत्री मुद्रा योजना: शिशु", "en": "PM Mudra Yojana: Shishu"},
+      "authority": "Department of Financial Services, through banks and lenders",
+      "benefit": {"hi": "छोटे काम के लिए बिना गारंटी का लोन, शिशु श्रेणी में ₹50,000 तक।", "en": "Collateral-free loans for micro businesses; the Shishu category goes up to Rs 50,000."},
+      "documents": {"hi": ["आधार", "पता प्रमाण", "काम की रिपोर्ट"], "en": ["Aadhaar", "Address proof", "Business report"]},
+      "rule": {"and": [{"in": [{"var": "loan_need"}, ["small", "scheme"]]}, {"<=": [{"var": "startup_gap_rupees"}, 50000]}]},
+      "level": "likely",
+      "source_name": "Pradhan Mantri Mudra Yojana",
+      "source_url": null,
+      "verified": false
+    },
+    {
+      "id": "pm_mudra_kishor",
+      "name": {"hi": "प्रधानमंत्री मुद्रा योजना: किशोर", "en": "PM Mudra Yojana: Kishor"},
+      "authority": "Department of Financial Services, through banks and lenders",
+      "benefit": {"hi": "₹50,000 से ₹5 लाख तक का लोन।", "en": "Loans from above Rs 50,000 up to Rs 5 lakh."},
+      "documents": {"hi": ["आधार", "पता प्रमाण", "काम की रिपोर्ट"], "en": ["Aadhaar", "Address proof", "Business report"]},
+      "rule": {"and": [{"in": [{"var": "loan_need"}, ["small", "scheme"]]}, {">": [{"var": "startup_gap_rupees"}, 50000]}, {"<=": [{"var": "startup_gap_rupees"}, 500000]}]},
+      "level": "likely",
+      "source_name": "Pradhan Mantri Mudra Yojana",
+      "source_url": null,
+      "verified": false
+    },
+    {
+      "id": "pmegp",
+      "name": {"hi": "प्रधानमंत्री रोज़गार सृजन कार्यक्रम (PMEGP)", "en": "PM Employment Generation Programme (PMEGP)"},
+      "authority": "KVIC, Ministry of MSME",
+      "benefit": {"hi": "नए काम के लिए बैंक लोन पर सरकारी सब्सिडी।", "en": "Government subsidy on a bank loan for a new business."},
+      "documents": {"hi": ["आधार", "काम की रिपोर्ट", "शिक्षा प्रमाण पत्र (कुछ मामलों में)"], "en": ["Aadhaar", "Business report", "Education certificate (in some cases)"]},
+      "rule": {"==": [{"var": "loan_need"}, "scheme"]},
+      "level": "check",
+      "source_name": "PMEGP e-portal, KVIC",
+      "source_url": null,
+      "verified": false
+    },
+    {
+      "id": "pmfme",
+      "name": {"hi": "पीएम सूक्ष्म खाद्य उद्योग उन्नयन योजना (PMFME)", "en": "PM Formalisation of Micro Food Processing Enterprises (PMFME)"},
+      "authority": "Ministry of Food Processing Industries",
+      "benefit": {"hi": "छोटे खाद्य काम के लिए लोन पर सब्सिडी और प्रशिक्षण।", "en": "Credit-linked subsidy and training for micro food businesses."},
+      "documents": {"hi": ["आधार", "बैंक खाता", "काम की रिपोर्ट"], "en": ["Aadhaar", "Bank account", "Business report"]},
+      "rule": {"in": [{"var": "category"}, ["FOOD_TIFFIN", "FOOD_SNACKS"]]},
+      "level": "check",
+      "source_name": "PMFME scheme, Ministry of Food Processing Industries",
+      "source_url": null,
+      "verified": false
+    },
+    {
+      "id": "pm_svanidhi",
+      "name": {"hi": "पीएम स्वनिधि", "en": "PM SVANidhi"},
+      "authority": "Ministry of Housing and Urban Affairs",
+      "benefit": {"hi": "रेहड़ी-पटरी वालों के लिए छोटा कार्यशील पूँजी लोन।", "en": "Small working-capital loans for street vendors."},
+      "documents": {"hi": ["आधार", "विक्रेता पहचान या सिफ़ारिश पत्र"], "en": ["Aadhaar", "Vendor ID or letter of recommendation"]},
+      "rule": {"and": [{"==": [{"var": "mode"}, "stall"]}, {"in": [{"var": "area_type"}, ["urban", "semi_urban"]]}]},
+      "level": "check",
+      "source_name": "PM SVANidhi, Ministry of Housing and Urban Affairs",
+      "source_url": null,
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": "2026-12-29-demo",
+  "note": "DEMO PLACEHOLDERS, not real market data. The app shows them labelled as demo. Replace with figures your team collects (for example, a price survey of five local tiffin services) and record the source and date.",
+  "facts": [
+    {
+      "id": "demo_gwalior_tiffin_price",
+      "district": "Gwalior",
+      "category": "FOOD_TIFFIN",
+      "kind": "local_price_range",
+      "product_hint": ["thali", "tiffin"],
+      "claim": {"hi": "डेमो: ग्वालियर में घर के टिफ़िन की क़ीमत का दायरा", "en": "Demo: home tiffin price range in Gwalior"},
+      "value": {"low_paise": 5000, "high_paise": 8000},
+      "unit": "per plate",
+      "source_name": "Demo placeholder, replace with a real survey",
+      "source_url": null,
+      "retrieved_at": "2026-12-29",
+      "expires_at": "2027-06-30",
+      "status": "demo"
+    }
+  ]
+}

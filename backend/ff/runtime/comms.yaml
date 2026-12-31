@@ -1,0 +1,45 @@
+# Who may talk to whom (docs/V1_01_PLAN.md section 3). Enforced in the mailbox (comms.send_message) and on every
+# delegation (task.spawn), drawn in the office, and tested (tests/v101/runtime/test_comms.py).
+#   both: [A, B]       A and B may message each other
+#   one_way: [A, B]    A may message B (B answers only through A's own task)
+# The founder reaches every agent; every agent may drop a report in her inbox; only the phone senders may use
+# phone.notify. Names must be agents in ff/runtime/agents/defs.
+founder_can_reach_all: true
+inbox_from_all: true
+phone_senders: [Personal Assistant]
+groups:
+  plan_bay: [System Designer, API Designer, Data Designer, Optimizer]
+  build_bay: [Frontend Builder, Backend Builder, Full-stack Builder]
+  engineering_workers: [System Designer, API Designer, Data Designer, Optimizer, Frontend Builder, Backend Builder,
+                        Full-stack Builder, DevOps Deployer, Verifier, Security Reviewer, Test Engineer, QA Tester]
+  team_leads: [Engineering Lead, Marketing Lead, Finance Lead, Operations Manager]
+both:
+  - [Personal Assistant, Personal Agent]
+  # front office
+  - [Personal Assistant, Orchestrator]
+  - [Personal Assistant, Scribe]
+  - [Orchestrator, team_leads]
+  # engineering: the lead and each of its workers
+  - [Engineering Lead, engineering_workers]
+  # the designers inside the plan bay
+  - [System Designer, API Designer]
+  - [System Designer, Data Designer]
+  # the Verifier checks every engineering stage
+  - [Verifier, engineering_workers]
+  # the Security Reviewer with the Verifier, the builders and DevOps
+  - [Security Reviewer, build_bay]
+  - [Security Reviewer, DevOps Deployer]
+  # other teams: lead and its workers
+  - [Marketing Lead, Market Researcher]
+  - [Marketing Lead, Content Writer]
+  - [Marketing Lead, Growth Planner]
+  - [Finance Lead, Financial Analyst]
+  - [Finance Lead, Compliance Advisor]
+  - [Operations Manager, Customer Support]
+one_way:
+  # work flows plan -> build -> deploy, in order
+  - [plan_bay, build_bay]
+  - [build_bay, DevOps Deployer]
+  # testers send bug tickets to the builders
+  - [Test Engineer, build_bay]
+  - [QA Tester, build_bay]

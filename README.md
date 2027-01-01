@@ -128,6 +128,50 @@ Sunita planned for 30 plates and sold 14 each day. The analyst suggested asking 
 
 **Try it without a model key.** After cloning, open [shift-replay.html](frontend/public/shift-replay.html) in a browser. GitHub shows the source of the file. In the running app, choose **My businesses → Watch a sample business**. The saved replay contains 54 events and works offline.
 
+## System architecture
+
+The launch coach returns a draft to the founder for review. The backend saves the plan and opening stock only after the founder confirms them.
+
+~~~mermaid
+flowchart LR
+    Founder["Founder workspace<br/>React and Electron"] -->|Describe offer or confirm plan| API
+    API -->|Draft and cost preview| Founder
+    Buyer["Buyer browser<br/>Pickup invitation"] -->|POST /v1/shop| API
+    API["FastAPI backend<br/>Launch coach and plan validation<br/>Orders and payments"] <-->|Prompts and drafts| Gateway
+    Gateway["Model gateway<br/>Researcher and planner"]
+    API <-->|SQLAlchemy| DB[("SQLite<br/>Plans, stock, payments,<br/>ledger and department notes")]
+    Replay["Replay script<br/>Writer and analyst"] -->|Scoped notes and shift totals| Gateway
+    Replay -->|Read order totals| API
+    Replay <-->|Office memory service| DB
+
+    classDef client fill:#101e31,color:#fff,stroke:#101e31
+    classDef service fill:#1448a1,color:#fff,stroke:#1448a1
+    classDef model fill:#00776e,color:#fff,stroke:#00776e
+    class Founder,Buyer,DB client
+    class API,Replay service
+    class Gateway model
+~~~
+
+## Agent feedback loop
+
+The live launch coach uses the researcher and planner. The [two-shift replay](docs/Field-notes.md) adds a writer and an analyst. The writer sees shared and Marketing notes. The analyst receives daily totals and suggests a preorder test with one student group. The founder decides whether to revise the offer.
+
+~~~mermaid
+flowchart TD
+    Founder["Founder describes the offer"] --> Research["Researcher<br/>Who might buy?"]
+    Research --> Plan["Planner<br/>Offer and demand test"]
+    Plan --> Review["Founder reviews<br/>price and stock"]
+    Review -->|Confirm| Orders["Order service<br/>SQLite sales totals"]
+    Orders -->|Two simulated shifts| Analyst["Operations analyst<br/>14 plates sold per day<br/>against a target of 30"]
+    Analyst -.->|Proposed preorder test| Founder
+    Plan -->|Marketing brief| Writer["Writer in replay<br/>Private pickup draft"]
+
+    classDef founder fill:#1448a1,color:#fff,stroke:#1448a1
+    classDef agent fill:#00776e,color:#fff,stroke:#00776e
+    class Founder,Review,Orders founder
+    class Research,Plan,Analyst,Writer agent
+~~~
+
 ## Agent safety
 
 ### Should a copywriter see the cash balance?

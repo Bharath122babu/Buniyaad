@@ -148,10 +148,15 @@ def coach(provider, a):
     return [first, second]
 
 
-def install(app, svc, founder, owned, guard, provider):
+class CoachRequest(Idea):
+    plugin: Literal["claude", "codex"] | None = None
+
+
+def install(app, svc, founder, owned, guard, provider, plugins):
     @app.post("/v1/launch/coach")
-    def suggest(body: Idea, founder_id: str = Depends(founder)):
-        return coach(provider(), body)
+    def suggest(body: CoachRequest, founder_id: str = Depends(founder)):
+        selected = plugins.get(body.plugin) if body.plugin else provider()
+        return coach(selected, body)
 
     @app.get("/v1/launch")
     def portfolio(founder_id: str = Depends(founder)):

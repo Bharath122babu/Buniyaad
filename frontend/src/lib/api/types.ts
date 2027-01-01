@@ -364,6 +364,7 @@ export interface SchemeMatch {
 
 export interface AppConfig {
   plan_assistant?: boolean;
+  plan_plugins?: ("claude" | "codex")[];
   offline_ai: boolean;
   speech: string;
   env: string;

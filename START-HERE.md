@@ -21,6 +21,19 @@ If you already have the virtual environment, run the launcher alone. It installs
 
 **Run the business** Select **Orders & cash**. Create a one-use pickup link for a separate local browser session or use Counter sale. Check stock, record the actual payment, then confirm handover. The sale also appears in Hisaab. Never enter that same sale manually. Use **Compare sales to plan** for tracked assumptions or **Test a change** before changing the plan.
 
+### Optional Claude Code and Codex drafting
+
+On a trusted single-user computer, sign in to the installed CLIs and check `claude auth status` and `codex login status`. Use the native executables on PATH. From the same PowerShell window, start the desktop app with the providers you want enabled.
+
+~~~powershell
+$env:FF_PLAN_PLUGINS = "claude,codex"
+.\Start-Buniyaad.cmd
+~~~
+
+Choose a provider in **My businesses** and select **Ask AI for a first offer**. The researcher and planner each make one request. The selected CLI uses its existing authentication and billing arrangement. The app shows input and output tokens for each completed draft, including cached input in the input count. These are request totals. Account balances and subscription limits remain with the provider.
+
+The description and research draft go to the selected provider. Keep personal details out of the description. The CLI runs in a temporary directory with no project tools requested. This setting only enables intake drafting. Clear `FF_PLAN_PLUGINS` and restart to turn it off. If an assistant fails, check its sign-in, network certificate chain and usage limits, or continue manually.
+
 ## 2 · Local web and tests
 
 Install the development dependencies once. The browser-only path uses a different database from Electron.

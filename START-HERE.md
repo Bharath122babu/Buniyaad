@@ -34,6 +34,8 @@ Choose a provider in **My businesses** and select **Ask AI for a first offer**. 
 
 The description and research draft go to the selected provider. Keep personal details out of the description. The CLI runs in a temporary directory with no project tools requested. This setting only enables intake drafting. Clear `FF_PLAN_PLUGINS` and restart to turn it off. If an assistant fails, check its sign-in, network certificate chain and usage limits, or continue manually.
 
+**Claude Code behind a TLS inspection proxy** Use the PEM CA bundle supplied by your network administrator. Set `$env:FF_CLAUDE_CA_BUNDLE = "C:\certs\company-ca.pem"` before starting the desktop app. This overrides `NODE_EXTRA_CA_CERTS` for Claude Code only. The app also passes through Claude Code's certificate store and proxy settings. Restart after changing settings. Keep certificate verification enabled and use only a CA verified by your administrator. See [Claude Code network configuration](https://code.claude.com/docs/en/network-config).
+
 ## 2 · Local web and tests
 
 Install the development dependencies once. The browser-only path uses a different database from Electron.

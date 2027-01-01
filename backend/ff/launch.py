@@ -7,6 +7,7 @@ from sqlalchemy import select
 
 from . import db
 from .agentsys.providers import ProviderError
+from .providers.cli import ClaudeSetupError
 from .runtime.models import ModelError
 from .state import schema, invariants
 from .store import Conflict, StoreError
@@ -109,6 +110,8 @@ def assist(provider, role, instruction, data, language):
                 {"role": "user", "content": data},
             ],
         )
+    except ClaudeSetupError as exc:
+        raise StoreError(str(exc)) from exc
     except (ProviderError, ModelError) as exc:
         raise StoreError(
             "The model could not answer. Retry or continue manually."

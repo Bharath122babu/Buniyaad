@@ -4,6 +4,7 @@ import json
 import os
 import shutil
 import sqlite3
+import ssl
 import subprocess
 import tempfile
 from pathlib import Path
@@ -71,6 +72,29 @@ def parse_codex(output):
             usage.get("cached_input_tokens"), usage.get("reasoning_output_tokens"))
 
 
+class ClaudeSetupError(ProviderError):
+    """Safe to show to the founder without exposing CLI output or credentials."""
+
+
+def _claude_environment(env):
+    for key in ("CLAUDE_CODE_CERT_STORE", "HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY",
+                "https_proxy", "http_proxy", "no_proxy"):
+        if key in os.environ:
+            env[key] = os.environ[key]
+    bundle = os.getenv("FF_CLAUDE_CA_BUNDLE") or env.get("NODE_EXTRA_CA_CERTS")
+    if not bundle:
+        return
+    try:
+        path = Path(bundle).expanduser().resolve(strict=True)
+        ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT).load_verify_locations(cafile=str(path))
+    except (OSError, ValueError, RuntimeError):
+        raise ClaudeSetupError(
+            "Claude Code needs a readable PEM certificate bundle. Check FF_CLAUDE_CA_BUNDLE."
+        ) from None
+    # Resolve before switching to the isolated working directory.
+    env["NODE_EXTRA_CA_CERTS"] = str(path)
+
+
 def _run(command, prompt):
     # Keep the project, its instructions and its credentials out of the CLI workspace.
     allowed = {
@@ -81,13 +105,33 @@ def _run(command, prompt):
         "NODE_EXTRA_CA_CERTS", "SSL_CERT_FILE", "SSL_CERT_DIR",
     }
     env = {key: value for key, value in os.environ.items() if key.upper() in allowed}
+    is_claude = Path(command[0]).stem.lower() == "claude"
+    if is_claude:
+        _claude_environment(env)
     with tempfile.TemporaryDirectory(prefix="buniyaad-draft-") as cwd:
         proc = subprocess.run(
             command, input=prompt.encode("utf-8"), cwd=cwd, env=env,
-            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=90,
-            shell=False, check=True,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90,
+            shell=False, check=False,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
+    if is_claude and proc.returncode:
+        diagnostic = (proc.stdout + proc.stderr).lower()
+        if any(marker in diagnostic for marker in (
+            b"self-signed certificate", b"self_signed_cert_in_chain",
+            b"unable_to_verify_leaf_signature", b"unable to verify the first certificate",
+            b"unable to get local issuer certificate", b"certificate verify failed",
+        )):
+            raise ClaudeSetupError(
+                "Claude Code could not verify the network certificate. Ask your administrator "
+                "for a trusted CA bundle and set FF_CLAUDE_CA_BUNDLE."
+            )
+        if b"credit balance is too low" in diagnostic:
+            raise ClaudeSetupError(
+                "Claude Code reports insufficient API credit. Check the Anthropic account "
+                "used by the CLI or choose another provider."
+            )
+    proc.check_returncode()
     return proc.stdout.decode("utf-8")
 
 

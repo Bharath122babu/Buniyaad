@@ -14,6 +14,8 @@ GHCI 27　·　Founder’s Edge　·　Local prototype
 
 *The view from reception. Walk to a desk to inspect a task, or open **Menu → My businesses** to go straight to the shop.*
 
+[Buniyaad presentation](docs/Buniyaad.pptx)
+
 ## Introduction
 
 **Sunita sold 14 lunches on Wednesday and 14 on Thursday. Why did she collect ₹300 more on Thursday?**

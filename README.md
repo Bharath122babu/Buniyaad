@@ -120,9 +120,36 @@ A specialist receives the context selected for its assignment. The [office memor
 
 ## Plan Board
 
-Select a business. In the office or Projects, type `/library` to save a Markdown or text brief, paste a document, or choose files from a folder. Select **Save included SaaS plan** to load the [pilot brief](docs/service-desk-plan.md). Files stay in the business library until selected for planning. Review the preview before sharing it with a model.
+### Commands and tool calls
 
-Choose **Use on Plan Board** or type `/planboard`. Select departments and press **Start live plan**. Each desk expands to show its inputs, worker history, draft, elapsed time and reported token count.
+Select a business, then type either command in **Office** or **Projects**. Opening a screen or saving a document uses no model tokens. **Start live plan** sends the selected brief to the configured model provider.
+
+| Command | What opens | What to do there |
+|---|---|---|
+| `/library` | Document library | Paste a brief, select Markdown or text files, or choose a folder. Review the selection and save it. |
+| `/planboard` | Plan Board | Preview a saved brief, select departments and start a plan. Expand a desk to inspect its handoffs, attempts, draft and reported tokens. |
+
+To try the [included SaaS brief](docs/service-desk-plan.md), choose **Save included SaaS plan → Use on Plan Board**. The library keeps the original document when a plan starts.
+
+**Who calls what?** The founder uses slash commands to navigate. The [frontend](frontend/src/features/plans/PlanBoard.tsx) calls the [Plan Board API](backend/ff/runtime/plan_board.py) to save documents and control work. The scheduler calls the model with `tools=[]` and writes accepted drafts to memory. Separately, an authorized specialist on an ordinary office assignment can request [read-only tools](#office-tools) such as `sales.summary` with `scope` set to `current_business`.
+
+<details>
+<summary>Trace the API calls from document upload to founder review</summary>
+
+All routes below use the prefix `/v1/businesses/{bid}/plan-board`. The server checks that the signed-in founder owns the selected business.
+
+| Founder action | API call relative to the prefix | Result |
+|---|---|---|
+| Open Library or refresh Plan Board | `GET` at the prefix | Saved document names, departments and the five most recent plans |
+| Save a document | `POST /documents` with `name` and `body` | A document ID for the saved text, up to 12,000 characters |
+| Preview the brief | `GET /documents/{key}` | The document text for review |
+| Start live plan | `POST` at the prefix with `document` and `teams` | A plan ID. The Orchestrator drafts the first assignment. |
+| Stop plan | `POST /{pid}/stop` | Stops accepting results. A provider request already in flight may still consume tokens. |
+| Resume unfinished work | `POST /{pid}/resume` | Requeues unfinished desks and retains accepted drafts. |
+
+During a run the screen checks for updates every 2.5 seconds. Refreshing reads saved state. It does not start another model request. Once every selected desk finishes, the Orchestrator writes its review to company memory and the founder’s Inbox.
+
+</details>
 
 ```mermaid
 flowchart TD

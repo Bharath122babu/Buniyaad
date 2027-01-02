@@ -191,14 +191,24 @@ Settled means the order was delivered and fully paid. A later collection changes
 
 ## Benchmarks
 
-| Local check | Recorded result | Evidence |
-|---|---|---|
-| Plan correctness | 45 of 45 incremental outputs matched full builds across 15 profiles | [Build comparisons](docs/rebuilds.json) |
-| Compiler work | 327 steps executed versus 585 for full builds, **44.1% fewer steps** | [Benchmark script](scripts/benchmark_rebuilds.py) |
-| Concurrent checkout | 25 two-buyer races produced 25 accepted reservations, 25 conflicts and **zero duplicate sales** after retries | [Checkout results](docs/checkout-race.json) |
-| Recorded test suites | 432 frontend tests passed, one skipped. The selected backend run passed 82 tests. | [Test scope and exclusions](VERIFICATION.md) |
+### Live API reconciliation
 
-The compiler benchmark used scripted language and speech providers. The 44.1% reduction measures work skipped. Median build time was 27.3 ms for incremental builds and 30.3 ms for full builds. Price edits alone took 31.3 ms versus 30.3 ms. These local measurements do not establish live model savings or production capacity.
+The benchmark checks whether the model separates prior collections from new sales.
+
+Buniyaad sends two synthetic shifts through FreeLLMAPI. The first call calculates reservations, refunds, deliveries and outstanding balances. The second receives the first answer, adds new stock and reconciles collections against sales. The scorer checks all 15 integers after both calls. Neither prompt includes the answer key.
+
+| Live run · 2027-01-02 UTC | Result |
+|---|---:|
+| Requested model | `openrouter:nvidia/nemotron-3.5-super-vl:free` |
+| Exact field matches | **15 / 15** |
+| First shift | 14.28 s |
+| Second shift | 6.02 s |
+| Total elapsed | 20.3 s |
+| Input / output tokens | 325 / 2,597 |
+
+This is one model calculation with a handoff. It does not measure checkout throughput, database durability or general accuracy. Earlier trials on other routes returned empty answers, timed out, hit rate limits or encountered service errors. The timings above cover the two recorded calls only.
+
+[Request and scoring code](scripts/benchmark_live.py) · [Recorded response and reference values](docs/live-reconciliation.json)
 
 ## Tech stack
 
@@ -214,27 +224,11 @@ The compiler benchmark used scripted language and speech providers. The 44.1% re
 
 ## Developer guide
 
-<details>
-<summary><strong>Install development dependencies and run focused checks</strong></summary>
-
-Run these commands from the repository root after creating the virtual environment. The first line puts the project’s Python on the current PowerShell session’s path so the Test Engineer uses the same environment.
+To run the live benchmark, install the backend dependencies and start the authorized FreeLLMAPI gateway on loopback port 31415. Supply <code>FREELLMAPI_API_KEY</code> through the process environment. The script sends the synthetic task to the selected model and prints numeric results. A missing key or failed request stops the run.
 
 ```powershell
-$env:Path = (Resolve-Path backend\.venv\Scripts).Path + ";" + $env:Path
-backend\.venv\Scripts\python.exe -m pip install -e ".\backend[dev,docs,browser,voice]"
-npm.cmd ci --prefix frontend
-npm.cmd test --prefix frontend -- --maxWorkers=4
-backend\.venv\Scripts\python.exe -m pytest backend/tests/test_compiler.py backend/tests/test_shop.py backend/tests/test_cli_plugins.py backend/tests/v101/runtime/test_assembly.py -q
+backend\.venv\Scripts\python.exe scripts/benchmark_live.py
 ```
-
-To reproduce the benchmarks, run both scripts locally.
-
-```powershell
-backend\.venv\Scripts\python.exe scripts/benchmark_rebuilds.py
-backend\.venv\Scripts\python.exe backend/benchmark_checkout.py
-```
-
-</details>
 
 [Setup guide](START-HERE.md) · [Architecture](docs/Architecture.md) · [Role definitions](backend/ff/runtime/agents/defs/) · [Runtime tests](backend/tests/v101/runtime/) · [Office credits](frontend/public/office-assets/CREDITS.md)
 

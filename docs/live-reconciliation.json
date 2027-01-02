@@ -1,0 +1,55 @@
+{
+  "started_utc": "2027-01-02T05:31:44.508218+00:00",
+  "requested_model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+  "elapsed_seconds": 20.3,
+  "calls": [
+    {
+      "seconds": 14.28,
+      "input_tokens": 122,
+      "output_tokens": 1744
+    },
+    {
+      "seconds": 6.02,
+      "input_tokens": 203,
+      "output_tokens": 853
+    }
+  ],
+  "input_tokens": 325,
+  "output_tokens": 2597,
+  "matched": 15,
+  "fields": 15,
+  "actual": {
+    "accepted": 16,
+    "a_delivered": 12,
+    "stock_left": 4,
+    "a_rejected": 4,
+    "a_sales": 720,
+    "a_net_receipts": 180,
+    "a_due": 540,
+    "b_sales": 1200,
+    "b_receipts": 1740,
+    "total_sales": 1920,
+    "delivered": 28,
+    "rejected_stock": 8,
+    "remaining_stock": 0,
+    "total_contribution": 1276,
+    "final_due": 0
+  },
+  "expected": {
+    "accepted": 16,
+    "a_delivered": 12,
+    "stock_left": 4,
+    "a_rejected": 4,
+    "a_sales": 720,
+    "a_net_receipts": 180,
+    "a_due": 540,
+    "b_sales": 1200,
+    "b_receipts": 1740,
+    "total_sales": 1920,
+    "delivered": 28,
+    "rejected_stock": 8,
+    "remaining_stock": 0,
+    "total_contribution": 1276,
+    "final_due": 0
+  }
+}

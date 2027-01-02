@@ -2,267 +2,244 @@
 
 # Buniyaad · बुनियाद
 
-**A Hindi and English workspace for founders running a business on their own.**
+**A virtual office for founders to assign work to AI specialists, review the results and run daily operations.**
 
-GHCI 27　·　Founder’s Edge　·　Local prototype
+GHCI 27 · Founder’s Edge · Windows desktop prototype
 
-[Introduction](#introduction)　·　[Problem](#problem-statement)　·　[Solution](#solution)　·　[Office tour](#inside-the-office)　·　[Safety](#agent-safety)　·　[Benchmarks](#benchmarks)　·　[Tech stack](#tech-stack)　·　[Setup](#run-locally)
+[Quick start](#quick-start) · [Architecture](#architecture) · [Agents](#agent-coordination) · [Safety](#permissions-and-approval) · [Engineering](#engineering-workflow) · [Business engine](#business-engine) · [Benchmarks](#benchmarks) · [Tech stack](#tech-stack)
 
 </div>
 
-![The actual Buniyaad office in first-person view. Department signs line the central corridor and the top bar shows work waiting for the founder.](docs/office.png)
+![Buniyaad’s 3D office from reception, with department desks, task status and founder controls](docs/office.png)
 
-*The view from reception. Walk to a desk to inspect a task, or open **Menu → My businesses** to go straight to the shop.*
+## What Buniyaad does
 
-## Introduction
+A solo founder often manages planning, customer outreach, stock and cash across separate tools. A change to a price or budget can leave the plan, catalogue and sales targets out of sync.
 
-**Sunita sold 14 lunches on Wednesday and 14 on Thursday. Why did she collect ₹300 more on Thursday?**
+Buniyaad keeps those records in one workspace. The founder sets the goals, delegates work and approves changes. AI specialists research and draft. Business services calculate amounts, reserve inventory and record sales.
 
-If she takes the extra money as a sign that demand is growing, she might buy more vegetables tomorrow. Her order book tells a different story. A student came back on Thursday to settle Wednesday’s bill.
+The office has **26 defined roles across five departments**. The 3D view shows which tasks are running or waiting for a decision. Open **Menu → My businesses** to work directly with the records.
 
-That distinction is the reason we built Buniyaad. It helps a founder turn a skill into a first offer, keep track of what actually happened, and decide what to try next.
+| Department | What the founder can review |
+|---|---|
+| Front office | Company goals, assignments, handoffs and reports |
+| Engineering | Build plans, file changes, test results and verification feedback |
+| Marketing | Customer research, demand tests and launch drafts |
+| Finance | Setup costs, unit economics, cash requirements and alternative plans |
+| Operations | Stock, pickup orders, handovers, payments and unpaid balances |
 
-Sunita runs a fictional tiffin service in Gwalior. Her two mornings come from a [reproducible simulation](docs/Field-notes.md). The software processed the orders, recorded the payments and generated the agent drafts. No real customers were involved.
+## Quick start
 
-## Problem statement
+Install Python 3.13, Node.js 24 and npm on Windows. Python 3.12 is also supported. Run these commands from the repository root in PowerShell.
 
-A home cook can know the cost of every ingredient and still struggle to answer three questions.
+```powershell
+py -3.13 -m venv backend\.venv
+.\Start-Buniyaad.cmd
+```
 
-- **Before opening**, can I cover my setup costs and still afford ingredients?
-- **During lunch**, which orders are spoken for, which have been handed over, and who still owes money?
-- **Before buying ingredients again**, did more people want lunch, or did someone finally pay an old bill?
+The first launch downloads dependencies, builds the frontend and opens Electron. The local API listens on <code>127.0.0.1:18573</code>.
 
-The person answering those questions may also be cooking, taking calls and packing every order. Asking her to keep a business plan, a sales sheet and a chat assistant up to date means asking her to enter the same facts several times.
+1. Choose Hindi or English and review the consent settings.
+2. Open **My businesses**. Choose **I have an idea** to develop an offer or **I already sell** to enter current costs and opening stock.
+3. Preview the figures and confirm. Open **Orders & cash** for daily work, **Compare sales to plan** to check performance or **Test a change** to compare alternatives.
 
-The Founder’s Edge challenge is to make that work manageable for someone who cannot hire a planner, a bookkeeper and a marketing team.
+Manual setup, calculations and local orders work without a model key. The compiler uses scripted copy by default. Live drafting supports a configured gateway or optional Claude Code and Codex integrations. The launch coach reports usage by role. Provider billing and account limits still apply.
 
-## Solution
-
-Buniyaad gives each business its own plan, order book and history. The founder can speak or type in Hindi or English. Generative AI helps with the open questions, such as whom to approach and how to describe an offer. The application calculates prices, stock and balances from the numbers the founder confirms.
-
-### What you get
-
-| Starting point | What you bring | What you leave with |
-|---|---|---|
-| **I have an idea** | A skill, a possible customer and the time and money you can spare | A proposed first offer, a demand test, a costed plan and a draft announcement |
-| **I already sell** | One current product or service, its costs, available units and daily capacity | An opening stock count, pickup orders, a packing list, payment records and daily totals |
-| **I want to grow** | Recorded sales and a change you’re considering | A comparison with your target and a way to try a different price, volume or budget before adopting it |
-
-Each workspace starts with one offer. You can switch between businesses without mixing their stock. Existing sellers enter opening figures manually. Historical invoices and bank transactions are outside the current intake.
-
-## Inside the office
-
-### 1 · Before opening, find the first buyer
-
-Sunita starts with a question she could ask in her own kitchen.
-
-> मैं सुबह चार घंटे काम कर सकती हूँ। क्या ग्वालियर के छात्र ₹60 में घर का बना खाना लेने आएँगे?
->
-> I can work four hours in the morning. Would students in Gwalior pick up a home-cooked lunch for ₹60?
-
-With live coaching enabled, the researcher suggests a student who wants an alternative to hostel food. The planner gets that suggestion and proposes a small campus pickup trial. Sunita can edit the proposal before saving it.
-
-She enters **₹60 per plate**, **₹23 in direct costs** and **six minutes of preparation per plate**. Thirty plates take three of her four available hours. Each sale leaves ₹37 before overhead. She has enough time to make thirty. She still needs a reason to believe thirty people will buy.
-
-The launch kit includes a price board, catalogue, first-month plan, business report and spoken summary. The [business compiler](#how-a-change-reaches-the-business-plan) keeps the calculations behind those materials connected.
-
-### 2 · At the writer’s desk, check the promise
-
-![The Content Writer working on a launch post for Sunita Tiffins. The desk monitor and task board show the current assignment.](docs/writer.png)
-
-*An earlier live office rehearsal. The task board names the assignment and the monitor shows its status. Press **E** at the desk to inspect the work.*
-
-In the recorded two-shift simulation, the planner suggested taking orders in the morning for noon pickup. Sunita had never promised a noon pickup. The final writer draft kept the agreed price and city and left out the time.
-
-> Sunita Tiffins lunch ₹60 Gwalior pickup only.
-
-That is the actual draft. It went into the simulated Marketing feed. Sunita would still need to add a collection point and review the wording before sending it to anyone.
+[Installation, provider configuration and troubleshooting](START-HERE.md)
 
 <details>
-<summary><strong>Office map and keyboard controls</strong></summary>
+<summary><strong>Office controls</strong></summary>
 
-![Overhead view of the office showing the central aisle and the desks in each department.](docs/office-map.png)
-
-| To do this | Use |
+| Control | Action |
 |---|---|
-| Move through the office | Click the scene, then use WASD or the arrow keys |
-| See the whole floor | O |
-| Find the writer | Type <code>/go Content Writer</code> in the command box |
-| Inspect a nearby agent’s computer | E |
-| Speak to the nearby agent | Hold T, then release |
-| See the controls or leave a panel | K for help, Esc to leave |
-| Skip the 3D floor | Open **My businesses** or visit <code>/launch</code> after signing in |
-
-The office groups work into Front office, Marketing, Finance, Operations and Engineering. A desk shows a role. The activity indicator tells you whether that role has a running task.
+| WASD or arrow keys | Walk through the office |
+| O | Toggle the floor overview |
+| E | Inspect a nearby agent’s computer |
+| Hold T | Speak to a nearby agent when voice is configured |
+| K | Show the keyboard guide |
+| Esc | Leave a desk or panel |
 
 </details>
 
-### 3 · At 9:20, three lunches leave the kitchen
+## Architecture
 
-The first customer reserves three plates. Available stock falls from 30 to 27. The customer pays ₹30 by UPI and collects the food. Sunita records the payment and confirms handover.
+The application has two paths. The agent runtime coordinates assignments and tool access. Business services maintain the plan, inventory and ledger. Both expose their results through the same interface.
 
-![Orders and cash screen with ₹180 in delivered sales, ₹30 received, ₹150 still due and 27 plates available. A payment reminder is open for review.](docs/first-order.png)
+```mermaid
+flowchart TB
+    UI["Workspace and 3D office"] --> API["FastAPI"]
+    API --> R["Agent runtime"]
+    API --> B["Business services"]
+    R --> M["Model providers"]
+    R --> T["Tool registry"]
+    R --> K["Task history"]
+    B --> C["Plan compiler"]
+    B --> L["Orders and ledger"]
+    K --> DB[("SQLite")]
+    C --> DB
+    L --> DB
+```
 
-*A recreation of the first order in the running app. Read the top row from left to right, then find the outstanding ₹150 beside Buyer 1.*
+[Database schema, API routes and storage design](docs/Architecture.md)
 
-The sale is worth ₹180. Only ₹30 has come in. The remaining ₹150 stays attached to the order. The app prepares a reminder from those figures. It waits for Sunita to decide whether to use it.
+## Agent coordination
 
-When the customer pays the next morning, Sunita records one collection. The kitchen does not receive a second order, stock stays unchanged, and the sales ledger still contains one sale.
+The [router](backend/ff/runtime/router.py) respects direct assignments first. Otherwise it matches the request to role descriptions and prior successful work. When confidence is low, it asks the founder to clarify. The [conductor](backend/ff/runtime/runtime.py) then checks capacity, permissions and available tools before scheduling work.
 
-### 4 · At closing time, decide what to cook tomorrow
+```mermaid
+sequenceDiagram
+    actor F as Founder
+    participant C as Conductor
+    participant R as Router
+    participant A as Specialist
+    participant S as Task store
+    F->>C: Submit a goal
+    C->>R: Find a role and model tier
+    opt More detail needed
+        R-->>F: Ask for clarification
+        F->>R: Refine the request
+    end
+    R-->>C: Return assignment
+    C->>S: Record task and routing decision
+    C->>A: Send brief and permitted context
+    A->>S: Record results and evidence
+    S-->>C: Update task status
+    C-->>F: Present the result for review
+```
 
-| Simulated morning | Plates sold | Sales | Money received | Still owed |
-|---|---:|---:|---:|---:|
-| Wed, Dec 30 | 14 | ₹840 | ₹690 | ₹150 |
-| Thu, Dec 31 | 14 | ₹840 | ₹990 | ₹0 |
+### Shared memory
 
-**The ₹300 difference comes from one ₹150 balance.** Wednesday’s receipts fell ₹150 below sales. Thursday’s receipts rose ₹150 above sales when the balance came in. The number of plates sold never changed.
+A specialist receives the context selected for its assignment. The [office memory reader](backend/ff/runtime/factory.py) retrieves the latest goal and up to four recent notes or results from each eligible stream. It uses up to 330 characters from each entry.
 
-Sunita planned for 30 plates and sold 14 each day. The analyst suggested asking one student group for preorders. That gives her a concrete question to answer before spending more on ingredients. The app’s longer-term sales checks wait for at least five observed days.
+| Scope | Contents |
+|---|---|
+| Business | Founder-owned plan versions, stock, orders and sales history |
+| Company | Shared goals and notes available across departments |
+| Department | The assigned team’s goals, notes and recent results |
+| Run | Task tree, versioned working state, messages and execution events |
 
-[![Interactive replay paused at the second close, showing 16 available plates, ₹840 in sales and ₹990 collected.](docs/replay-preview.png)](frontend/public/shift-replay.html)
+## Permissions and approval
 
-*Replay the two mornings. Choose **Dec 30 close**, press **Next event** twice and watch yesterday’s payment arrive. Select a role beneath the timeline to read its saved response.*
+A shared conversation can expose every participant to the same information. Buniyaad checks **what a role can read, whom it can contact and which tools it can use** separately. The [communication policy](backend/ff/runtime/comms.yaml) governs messages and delegation. The [tool registry](backend/ff/runtime/registry.py) checks the role, device availability, arguments and remaining task budget before execution.
 
-**Try it without a model key.** After cloning, open [shift-replay.html](frontend/public/shift-replay.html) in a browser. GitHub shows the source of the file. In the running app, choose **My businesses → Watch a sample business**. The saved replay contains 54 events and works offline.
-
-## Agent safety
-
-### Should a copywriter see the cash balance?
-
-A simple way to build a team of AI agents is to put the full conversation, financial records and available tools into every agent’s prompt. That makes passing work around easy. It also gives a copywriter access to information that has no place in a lunch announcement.
-
-Buniyaad separates the information a role receives from the actions it can take. The comparison below uses a hypothetical team with shared context and unrestricted tools. Other agent systems can implement similar safeguards. We have not run a head-to-head security evaluation.
-
-| Failure to prevent | How Buniyaad handles it | What we checked |
-|---|---|---|
-| A private cash figure reaches Marketing | The office memory reader selects the shared stream and the assigned department. | A Finance-only ₹40,000 note was present for Finance and absent from the writer’s context. [Replay code](scripts/replay_business.py) |
-| A persuasive draft changes the books | The launch researcher and planner receive no tools. The founder reviews the inputs before the server commits a plan. | Preview left the plan at version zero. A repeated confirmation did not add opening stock twice. [Launch test](backend/tests/test_launch.py) |
-| A customer edits the price or buys the last item twice | The server checks the quoted price and reserves stock in a database transaction. | A changed price was rejected. Two customers competing for the last unit could not both reserve it. [Order test](backend/tests/test_shop.py) |
-| A retry duplicates a sale | Each shop action has a request key. Reusing it with a different payload produces a conflict. | We repeated the winning order and handover in 25 rounds. The ledger contained 25 sales. [Race results](docs/checkout-race.json) |
-| A burst of model requests exceeds the local allowance | The usage meter reserves capacity before sending requests and reconciles usage afterwards. | Sixteen concurrent attempts each requested a quarter of the test limit. Four reservations succeeded. [Budget tests](backend/tests/test_global_budget.py) |
-
-**Where human judgment still matters.** Sunita can accidentally put private information in a shared note. A model can propose an unsupported pickup time. A recorded UPI payment can be wrong if she enters it incorrectly. The model gateway may forward an opted-in prompt to an external provider. Use fictional data in the demo and keep the server on loopback.
-
-## How a change reaches the business plan
-
-Suppose Sunita has to return ₹15,000 of her ₹40,000 in savings to the household budget. She still needs ₹18,000 for equipment. Her cash after setup falls from **₹22,000 to ₹7,000**. The price of a lunch is still ₹60.
-
-The compiler records which inputs each calculation or document reads. When Sunita approves the new budget, it checks those dependencies. A step whose inputs match can reuse its earlier result. If a recalculation produces the same output, the change can stop there.
-
-~~~mermaid
+```mermaid
 flowchart TD
-    A[Founder approves a change] --> B[Save a new business version]
-    B --> C{Did this step use a changed input?}
-    C -->|No| D[Reuse the earlier result]
-    C -->|Yes| E[Run the step]
-    E --> F{Did its output change?}
-    F -->|No| G[Stop this branch]
-    F -->|Yes| H[Check dependent steps]
-    H --> C
-~~~
+    A["Requested tool call"] --> B{"Checks pass?"}
+    B -->|No| X["Stop and report the reason"]
+    B -->|Yes| C{"Needs approval?"}
+    C -->|Yes| D{"Founder review"}
+    D -->|Decline| X
+    D -->|Approve| E["Acquire resource leases"]
+    C -->|No| E
+    E --> F["Run tool and log outcome"]
+```
 
-In the seeded Sunita example, four steps ran, two produced different results and nine reused earlier work. The price board stayed intact. The [architecture guide](docs/Architecture.md) shows the database relationships, department memory, order lifecycle and API routes.
+The launch researcher and planner have no execution tools. Code, terminal, browser and desktop access have additional restrictions. Keep operator access disabled for ordinary use. Review shared notes before enabling a live provider, since the provider may receive the selected context.
+
+## Engineering workflow
+
+The [build workflow](backend/ff/runtime/assembly.py) separates implementation from testing. The conductor checks recorded work before advancing to the next role.
+
+```mermaid
+flowchart TD
+    D["System Designer"] -->|Build order| B["Full-stack Builder"]
+    B -->|Recorded file change| T["Test Engineer"]
+    T --> G{"Test evidence"}
+    G -->|Failed tests| B
+    G -->|Missing or refused| S["Stop and report"]
+    G -->|Passed| V["Verifier"]
+    V -->|Accepted| P["Personal Assistant handoff"]
+```
+
+A passing test stage requires a successful command, an exit code of zero, at least one passing test and no reported failures. A text summary alone cannot satisfy the check.
+
+## Business engine
+
+### Planning and revisions
+
+The [compiler](backend/ff/compiler/engine.py) tracks the inputs used by each calculation and document. It produces a price board, catalogue, 30-day plan, business report and spoken summary. The founder can compare a [plan branch](backend/ff/forks.py) with the active version before proposing a change.
+
+```mermaid
+flowchart TD
+    A["Approved edit"] --> B["Save plan version"]
+    B --> C{"Inputs changed?"}
+    C -->|No| D["Reuse saved result"]
+    C -->|Yes| E["Recalculate this step"]
+    E --> F{"Output changed?"}
+    F -->|No| G["Stop this branch"]
+    F -->|Yes| H["Check dependent steps"]
+    H --> C
+```
+
+### Orders and cash
+
+The [order service](backend/ff/operations.py) records reservations, deliveries and payments separately. Money is stored in integer paise. A request key prevents a retry from recording the same action twice.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Reserved: Reserve available units
+    Reserved --> Reserved: Record advance or refund
+    Reserved --> Cancelled: Release units after refunding any advance
+    Reserved --> Delivered: Confirm handover and book sale
+    Delivered --> Delivered: Record partial payment
+    Delivered --> Settled: Balance reaches zero
+    Cancelled --> [*]
+    Settled --> [*]
+```
+
+Settled means the order was delivered and fully paid. A later collection changes receipts without creating a second sale. The [ledger](backend/ff/ledger.py) compares confirmed activity against the plan once enough observations are available.
 
 ## Benchmarks
 
-### Does selective rebuilding give the same answer?
+| Local check | Recorded result | Evidence |
+|---|---|---|
+| Plan correctness | 45 of 45 incremental outputs matched full builds across 15 profiles | [Build comparisons](docs/rebuilds.json) |
+| Compiler work | 327 steps executed versus 585 for full builds, **44.1% fewer steps** | [Benchmark script](scripts/benchmark_rebuilds.py) |
+| Concurrent checkout | 25 two-buyer races produced 25 accepted reservations, 25 conflicts and **zero duplicate sales** after retries | [Checkout results](docs/checkout-race.json) |
+| Recorded test suites | 432 frontend tests passed, one skipped. The selected backend run passed 82 tests. | [Test scope and exclusions](VERIFICATION.md) |
 
-We tested a home lunch service, a tailoring business and a snack stall. Each had five combinations of prices and savings. For each of those 15 profiles, we changed one input at a time and compared the result with a full build of that same edited version.
-
-**45 of 45 output comparisons matched.** The incremental builds executed 327 of the 585 steps taken by full builds, a **44.1% reduction in steps**.
-
-| Change | Cases | Median steps run | Incremental median | Full median |
-|---|---:|---:|---:|---:|
-| Reduce savings by ₹15,000, stopping at zero | 15 | 4 of 13 | 23.7 ms | 30.0 ms |
-| Raise the first item’s price by ₹5 | 15 | 10 of 13 | 31.3 ms | 30.3 ms |
-| Halve the first item’s daily target | 15 | 7 of 13 | 27.3 ms | 30.7 ms |
-| **All edits** | **45** | **7 of 13** | **27.3 ms** | **30.3 ms** |
-
-The price edit was about one millisecond slower with selective rebuilding. It affects most of the plan, leaving less work to skip. These timings cover local builds with scripted text and speech. They do not measure live inference speed or token savings.
-
-<details>
-<summary><strong>Method, raw observations and reproduction commands</strong></summary>
-
-Windows, Python 3.13.17, in-memory SQLite, FakeLLM and FakeSpeech. Each pair starts with a fresh business and an initial full build. We approve one change, time an incremental build, then force a full build of the same version. The order is fixed to prevent the full build from filling the cache for the edit. The benchmark compares the complete derived objects. It counts both recomputed and early-stop steps as executed.
-
-Each pair ran once. The median combines variations in inputs, not repeated timing samples for a single plan. Treat millisecond differences as descriptive. The currency checker found zero amounts outside its allowed set in 555 extracted mentions. A number appearing in the allowed set does not prove that the sentence used it correctly.
-
-After [development setup](START-HERE.md), run from the repository root.
-
-~~~powershell
-backend\.venv\Scripts\python.exe scripts/benchmark_rebuilds.py
-backend\.venv\Scripts\python.exe backend/benchmark_checkout.py
-backend\.venv\Scripts\python.exe scripts/replay_business.py --seed 27
-~~~
-
-[Build benchmark](scripts/benchmark_rebuilds.py) · [45 raw pairs](docs/rebuilds.json) · [Checkout benchmark](backend/benchmark_checkout.py) · [Checkout results](docs/checkout-race.json)
-
-</details>
-
-### Can two customers reserve the last plate?
-
-We offered one unit to two customers at the same time, using separate invitations. We repeated this 25 times against a file-backed SQLite database. Each round also repeated the winning request and the delivery confirmation.
-
-| Check | Observed |
-|---|---:|
-| Initial requests | 50 |
-| Accepted reservations | 25 |
-| Out-of-stock conflicts | 25 |
-| Repeated order and delivery requests | 50 |
-| Confirmed sales in the ledger | 25 |
-| Duplicate sales | 0 |
-
-This checks consistency under a specific two-buyer race. It does not establish how many customers a hosted service could support.
-
-### What did the live model actually do?
-
-The [recorded run](docs/replay.json) used one model through FreeLLMAPI and Kilo, **NVIDIA Nemotron 3.5 Lightning**. The interactive coach uses the first two roles. The simulation adds the writer and analyst and passes the outputs between them.
-
-| Role | Work returned | Reported tokens |
-|---|---|---:|
-| Market researcher | A likely buyer and a question about hostel meals | 1,269 |
-| Launch planner | A pickup offer and a campus trial | 2,847 |
-| Content writer | A draft with Gwalior and the ₹60 price | 1,549 |
-| Operations analyst | The 16-plate gap and a preorder experiment | 2,136 |
-| **Four returned outputs** | **786 input and 7,015 output tokens** | **7,801** |
-
-Five simulated hours ran in **153.8 seconds** on December 31, 2026. That time includes the model calls and the local scenario. Earlier attempts included a gateway failure and a truncated draft. [Field notes and limitations](docs/Field-notes.md) document those attempts separately.
+The compiler benchmark used scripted language and speech providers. The 44.1% reduction measures work skipped. Median build time was 27.3 ms for incremental builds and 30.3 ms for full builds. Price edits alone took 31.3 ms versus 30.3 ms. These local measurements do not establish live model savings or production capacity.
 
 ## Tech stack
 
-| Part | Technology | Responsibility |
-|---|---|---|
-| Founder screens | React 19, TypeScript, Tailwind, TanStack Query, Zustand | [Intake](frontend/src/features/intake/Launch.tsx), business switching and [daily operations](frontend/src/features/studio/Orders.tsx) |
-| 3D office | Three.js, React Three Fiber, Electron | [Office floor](frontend/src/features/office), desks, task status and [desktop shell](desktop/main.cjs) |
-| Speech and AI | Local faster-whisper, OpenAI-compatible gateway, FreeLLMAPI | Voice transcription and [role-specific drafts](backend/ff/launch.py) |
-| Business rules | Python, FastAPI, Pydantic | [Financial calculations](backend/ff/nodes/finance.py), [stock and payments](backend/ff/operations.py), request validation |
-| Storage | SQLAlchemy, SQLite | [Versioned plans](backend/ff/store.py), orders, ledger entries and [office memory](backend/ff/runtime/factory.py) |
-| Verification | pytest, Vitest, Playwright | [Automated checks](VERIFICATION.md), [browser rehearsal](scripts/rehearse_forge.py) and [seeded replay](scripts/replay_business.py) |
+| Layer | Technologies |
+|---|---|
+| Interface | React 19, TypeScript, Tailwind CSS, Vite |
+| Client state | Zustand, TanStack Query |
+| Office and desktop | Three.js, React Three Fiber, Electron |
+| API and storage | Python, FastAPI, Pydantic, SQLAlchemy, SQLite |
+| AI and voice | OpenAI-compatible gateway, optional Claude Code and Codex integrations, faster-whisper |
+| Routing and execution | TF-IDF, optional embeddings, task queues, resource leases |
+| Testing | pytest, Hypothesis, Vitest, Playwright |
 
-## Run locally
+## Developer guide
 
-**To explore the story**, clone the repository and open <code>frontend/public/shift-replay.html</code>. You do not need a server or an API key.
+<details>
+<summary><strong>Install development dependencies and run focused checks</strong></summary>
 
-**To run the application on Windows**, install Python 3.13, Node.js 24 and npm. Open PowerShell in the repository root.
+Run these commands from the repository root after creating the virtual environment. The first line puts the project’s Python on the current PowerShell session’s path so the Test Engineer uses the same environment.
 
-~~~powershell
-py -3.13 -m venv backend\.venv
-.\Start-Buniyaad.cmd
-~~~
+```powershell
+$env:Path = (Resolve-Path backend\.venv\Scripts).Path + ";" + $env:Path
+backend\.venv\Scripts\python.exe -m pip install -e ".\backend[dev,docs,browser,voice]"
+npm.cmd ci --prefix frontend
+npm.cmd test --prefix frontend -- --maxWorkers=4
+backend\.venv\Scripts\python.exe -m pytest backend/tests/test_compiler.py backend/tests/test_shop.py backend/tests/test_cli_plugins.py backend/tests/v101/runtime/test_assembly.py -q
+```
 
-Choose Hindi or English, review consent, then open **My businesses**. Choose **I have an idea** or **I already sell**. The guided interview asks one question at a time. Some operations and technical screens are English-only.
+To reproduce the benchmarks, run both scripts locally.
 
-Manual setup, calculations and orders work locally. Live coaching requires a configured gateway. The default compiler uses scripted copy. The [setup guide](START-HERE.md) covers browser mode, model configuration, speech, testing and troubleshooting.
+```powershell
+backend\.venv\Scripts\python.exe scripts/benchmark_rebuilds.py
+backend\.venv\Scripts\python.exe backend/benchmark_checkout.py
+```
 
-## What remains to be tested
+</details>
 
-Buniyaad creates a local workspace. It does not register a legal business, import a seller’s history, verify bank deposits or publish social posts. A pickup link on loopback works on the host computer. The simulation demonstrates software behavior and cannot tell us whether students in Gwalior want this lunch.
+[Setup guide](START-HERE.md) · [Architecture](docs/Architecture.md) · [Role definitions](backend/ff/runtime/agents/defs/) · [Runtime tests](backend/tests/v101/runtime/) · [Office credits](frontend/public/office-assets/CREDITS.md)
 
-The next useful test is a week with willing sellers. Can a first-time founder make an offer without help? How long does evening reconciliation take? How many unpaid orders get missed? Does asking for preorders reduce unsold portions?
+## Prototype scope
 
-Those answers would tell us whether Sunita can spend less time reconstructing yesterday and make a better decision about tomorrow’s lunch.
+Buniyaad runs on a trusted local computer. Keep the server on loopback. Intake supports Hindi and English. Some operations and technical views are English-only.
 
----
-
-[Founder’s Edge submission](docs/Founder-Edge-Pitch.md) · [Four-minute walkthrough](docs/Demo.md) · [Test record](VERIFICATION.md) · [Office asset credits](frontend/public/office-assets/CREDITS.md)
+Each business starts with one offer. Payment entries reflect what the founder records. Bank verification, historical invoice imports, company registration, automatic publishing and hosted multi-user operation are outside the current prototype.

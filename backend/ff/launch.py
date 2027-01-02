@@ -7,6 +7,7 @@ from sqlalchemy import select
 
 from . import db
 from .agentsys.providers import ProviderError
+from .providers.cli import ClaudeSetupError
 from .runtime.models import ModelError
 from .state import schema, invariants
 from .store import Conflict, StoreError
@@ -109,6 +110,8 @@ def assist(provider, role, instruction, data, language):
                 {"role": "user", "content": data},
             ],
         )
+    except ClaudeSetupError as exc:
+        raise StoreError(str(exc)) from exc
     except (ProviderError, ModelError) as exc:
         raise StoreError(
             "The model could not answer. Retry or continue manually."
@@ -148,10 +151,15 @@ def coach(provider, a):
     return [first, second]
 
 
-def install(app, svc, founder, owned, guard, provider):
+class CoachRequest(Idea):
+    plugin: Literal["claude", "codex"] | None = None
+
+
+def install(app, svc, founder, owned, guard, provider, plugins):
     @app.post("/v1/launch/coach")
-    def suggest(body: Idea, founder_id: str = Depends(founder)):
-        return coach(provider(), body)
+    def suggest(body: CoachRequest, founder_id: str = Depends(founder)):
+        selected = plugins.get(body.plugin) if body.plugin else provider()
+        return coach(selected, body)
 
     @app.get("/v1/launch")
     def portfolio(founder_id: str = Depends(founder)):

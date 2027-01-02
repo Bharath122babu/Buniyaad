@@ -26,7 +26,12 @@ export function Launch() {
     queryKey: ["portfolio", session.founderId],
     queryFn: api.portfolio,
   });
-  const enabled = useConfig().data?.plan_assistant;
+  const config = useConfig().data;
+  const plugins = config?.plan_plugins ?? [];
+  const enabled = plugins.length > 0 || config?.plan_assistant;
+  const [selection, select] = useState<string>();
+  const plugin = selection === "gateway" ? undefined : selection ?? plugins[0];
+  const providerName = plugin === "claude" ? "Claude Code" : plugin === "codex" ? "Codex" : "FreeLLMAPI";
   const [mode, choose] = useState<Mode>("new");
   const [idea, describe] = useState("");
   const [brief, write] = useState("");
@@ -35,7 +40,7 @@ export function Launch() {
   const slot = useRef("");
   const form = useRef<HTMLFormElement>(null);
   const coach = useMutation({
-    mutationFn: () => api.coach({ description: idea, language: lang, mode }),
+    mutationFn: () => api.coach({ description: idea, language: lang, mode, plugin }),
     onSuccess: (r) =>
       write(
         r
@@ -196,10 +201,31 @@ export function Launch() {
             )}
             {enabled ? (
               <>
+                {plugins.length + Number(config?.plan_assistant) > 1 && (
+                  <label className="block font-medium">
+                    {t("Draft with", "मसौदा बनाने का सहायक")}
+                    <select
+                      className={input}
+                      value={plugin ?? "gateway"}
+                      disabled={coach.isPending}
+                      onChange={(event) => {
+                        select(event.target.value);
+                        changeIdea(idea);
+                      }}
+                    >
+                      {plugins.map((name) => (
+                        <option key={name} value={name}>
+                          {name === "claude" ? "Claude Code" : "Codex"}
+                        </option>
+                      ))}
+                      {config?.plan_assistant && <option value="gateway">FreeLLMAPI</option>}
+                    </select>
+                  </label>
+                )}
                 <p className="text-sm">
                   {t(
-                    "The live assistant sends this description to the model via FreeLLMAPI. Leave out private details.",
-                    "सहायक केवल यह विवरण FreeLLMAPI के ज़रिए मॉडल को भेजेगा। निजी जानकारी न दें।",
+                    `This sends your description to ${providerName}. Leave out private details.`,
+                    `यह विवरण ${providerName} को भेजा जाएगा। निजी जानकारी न दें।`,
                   )}
                 </p>
                 <button
@@ -227,6 +253,9 @@ export function Launch() {
               <article key={x.role} className="rounded-xl bg-green-50 p-4">
                 <strong>{x.role}</strong>
                 <p className="whitespace-pre-wrap">{x.text}</p>
+                <p className="mt-2 text-xs text-gray-700">
+                  {x.model} · {t("Input tokens", "इनपुट टोकन")} {x.input} · {t("Output tokens", "आउटपुट टोकन")} {x.output}
+                </p>
               </article>
             ))}
             <div>

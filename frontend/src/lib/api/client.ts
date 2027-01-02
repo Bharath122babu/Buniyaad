@@ -118,7 +118,7 @@ export function createClient(options: ClientOptions) {
     nextQuestion: (id: string) => json<T.NextQuestion>("GET", `${b(id)}/next-question`),
     turns: (id: string) => json<{ turns: T.Turn[] }>("GET", `${b(id)}/turns`),
     portfolio: () => json<{id:string;name:string;version:number;description:string;brief:string}[]>("GET","/v1/launch"),
-    coach: (body:object) => json<{role:string;text:string;model:string}[]>("POST","/v1/launch/coach",body),
+    coach: (body:object) => json<{role:string;text:string;model:string;input:number;output:number}[]>("POST","/v1/launch/coach",body),
     launchPreview: (id:string,body:object) => json<{monthly:number;remaining:number;warnings:string[]}>("POST",b(id)+"/launch",body),
     launch: (id:string,body:object) => json<{business_id:string;status:string}>("POST",b(id)+"/launch",{...body,confirm:true}),
     operations: (id: string) => json<import("./shop").Board>("GET", `/v1/businesses/${id}/operations`),

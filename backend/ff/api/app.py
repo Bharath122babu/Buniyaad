@@ -30,6 +30,7 @@ from ..hashing import sha256
 from ..jobs import Worker, build_inline, enqueue_build, wait_events
 from ..ledger import Ledger, today_local
 from ..providers.fake_llm import FakeLLM
+from ..providers.cli import enabled_plugins
 from ..runtime import Runtime
 from ..runtime import api as runtime_api
 from ..runtime.mcp_tools import V5McpTools
@@ -231,6 +232,8 @@ def create_app(database_url: str | None = None, services: Services | None = None
         if svc.is_production:
             raise _DevOnly()
 
+    plugins = enabled_plugins()
+
     # ---- meta ---------------------------------------------------------------------
 
     @app.get("/healthz")
@@ -241,6 +244,7 @@ def create_app(database_url: str | None = None, services: Services | None = None
     def config() -> dict[str, Any]:
         return {"offline_ai": isinstance(svc.llm, FakeLLM),
                 "plan_assistant": plan_provider() is not None,
+                "plan_plugins": list(plugins),
                 "speech": type(svc.speech).__name__, "env": svc.env,
                 "facts_version": svc.facts.version, "schemes_version": svc.schemes.version,
                 "demo_facts": any(f.get("status") == "demo" for f in svc.facts.facts)}
@@ -318,7 +322,7 @@ def create_app(database_url: str | None = None, services: Services | None = None
             return provider
         return None
 
-    launch.install(app, svc, founder, owned, agents.store.shared_guard, plan_provider)
+    launch.install(app, svc, founder, owned, agents.store.shared_guard, plan_provider, plugins)
 
     @app.post("/v1/businesses/{business_id}/plan-intent")
     def plan_intent(business_id: str, body: PlanIntentIn, founder_id: str = Depends(founder)) -> dict[str, str]:

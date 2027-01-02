@@ -100,12 +100,15 @@ def _run(command, prompt):
     allowed = {
         "PATH", "HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "SYSTEMROOT",
         "WINDIR", "COMSPEC", "PATHEXT", "TEMP", "TMP", "LANG", "LC_ALL",
-        "CODEX_HOME", "CLAUDE_CONFIG_DIR", "ANTHROPIC_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN",
-        "OPENAI_API_KEY", "CODEX_API_KEY", "XDG_CONFIG_HOME", "XDG_DATA_HOME",
+        "XDG_CONFIG_HOME", "XDG_DATA_HOME",
         "NODE_EXTRA_CA_CERTS", "SSL_CERT_FILE", "SSL_CERT_DIR",
     }
-    env = {key: value for key, value in os.environ.items() if key.upper() in allowed}
     is_claude = Path(command[0]).stem.lower() == "claude"
+    if is_claude:
+        allowed.update({"CLAUDE_CONFIG_DIR", "ANTHROPIC_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN"})
+    else:
+        allowed.update({"CODEX_HOME", "OPENAI_API_KEY", "CODEX_API_KEY"})
+    env = {key: value for key, value in os.environ.items() if key.upper() in allowed}
     if is_claude:
         _claude_environment(env)
     with tempfile.TemporaryDirectory(prefix="buniyaad-draft-") as cwd:

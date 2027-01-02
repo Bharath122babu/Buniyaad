@@ -132,3 +132,23 @@ def test_claude_credit_error_is_distinct_from_tls(client, monkeypatch):
     ))
     assert response.status_code == 400
     assert "insufficient API credit" in response.text
+
+
+@pytest.mark.parametrize("plugin, expected", [
+    ("claude", {"ANTHROPIC_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CONFIG_DIR"}),
+    ("codex", {"OPENAI_API_KEY", "CODEX_API_KEY", "CODEX_HOME"}),
+])
+def test_cli_only_receives_its_own_credentials(monkeypatch, plugin, expected):
+    keys = {"ANTHROPIC_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CONFIG_DIR",
+            "OPENAI_API_KEY", "CODEX_API_KEY", "CODEX_HOME"}
+    for key in keys:
+        monkeypatch.setenv(key, "test-only")
+    monkeypatch.delenv("FF_CLAUDE_CA_BUNDLE", raising=False)
+    monkeypatch.delenv("NODE_EXTRA_CA_CERTS", raising=False)
+
+    def run(command, **kwargs):
+        assert keys.intersection(kwargs["env"]) == expected
+        return subprocess.CompletedProcess(command, 0, b"draft", b"")
+
+    monkeypatch.setattr(subprocess, "run", run)
+    assert cli._run(cli.COMMANDS[plugin], "prompt") == "draft"

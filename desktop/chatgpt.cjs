@@ -4,14 +4,14 @@ const { pathToFileURL } = require("node:url");
 const path = require("node:path");
 
 function encryption(storage) {
-  const available = () => storage.isEncryptionAvailable() &&
+  const available = async () => await storage.isAsyncEncryptionAvailable() &&
     (process.platform !== "linux" || ["gnome_libsecret", "kwallet", "kwallet5", "kwallet6"]
       .includes(storage.getSelectedStorageBackend()));
   return {
     id: "buniyaad-safe-storage-v1",
     isAvailable: available,
-    encrypt: (value) => storage.encryptString(value),
-    decrypt: (value) => storage.decryptString(Buffer.from(value)),
+    encrypt: (value) => storage.encryptStringAsync(value),
+    decrypt: async (value) => (await storage.decryptStringAsync(Buffer.from(value))).result,
   };
 }
 

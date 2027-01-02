@@ -164,10 +164,12 @@ class RuntimeStore:
             r = c.execute(select(runs).where(runs.c.id == run_id)).first()
         return _run(r) if r is not None else None
 
-    def runs_of(self, founder_id: str, limit: int) -> list[RunRow]:
+    def runs_of(self, founder_id: str, limit: int, business_id: str | None = None) -> list[RunRow]:
         with self.read() as c:
-            rows = c.execute(select(runs).where(runs.c.founder_id == founder_id)
-                             .order_by(runs.c.created_at.desc()).limit(limit))
+            query = select(runs).where(runs.c.founder_id == founder_id)
+            if business_id is not None:
+                query = query.where(runs.c.business_id == business_id)
+            rows = c.execute(query.order_by(runs.c.created_at.desc()).limit(limit))
             return [_run(r) for r in rows]
 
     def active_runs(self) -> list[RunRow]:

@@ -1,3 +1,4 @@
+import { jobKey, jobStatus } from "./job";
 import { Assembly } from "./Assembly";
 import { useEffect, useState, useRef } from "react";
 import {
@@ -75,6 +76,7 @@ export function Projects() {
     [newName, rename] = useState(""),
     [preview, review] = useState<Job>(),
     [lastRun, track] = useState("");
+  const [retry, setRetry] = useState<Job>();
   const [screen,setScreen]=useState("")
   useEffect(()=>{
     if(!busy || !preview || !bridge)return
@@ -165,7 +167,8 @@ export function Projects() {
   }, []);
   useEffect(() => {
     review(undefined);
-  }, [task, docs]);
+    setRetry(undefined);
+  }, [task, docs, path, target, tool]);
   function project(dir: string, title: string, items: Doc[]) {
     setPath(dir);
     setName(title);
@@ -454,6 +457,7 @@ export function Projects() {
           ✉　Inbox　
           {mail.filter((r) => r.report && !r.report.read).length || ""}
         </button>
+        {session.businessId && <a href={`/studio/${session.businessId}/summary`}>Summary</a>}
         <a href="/office">◈　3D Office</a>
         <a href="/workbench">↗　Run history</a>
         <a href="/floor">▤　Departments</a>
@@ -532,6 +536,7 @@ export function Projects() {
             )}
             <small>{path || "BUNIYAAD  /  NEW TASK"}</small>
             <h1>What should we build?</h1>
+            <p>{bridge ? "Open a trusted folder and select OpenCode, Codex or another installed tool to edit code. Review changes and tests after each run." : "Use Office for planning and tracked assignments. Open Buniyaad Desktop to edit local code."}</p>
             {lastRun ? (
               <Assembly key={lastRun} id={lastRun} />
             ) : (
@@ -593,7 +598,7 @@ export function Projects() {
                   }}
                 >
                   {tools.map((v, i) => (
-                    <option key={v} value={v}>
+                    <option key={v} value={v} disabled={!bridge && v !== "office"}>
                       {labels[i]}
                     </option>
                   ))}
@@ -624,6 +629,13 @@ export function Projects() {
                 Save default
               </button>
             </div>
+            {retry && !busy && !preview && (
+              <article>
+                <strong>Provider limit reached</strong>
+                <p>Check for partial edits first. OpenCode will receive the same brief and attachments. You can review them before it runs.</p>
+                <button onClick={() => { review(retry); setRetry(undefined); }}>Review in OpenCode</button>
+              </article>
+            )}
             {preview && (
               <article>
                 <strong>
@@ -636,8 +648,19 @@ export function Projects() {
                   onClick={() =>
                     void act(async () => {
                       const out = await bridge!.run(preview);
+                      const state = jobStatus(out);
+                      if (session.businessId) {
+                        try {
+                          localStorage.setItem(jobKey(session.founderId, session.businessId),
+                            preview.tool + " · " + state + " · " + new Date().toLocaleString());
+                        } catch { /* A storage failure must not repeat a CLI job. */ }
+                      }
                       review(undefined);
+                      if (state === "Provider limit" && preview.tool !== "opencode")
+                        setRetry({ ...preview, tool: "opencode" });
+                      note(state);
                       add(preview.who, preview.tool + " · local result", out);
+                      if (state === "Provider limit" && preview.tool !== "opencode") show(false);
                     })
                   }
                 >

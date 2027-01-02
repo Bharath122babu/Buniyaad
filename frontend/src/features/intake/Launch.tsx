@@ -485,7 +485,8 @@ export function Launch() {
               <p role="alert">Plan build incomplete. Open the plan to retry.</p>
             )}
             <div className="flex flex-wrap gap-3">
-              <Link className={primary} to={`/studio/${opened}/orders`}>
+              <Link className={primary} to={`/studio/${opened}/summary`}>{t("Summary", "सारांश")}</Link>
+              <Link className={alt} to={`/studio/${opened}/orders`}>
                 {t("Orders & cash", "ऑर्डर और नकद")}
               </Link>
               <Link className={alt} to="/home">

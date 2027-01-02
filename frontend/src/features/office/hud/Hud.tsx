@@ -83,6 +83,7 @@ export function Dock({ onInbox, onHelp, unread, onSettings, muted, onMute, onPho
       <summary>Menu {unread>0?"· "+unread:""} ☰</summary>
       <nav aria-label={t("office.dock.label")} className="grid grid-cols-2 gap-2">
       <Link className={hudBtn} to="/launch">My businesses</Link>
+      {planId && <Link className={hudBtn} to={`/studio/${planId}/summary`}>Summary</Link>}
       {planId && <Link className={hudBtn} to={`/studio/${planId}/orders`}>Orders & cash</Link>}
       <Link className={hudBtn} to={planId ? `/studio/${planId}` : "/studio"}>Business plan</Link>
       <button type="button" className={hudBtn} onClick={onInbox}>

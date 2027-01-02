@@ -75,8 +75,8 @@ def make_router(rt: Runtime, founder: Callable[..., str]) -> APIRouter:
         return rt.start_run(founder_id, body.text, body.business_id, body.pod)
 
     @r.get("/v1/runs")
-    def list_runs(limit: int = 20, founder_id: str = Depends(founder)) -> list[dict[str, Any]]:
-        return rt.runs(founder_id, limit)
+    def list_runs(limit: int = 20, business_id: str | None = None, founder_id: str = Depends(founder)) -> list[dict[str, Any]]:
+        return rt.runs(founder_id, limit, business_id)
 
     @r.get("/v1/runs/{run_id}")
     def get_run(run_id: str, founder_id: str = Depends(founder)) -> dict[str, Any]:

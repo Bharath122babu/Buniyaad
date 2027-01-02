@@ -28,6 +28,7 @@ const StudioLayout = pick(() => import("./layouts/StudioLayout"), "StudioLayout"
 const StudioIndex = pick(studio, "StudioIndex");
 const StudioGraph = pick(studio, "StudioGraph");
 const StudioHistory = pick(studio, "StudioHistory");
+const Summary = pick(() => import("../features/studio/Summary"), "Summary");
 const Orders = pick(() => import("../features/studio/Orders"), "Orders");
 const Checkout = pick(() => import("../features/studio/Orders"), "Checkout");
 const Launch = pick(() => import("../features/intake/Launch"), "Launch");
@@ -122,6 +123,7 @@ export const routes = [
           { index: true, element: <StudioIndex /> },
           { path: "eval", element: <StudioEval /> },
           { path: ":businessId", element: <StudioGraph /> },
+          { path: ":businessId/summary", element: <Summary /> },
           { path: ":businessId/orders", element: <Orders /> },
           { path: ":businessId/history", element: <StudioHistory /> },
         ],

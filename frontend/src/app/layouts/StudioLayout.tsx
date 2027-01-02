@@ -12,6 +12,7 @@ export function StudioLayout() {
         <NavLink className={link} to="/launch">My businesses</NavLink>
         {businessId && (
           <>
+            <NavLink className={link} to={`/studio/${businessId}/summary`}>Summary</NavLink>
             <NavLink className={link} to={`/studio/${businessId}/orders`}>Orders & cash</NavLink>
             <NavLink end to={`/studio/${businessId}`} className={({ isActive }) => `${link} ${isActive ? "bg-green-50 text-green-800" : "text-gray-700 hover:bg-gray-50"}`}>
               Business plan

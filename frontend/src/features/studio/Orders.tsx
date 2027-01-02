@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, ApiError } from "../../lib/api";
@@ -232,7 +232,7 @@ function TicketCard({
   const reserved = t.status === "reserved";
   const due = t.total - t.paid;
   return (
-    <article className="space-y-3 border-t pt-4">
+    <article id={"ticket-" + t.key} className="space-y-3 border-t pt-4 target:bg-emerald-50">
       <div className="flex justify-between gap-3">
         <div className="break-words">
           <strong>{t.customer}</strong> · {t.qty} × {t.label}
@@ -350,6 +350,10 @@ function Shop({ id }: { id: string }) {
     save.mutate(cmd);
   };
   const b = board.data;
+  useEffect(() => {
+    if (b && location.hash.startsWith("#ticket-"))
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "center" });
+  }, [!!b]);
   if (!b) return <p>{board.error?.message || "Loading orders…"}</p>;
   const received = b.receipts.cash + b.receipts.UPI;
   const busy = save.isPending;

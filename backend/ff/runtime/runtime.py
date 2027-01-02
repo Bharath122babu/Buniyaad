@@ -253,11 +253,11 @@ class Runtime:
             return "input_required"
         return "working"
 
-    def runs(self, founder_id: str, limit: int) -> list[dict[str, Any]]:
+    def runs(self, founder_id: str, limit: int, business_id: str | None = None) -> list[dict[str, Any]]:
         return [{"run_id": r.id, "text": r.text, "status": self.status_of(r), "pod": r.pod,
                  "created_at": iso_z(r.created_at), "finished_at": iso_z(r.finished_at),
                  "answer_preview": (r.answer or "")[:160] or None}
-                for r in self.store.runs_of(founder_id, max(1, min(limit, 100)))]
+                for r in self.store.runs_of(founder_id, max(1, min(limit, 100)), business_id)]
 
     def run_view(self, founder_id: str, run_id: str) -> dict[str, Any]:
         run = self.owned(founder_id, run_id)

@@ -118,6 +118,12 @@ A specialist receives the context selected for its assignment. The [office memor
 | Department | The assigned team’s goals, notes and recent results |
 | Run | Task tree, versioned working state, messages and execution events |
 
+## Founder summary
+
+Open **Office → Menu → Summary** after selecting a business. **Sales & orders** separates deliveries, receipts and outstanding balances. Select an open order to jump to its payment and handover controls. **Software** shows recent office assignments and the latest desktop task result recorded on this device. The board checks the API every five seconds while open.
+
+In **Projects**, open a trusted folder and choose an installed coding CLI. Desktop asks before each run. If a failed run reports a provider limit, inspect any partial edits and choose **Review in OpenCode** to review the same brief and attachments. Switching tools requires confirmation. A successful exit still needs code review and testing. Subscription billing and deployment monitoring are outside this view.
+
 ## Office tools
 
 Seven roles can check the active business directly from an assignment. Sales information is shared across departments. Finance keeps access to collections and unpaid balances.

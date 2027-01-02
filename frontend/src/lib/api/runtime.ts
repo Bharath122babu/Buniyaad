@@ -334,6 +334,7 @@ export function createRuntimeClient(options: ClientOptions) {
       if (opts.pod) body.pod = opts.pod;
       return json<RunCreated>("POST", "/v1/runs", body);
     },
+    businessRuns: (id: string) => json<RunSummary[]>("GET", `/v1/runs?limit=10&business_id=${enc(id)}`),
     runs: (limit = 20) => json<RunSummary[]>("GET", `/v1/runs?limit=${limit}`),
     run: (runId: string) => json<Run>("GET", `/v1/runs/${enc(runId)}`),
     /** Every event with seq greater than `after`, oldest first. */

@@ -166,7 +166,7 @@ def execute(s, bid, cmd, products):
     s.add(row)
 
 
-def board(s, bid, products):
+def board(s, bid, products, *, include_activity=True):
     day = today_local().isoformat()
     query = (
         select(Action)
@@ -253,7 +253,7 @@ def board(s, bid, products):
         activity=[
             dict(r.data, day=r.date, label=r.label, amount=r.amount)
             for r in s.scalars(query.limit(50))
-        ],
+        ] if include_activity else [],
     )
 
 

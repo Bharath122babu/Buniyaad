@@ -108,6 +108,17 @@ def _run(command, prompt):
     is_claude = Path(command[0]).stem.lower() == "claude"
     if is_claude:
         _claude_environment(env)
+        if os.getenv("FF_CLAUDE_FREELLM") == "1":
+            key = os.getenv("FREELLMAPI_API_KEY")
+            if not key:
+                raise ClaudeSetupError("FreeLLMAPI requires FREELLMAPI_API_KEY.")
+            env.pop("ANTHROPIC_API_KEY", None)
+            env.update(
+                ANTHROPIC_BASE_URL="http://127.0.0.1:31415",
+                ANTHROPIC_AUTH_TOKEN=key,
+                ANTHROPIC_MODEL="openrouter:nvidia/nemotron-3.5-super-vl:free",
+                CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1",
+            )
     with tempfile.TemporaryDirectory(prefix="buniyaad-draft-") as cwd:
         proc = subprocess.run(
             command, input=prompt.encode("utf-8"), cwd=cwd, env=env,

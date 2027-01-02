@@ -22,6 +22,7 @@ from ff.kernel import InvalidArgument, NotFound
 from ff.kernel.blackboard import parse_ref
 from ff.tools.spec import Hints, ToolContext, ToolError, ToolSpec
 
+from .office_views import office_specs
 from .registry import ParkForChildren, clip_json
 
 if TYPE_CHECKING:
@@ -155,6 +156,7 @@ def specs(rt: "Runtime") -> list[ToolSpec]:
 
     agent_names = sorted(rt.defs_names)
     return [
+        *office_specs(rt),
         ToolSpec("company.execute","company","T1","Run one exact founder-approved department station, producing a local artifact.",
                  {"type":"object","additionalProperties":False,"required":["station"],
                   "properties":{"station":{"type":"string","enum":["brief","build","post","money","email","deliver"]}}},

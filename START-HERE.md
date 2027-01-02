@@ -36,6 +36,26 @@ The description and research draft go to the selected provider. Keep personal de
 
 **Claude Code behind a TLS inspection proxy** Use the PEM CA bundle supplied by your network administrator. Set `$env:FF_CLAUDE_CA_BUNDLE = "C:\certs\company-ca.pem"` before starting the desktop app. This overrides `NODE_EXTRA_CA_CERTS` for Claude Code only. The app also passes through Claude Code's certificate store and proxy settings. Restart after changing settings. Keep certificate verification enabled and use only a CA verified by your administrator. See [Claude Code network configuration](https://code.claude.com/docs/en/network-config).
 
+### Live office tools
+
+Start FreeLLMAPI on the same computer and supply `FREELLMAPI_API_KEY` through the process environment. In the PowerShell window used to start Buniyaad, select the tool-capable route before launching.
+
+~~~powershell
+if (-not $env:FREELLMAPI_API_KEY) { throw "Missing gateway key" }
+$env:FF_AGENT_PROVIDER = "openai_compat"
+$env:FF_AGENT_LLM_URL = "http://127.0.0.1:31415/v1"
+$env:FF_AGENT_LLM_API_KEY = $env:FREELLMAPI_API_KEY
+$env:FF_AGENT_TOOL_MODE = "native"
+$env:FF_AGENT_OPERATORS = ""
+$env:FF_AGENT_MODEL_SMALL = "kilo:nvidia/nemotron-3.5-lightning:free"
+$env:FF_AGENT_MODEL_CHEAP = $env:FF_AGENT_MODEL_SMALL
+$env:FF_AGENT_MODEL_STRONG = $env:FF_AGENT_MODEL_SMALL
+~~~
+
+Open a business and assign a task to a permitted specialist. The role determines which summaries are available. Provider availability and quotas can change. The local gateway forwards requests to external models.
+
+**Optional launch coach** Set `$env:FF_PLAN_PLUGINS = "claude,codex"` to offer installed CLIs. To route Claude Code drafts through the local gateway, also set `$env:FF_CLAUDE_FREELLM = "1"`. This uses `openrouter:nvidia/nemotron-3.5-super-vl:free` for text. Codex uses its own sign-in. The coach runs without office tools. Restart after changing provider settings.
+
 ## 2 · Local web and tests
 
 Install the development dependencies once. The browser-only path uses a different database from Electron.

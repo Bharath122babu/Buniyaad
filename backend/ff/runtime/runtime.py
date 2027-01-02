@@ -69,7 +69,7 @@ from .store import LoopRow, RunRow, RuntimeStore, run_json
 
 log = logging.getLogger("ff.runtime")
 
-RUNTIME_TOOLS = ("task.spawn", "task.wait", "board.read", "business.goal", "business.goal_status", "code.diff", "project.check", "project.bundle", "personal.request")
+RUNTIME_TOOLS = ("sales.summary", "marketing.capacity", "operations.fulfillment", "finance.collections", "task.spawn", "task.wait", "board.read", "business.goal", "business.goal_status", "code.diff", "project.check", "project.bundle", "personal.request")
 MAX_RETRY_DIES = 60
 MAX_ATTEMPTS = 2           # a pod's work is sent back at most once after a failed verification
 SHARES = {"lead": 0.7, "verify": 0.3, "compose": 0.5}

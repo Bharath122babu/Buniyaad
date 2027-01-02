@@ -6,7 +6,7 @@
 
 GHCI 27 · Founder’s Edge · Windows desktop prototype
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [Agents](#agent-coordination) · [Safety](#permissions-and-approval) · [Engineering](#engineering-workflow) · [Business engine](#business-engine) · [Benchmarks](#benchmarks) · [Tech stack](#tech-stack)
+[Quick start](#quick-start) · [Architecture](#architecture) · [Agents](#agent-coordination) · [Office tools](#office-tools) · [Safety](#permissions-and-approval) · [Engineering](#engineering-workflow) · [Business engine](#business-engine) · [Benchmarks](#benchmarks) · [Tech stack](#tech-stack)
 
 </div>
 
@@ -118,6 +118,34 @@ A specialist receives the context selected for its assignment. The [office memor
 | Department | The assigned team’s goals, notes and recent results |
 | Run | Task tree, versioned working state, messages and execution events |
 
+## Office tools
+
+Seven roles can check the active business directly from an assignment. Sales information is shared across departments. Finance keeps access to collections and unpaid balances.
+
+| Tool | Who can call it | What comes back |
+|---|---|---|
+| `sales.summary` | Marketing Lead, Market Researcher, Operations Manager, Finance Lead, Financial Analyst | Recorded sales by day over the last week and units delivered today by product |
+| `marketing.capacity` | Marketing Lead, Growth Planner | Available stock, the remaining daily target after deliveries and reservations, and how much stock can cover it |
+| `operations.fulfillment` | Operations Manager, Customer Support | Orders awaiting handover, reserved units, available units and stock shortfall by product |
+| `finance.collections` | Finance Lead, Financial Analyst | Today’s sales, margin, expenses and net receipts by method, plus unpaid delivered orders across all dates |
+
+```mermaid
+flowchart TD
+    Q["Assigned specialist"] --> R{"Role permits this tool?"}
+    R -->|No| D["Reject request"]
+    R -->|Yes| B{"Founder owns the active business?"}
+    B -->|No| D
+    B -->|Yes| O["Read the Orders board"]
+    O --> S["Sales history"]
+    O --> M["Promotion limits"]
+    O --> F["Collections"]
+    O --> P["Pending handovers"]
+```
+
+The run selects the business. The model can only request `current_business`. The [four tools](backend/ff/runtime/office_views.py) skip the activity feed and return aggregates without buyer names, order keys or payment references. They cannot publish a campaign, reserve stock or record a payment.
+
+A daily target is a planning figure. Available stock limits what Marketing can offer, while staffing and delivery capacity still need confirmation. Finance reports integer paise and keeps earlier unpaid orders separate from today’s receipts.
+
 ## Permissions and approval
 
 A shared conversation can expose every participant to the same information. Buniyaad checks **what a role can read, whom it can contact and which tools it can use** separately. The [communication policy](backend/ff/runtime/comms.yaml) governs messages and delegation. The [tool registry](backend/ff/runtime/registry.py) checks the role, device availability, arguments and remaining task budget before execution.
@@ -191,6 +219,19 @@ Settled means the order was delivered and fully paid. A later collection changes
 
 ## Benchmarks
 
+### Live office calls
+
+The [live integration check](backend/tests/test_live_office.py) creates synthetic orders through the API in a temporary SQLite database. Four roles each receive their permitted subset of the new tools. The model chooses a function, then Buniyaad validates and executes the call. Finance also sends the result back to the model for an exact balance check.
+
+| Path tested | Recorded outcome |
+|---|---|
+| FreeLLMAPI · Kilo Nemotron 3.5 Lightning | 4 of 4 tool selections and database results passed. Finance readback passed. Five requests used 2,695 reported tokens. |
+| Access checks | Marketing could not request collections or override the active business. No buyer name appeared in the four results. |
+| Codex · launch coach | Research and planning both returned through `POST /v1/launch/coach` |
+| Claude Code · launch coach via FreeLLMAPI | Both drafts returned using the opt-in local gateway |
+
+These checks cover the API and registry. They do not measure full office routing or the 3D interface. The gateway rejected native tool calls on the Super VL route used for reconciliation. Lightning initially emitted malformed empty arguments. The successful run used an explicit scope.
+
 ### Live API reconciliation
 
 The benchmark checks whether the model separates prior collections from new sales.
@@ -224,7 +265,15 @@ This is one model calculation with a handoff. It does not measure checkout throu
 
 ## Developer guide
 
-To run the live benchmark, install the backend dependencies and start the authorized FreeLLMAPI gateway on loopback port 31415. Supply <code>FREELLMAPI_API_KEY</code> through the process environment. The script sends the synthetic task to the selected model and prints numeric results. A missing key or failed request stops the run.
+For live office tools, follow the [provider setup](START-HERE.md#live-office-tools). Run the opt-in check from the repository root with the gateway running and `FREELLMAPI_API_KEY` supplied by your secret manager.
+
+```powershell
+$env:FF_LIVE_OFFICE = "1"
+backend\.venv\Scripts\python.exe -m pytest backend/tests/test_live_office.py -q -s
+Remove-Item Env:FF_LIVE_OFFICE
+```
+
+To run the live reconciliation benchmark, install the backend dependencies and start the authorized FreeLLMAPI gateway on loopback port 31415. Supply <code>FREELLMAPI_API_KEY</code> through the process environment. The script sends the synthetic task to the selected model and prints numeric results. A missing key or failed request stops the run.
 
 ```powershell
 backend\.venv\Scripts\python.exe scripts/benchmark_live.py

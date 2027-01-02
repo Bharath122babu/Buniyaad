@@ -41,7 +41,7 @@ V5_GROUPS: dict[str, list[str]] = {
                  "computer.drag", "computer.move", "computer.scroll", "computer.type", "computer.key",
                  "computer.hold_key", "computer.wait", "computer.open_app"],
     "web": ["web.search", "web.fetch"],
-    "business": ["business.goal", "business.goal_status"],
+    "business": ["business.goal", "business.goal_status", "sales.summary", "marketing.capacity", "operations.fulfillment", "finance.collections"],
 }
 #: The tools v1.01 adds (built by V101Tools), by plan group.
 V101_GROUPS: dict[str, list[str]] = {

@@ -86,6 +86,8 @@ export function Dock({ onInbox, onHelp, unread, onSettings, muted, onMute, onPho
       {planId && <Link className={hudBtn} to={`/studio/${planId}/summary`}>Summary</Link>}
       {planId && <Link className={hudBtn} to={`/studio/${planId}/orders`}>Orders & cash</Link>}
       <Link className={hudBtn} to={planId ? `/studio/${planId}` : "/studio"}>Business plan</Link>
+      <Link className={hudBtn} to="/library">Library</Link>
+      <Link className={hudBtn} to="/planboard">Plan Board</Link>
       <button type="button" className={hudBtn} onClick={onInbox}>
         {t("office.dock.inbox")}
         {unread > 0 && <span className="rounded-full bg-sky-300 px-2 text-xs text-slate-900">{unread}</span>}
@@ -186,7 +188,7 @@ export function CommandBox({ inputRef, agents, onEffect }: { inputRef: RefObject
   });
   const options = completions(text, agents);
   if (/^\/[a-z]+$/i.test(text)) {
-    for(const cmd of ["/floor","/memory","/terminal","/launch","/build","/money","/post","/email","/share","/note","/read","/assemble","/talk","/relay","/projects","/agent","/tool","/engineering","/codex","/claude","/opencode","/gemini"]){
+    for(const cmd of ["/planboard","/library","/floor","/memory","/terminal","/launch","/build","/money","/post","/email","/share","/note","/read","/assemble","/talk","/relay","/projects","/agent","/tool","/engineering","/codex","/claude","/opencode","/gemini"]){
       if(cmd.startsWith(text.toLowerCase()) && cmd!==text.toLowerCase() && options.length<8) options.push(cmd+" ");
     }
   } else if (/^\/(talk|agent|relay) /i.test(text)){
@@ -205,6 +207,9 @@ export function CommandBox({ inputRef, agents, onEffect }: { inputRef: RefObject
       onSubmit={(e) => {
         e.preventDefault();
         const v = text.trim();
+        if (/^\/(planboard|library)$/i.test(v)) {
+          location.assign(v.toLowerCase()); return;
+        }
         const tab=({"/floor":"Orders","/memory":"Memory","/terminal":"Terminal","/delivery":"Delivery"} as Record<string,string>)[v.toLowerCase()]
         if(tab){
           inputRef.current?.blur();setText("");useOffice.getState().open({kind:"floor",tab});return;

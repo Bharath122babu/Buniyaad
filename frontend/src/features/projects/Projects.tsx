@@ -292,6 +292,10 @@ export function Projects() {
     let text = task.trim(),
       who = target,
       which = tool;
+    if (/^\/(planboard|library)$/i.test(text)) {
+      location.assign(text.toLowerCase());
+      return;
+    }
     if (/^\/project /.test(text)) {
       const out = await api.command(text, session.businessId || undefined);
       if (!out.ok) throw Error(out.message);
@@ -457,6 +461,8 @@ export function Projects() {
           ✉　Inbox　
           {mail.filter((r) => r.report && !r.report.read).length || ""}
         </button>
+        <a href="/library">Library</a>
+        <a href="/planboard">Plan Board</a>
         {session.businessId && <a href={`/studio/${session.businessId}/summary`}>Summary</a>}
         <a href="/office">◈　3D Office</a>
         <a href="/workbench">↗　Run history</a>

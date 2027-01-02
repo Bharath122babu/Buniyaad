@@ -9,6 +9,7 @@ export function StudioLayout() {
       <header className="flex flex-wrap items-center gap-3 border-b border-gray-200 px-6 py-3">
         <span className="font-bold text-green-800">Buniyaad Studio</span>
         <NavLink className={link} to="/office">3D office</NavLink>
+        <NavLink className={link} to="/planboard">Plan Board</NavLink>
         <NavLink className={link} to="/launch">My businesses</NavLink>
         {businessId && (
           <>

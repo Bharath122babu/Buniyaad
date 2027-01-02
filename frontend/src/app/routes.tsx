@@ -28,6 +28,7 @@ const StudioLayout = pick(() => import("./layouts/StudioLayout"), "StudioLayout"
 const StudioIndex = pick(studio, "StudioIndex");
 const StudioGraph = pick(studio, "StudioGraph");
 const StudioHistory = pick(studio, "StudioHistory");
+const PlanBoard = pick(() => import("../features/plans/PlanBoard"), "PlanBoard");
 const Summary = pick(() => import("../features/studio/Summary"), "Summary");
 const Orders = pick(() => import("../features/studio/Orders"), "Orders");
 const Checkout = pick(() => import("../features/studio/Orders"), "Checkout");
@@ -90,7 +91,7 @@ export const routes = [
       {
         // Full screen, outside the founder layout: the office's own dock leads to the other screens.
         element: <Lazy />,
-        children: [{path:"/launch",element:<Launch/>},{path:"/floor",element:<Floor/>},{path:"/projects",element:<Projects/>},{ path: "/office", element: <OfficeScreen /> }],
+        children: [{path:"/library",element:<PlanBoard/>},{path:"/planboard",element:<PlanBoard/>},{path:"/launch",element:<Launch/>},{path:"/floor",element:<Floor/>},{path:"/projects",element:<Projects/>},{ path: "/office", element: <OfficeScreen /> }],
       },
       {
         element: <FounderLayout />,

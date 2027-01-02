@@ -6,7 +6,7 @@
 
 GHCI 27 · Founder’s Edge · Windows desktop prototype
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [Agents](#agent-coordination) · [Office tools](#office-tools) · [Safety](#permissions-and-approval) · [Engineering](#engineering-workflow) · [Business engine](#business-engine) · [Benchmarks](#benchmarks) · [Tech stack](#tech-stack)
+[Quick start](#quick-start) · [Architecture](#architecture) · [Agents](#agent-coordination) · [Plan Board](#plan-board) · [Office tools](#office-tools) · [Safety](#permissions-and-approval) · [Engineering](#engineering-workflow) · [Business engine](#business-engine) · [Benchmarks](#benchmarks) · [Tech stack](#tech-stack)
 
 </div>
 
@@ -117,6 +117,35 @@ A specialist receives the context selected for its assignment. The [office memor
 | Company | Shared goals and notes available across departments |
 | Department | The assigned team’s goals, notes and recent results |
 | Run | Task tree, versioned working state, messages and execution events |
+
+## Plan Board
+
+Select a business. In the office or Projects, type `/library` to save a Markdown or text brief, paste a document, or choose files from a folder. Select **Save included SaaS plan** to load the [pilot brief](docs/service-desk-plan.md). Files stay in the business library until selected for planning. Review the preview before sharing it with a model.
+
+Choose **Use on Plan Board** or type `/planboard`. Select departments and press **Start live plan**. Each desk expands to show its inputs, worker history, draft, elapsed time and reported token count.
+
+```mermaid
+flowchart TD
+    L["Library document"] --> O["Orchestrator writes company goal"]
+    O --> F["Front office"]
+    O --> E["Engineering"]
+    O --> M["Marketing"]
+    O --> A["Finance"]
+    O --> B["Operations"]
+    F & E & M & A & B --> R["Orchestrator reviews draft excerpts"]
+    R --> S["Company memory and founder Inbox"]
+```
+
+### How the handoffs work
+
+The founder chooses the participating departments. The [scheduler](backend/ff/runtime/plan_board.py) sets a fixed order within each department. The Orchestrator writes the assignment first. Each specialist receives the document, that assignment and up to three preceding drafts from its department. The final review receives up to 450 characters per earlier draft. The ordinary office memory reader can retrieve saved goals and results.
+
+* One plan runs per business. Up to two departments draft concurrently. Each department has one active writer. Workers never hold a database transaction while waiting for the model.
+* The board records a warning at 40 seconds. At 80 seconds a replacement worker can claim the same desk with the same role. The original request may still consume tokens. Its late response cannot commit after reassignment.
+* Two unsuccessful attempts block a desk. Independent departments can finish. **Resume unfinished work** preserves committed drafts. **Stop plan** prevents further results from that run from being accepted until resumed.
+* This workflow produces planning drafts. It cannot edit a repository, send customer messages or deploy a release. Verify calculations, date assumptions and compliance claims before acting. The scheduling limits apply inside Plan Board and do not lock external CLI sessions.
+
+For a live run use the [gateway setup](START-HERE.md#live-office-tools) and a text-capable model. The [opt-in test](backend/tests/test_live_plan.py) uses FreeLLMAPI and a disposable database. It calls all 26 roles plus the Orchestrator a second time for final review. It can consume substantial tokens. With `FREELLMAPI_API_KEY` available, set `FF_LIVE_PLAN=1` and run `backend\.venv\Scripts\python.exe -m pytest backend/tests/test_live_plan.py -q -s` from the repository root.
 
 ## Founder summary
 

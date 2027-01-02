@@ -57,6 +57,8 @@ def make_router(rt: Runtime, founder: Callable[..., str]) -> APIRouter:
     r = APIRouter(tags=["runtime"])
     from .factory import install
     install(r,rt,founder)
+    from . import plan_board
+    plan_board.install(r, rt, founder)
 
     def operator(founder_id: str) -> None:
         if not rt.config.is_operator(founder_id):

@@ -114,6 +114,12 @@ app
     const db = path
       .join(app.getPath("userData"), "astra.db")
       .replaceAll("\\", "/");
+    const chatgpt = await require("./chatgpt.cjs").start(require("electron"), (event) => {
+      if (!win || event.sender !== win.webContents || event.senderFrame !== win.webContents.mainFrame ||
+          new URL(event.senderFrame.url).origin !== base ||
+          !["/office", "/floor"].includes(new URL(event.senderFrame.url).pathname))
+        throw Error("Open the office first.");
+    });
     server = spawn(
       py,
       [
@@ -131,6 +137,7 @@ app
         stdio: ["ignore", "ignore", "pipe"],
         env: {
           ...process.env,
+          ...chatgpt,
           FF_STATIC_DIR: path.join(root, "frontend/dist"),
           FF_DATABASE_URL: "sqlite:///" + db,
           FF_ENV: "production",

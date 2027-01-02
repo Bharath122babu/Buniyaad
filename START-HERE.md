@@ -56,6 +56,22 @@ Open a business and assign a task to a permitted specialist. The role determines
 
 **Optional launch coach** Set `$env:FF_PLAN_PLUGINS = "claude,codex"` to offer installed CLIs. To route Claude Code drafts through the local gateway, also set `$env:FF_CLAUDE_FREELLM = "1"`. This uses `openrouter:nvidia/nemotron-3.5-super-vl:free` for text. Codex uses its own sign-in. The coach runs without office tools. Restart after changing provider settings.
 
+### Sign in with ChatGPT for office drafts
+
+This optional desktop integration is for a single user on a trusted local computer. Use the [official DevKit](https://github.com/openai/sign-in-with-chatgpt-devkit) only within its [license](https://github.com/openai/sign-in-with-chatgpt-devkit/blob/main/LICENSE). The DevKit is a separate installation. For a noncommercial local experiment, build its local package once in a trusted folder outside Buniyaad. Run these commands from the Buniyaad root in PowerShell.
+
+~~~powershell
+git clone https://github.com/openai/sign-in-with-chatgpt-devkit.git ..\sign-in-with-chatgpt-devkit
+$env:FF_CHATGPT_DEVKIT = (Resolve-Path ..\sign-in-with-chatgpt-devkit).Path
+npm ci --prefix $env:FF_CHATGPT_DEVKIT --ignore-scripts
+npm run build --prefix $env:FF_CHATGPT_DEVKIT -w @siwc/local
+.\Start-Buniyaad.cmd
+~~~
+
+Open **Office → Orders** and choose **Sign in with ChatGPT**. In your browser, choose your account and allow ChatGPT plan usage. Eligible accounts can use their plan without a separate API key. Select **Use my ChatGPT plan** for a post, email or launch. A launch can make two requests. The app sends the public business name, announcement and goal. The agent saves drafts to the Inbox for review. The desktop keeps credentials in OS-encrypted storage.
+
+Use **Manage usage** for account limits. Local token counts are estimates for task budgets. **Disconnect** removes local credentials. For paid or remotely hosted deployments, check [OpenAI's integration options](https://developers.openai.com/siwc/token-sharing-open-source) before distributing.
+
 ## 2 · Local web and tests
 
 Install the development dependencies once. The browser-only path uses a different database from Electron.

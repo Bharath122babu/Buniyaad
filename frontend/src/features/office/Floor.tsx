@@ -28,6 +28,7 @@ type Board = {
   workspace: string | null;
   operator: boolean;
   provider: string;
+  chatgpt?: boolean;
   daily_limit: number;
 };
 const samples = [
@@ -137,6 +138,28 @@ export function Floor({
     retry: false,
   });
   const runs = board.data?.runs || [];
+  const account = useQuery({
+    queryKey: ["chatgpt-account"],
+    enabled: Boolean(board.data?.chatgpt && window.astra),
+    queryFn: () => window.astra!.chatgpt("status"),
+    retry: false,
+  });
+  const [usePlan, setUsePlan] = useState(false);
+  const connected = account.data?.allowed && account.data.model;
+  async function manage(action: "login" | "disconnect" | "usage") {
+    await act(async () => {
+      if (action !== "usage") {
+        assist(false);
+        setUsePlan(false);
+      }
+      try {
+        await window.astra!.chatgpt(action);
+      } catch {
+        note("Check your ChatGPT sign-in and plan access, then try again.");
+      }
+      await account.refetch();
+    });
+  }
   const active = id || runs[0]?.id || "";
   const run = useQuery({
     queryKey: ["floor-run", active],
@@ -211,6 +234,7 @@ export function Floor({
           business_id: business,
           text: command,
           paced, assisted:assisted&&/^\/(post|launch|email)\b/i.test(command),public_goal:purpose,
+          chatgpt: usePlan && assisted && /^\/(post|launch|email)\b/i.test(command),
           photo: photo ? await sendFile(photo) : undefined,
         });
         rid = result.run_id;
@@ -228,6 +252,10 @@ export function Floor({
         view("Terminal");
       }
       edit("");
+      if (usePlan) {
+        assist(false);
+        setUsePlan(false);
+      }
       attach(undefined);
       if (input.current) input.current.value = "";
       await board.refetch();
@@ -296,6 +324,20 @@ export function Floor({
               <>
                 <small>FOUNDER DESK</small>
                 <h1>What should your team deliver?</h1>
+                {board.data?.chatgpt && window.astra && (
+                  <div className="photo">
+                    {account.data?.connected && <p>{account.data.account} · {connected
+                      ? "ChatGPT plan available" : "Check plan access and model availability"}</p>}
+                    {!connected && <button disabled={busy} onClick={() => void manage("login")}>
+                      Sign in with ChatGPT
+                    </button>}
+                    {!connected && <p>Allow plan usage to draft posts and emails with your ChatGPT account.</p>}
+                    {account.data?.connected && <>
+                      <button disabled={busy} onClick={() => void manage("usage")}>Manage usage</button>
+                      <button disabled={busy} onClick={() => void manage("disconnect")}>Disconnect</button>
+                    </>}
+                  </div>
+                )}
                 <p>
                   Choose a task, then edit the example before starting. Launch
                   uses all five departments and produces a ZIP. By default there are no external
@@ -332,8 +374,11 @@ export function Floor({
                     </p>
                   </div>
                 )}
-                {/^\/(launch|post|email)\b/i.test(text)&& board.data?.provider!=="scripted" && <div className="photo">
-                 <label><input type="checkbox" checked={assisted} onChange={e=>assist(e.target.checked)}/> Use {board.data?.provider} for public drafts</label>
+                {/^\/(launch|post|email)\b/i.test(text) && (connected || board.data?.provider!=="scripted") && <div className="photo">
+                 {connected && <label><input type="checkbox" checked={assisted && usePlan}
+                   onChange={e=>{setUsePlan(e.target.checked);assist(e.target.checked)}}/> Use my ChatGPT plan for public drafts · {connected}</label>}
+                 {board.data?.provider !== "scripted" && <label><input type="checkbox" checked={assisted && !usePlan}
+                   onChange={e=>{setUsePlan(false);assist(e.target.checked)}}/> Use {board.data?.provider} for public drafts</label>}
                  {assisted&&<><p>Send the brand, announcement and this public goal to the configured provider. One logical call per draft, plus any provider retries. Photos and financial inputs stay out of draft calls.</p><input style={{width:"100%"}} maxLength={500} value={purpose} placeholder="Public goal, e.g. invite families to opening day" onChange={e=>aim(e.target.value)}/></>}
                  </div>}
                 {/^\/launch\b/i.test(text)&&<label style={{display:"block",marginBottom:14}}><input type="checkbox" checked={paced} onChange={e=>slow(e.target.checked)}/> Presentation mode · hold each station for 3.5 seconds so you can watch the office</label>}

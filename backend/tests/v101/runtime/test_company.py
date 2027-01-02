@@ -138,3 +138,48 @@ def test_model_drafts_use_only_public_fields(tmp_path):
     assert z.read("caption.md") == b"Model caption" and b"Model email" in z.read(
         "announcement.eml"
     )
+
+
+def test_chatgpt_plan_is_scoped_to_public_drafts(tmp_path, monkeypatch):
+    import json
+    from ff.providers import chatgpt
+
+    calls = []
+
+    class Bridge:
+        status = 200
+
+        def __init__(self, host, port, timeout):
+            assert host == "127.0.0.1" and port == 12345
+
+        def request(self, method, path, body, headers):
+            assert headers["Authorization"] == "Bearer test-secret"
+            calls.append(json.loads(body))
+
+        def getresponse(self):
+            return self
+
+        def read(self, limit):
+            return b'{"text":"Public draft"}'
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(chatgpt.http.client, "HTTPConnection", Bridge)
+    app = make_app(tmp_path, env={"FF_CHATGPT_PORT": "12345", "FF_CHATGPT_SECRET": "test-secret"})
+    c = client(app)
+    auth = session(c)
+    biz = c.post("/v1/businesses", headers=auth, json={"language": "en"}).json()["business_id"]
+    data = {"business_id": biz, "text": "/launch Lotus | A new store | 12345 | 4455",
+            "assisted": True, "chatgpt": True, "public_goal": "New audience"}
+    response = c.post("/v1/factory/order", headers=auth, json=data)
+    assert response.status_code == 200
+    assert wait(c, auth, response.json()["run_id"])["status"] == "completed"
+    assert len(calls) == 2
+    for request in calls:
+        assert "New audience" in request["input"]
+        assert "12345" not in request["input"] and "4455" not in request["input"]
+    Bridge.status = 401
+    response = c.post("/v1/factory/order", headers=auth, json=dict(data, text="/post Lotus | New store"))
+    assert wait(c, auth, response.json()["run_id"])["status"] == "failed"
+    assert len(calls) == 3

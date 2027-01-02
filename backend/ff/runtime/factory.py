@@ -526,6 +526,8 @@ class Factory:
             paced=order.get("paced", False), assisted=order.get("assisted", False)
         )
         brief["context"] = {"public_goal": order.get("public_goal", "")}
+        if order.get("chatgpt"):
+            brief["chatgpt"] = True
         if i:
             brief["context"]["handoff"] = {
                 "station": order["steps"][i - 1],
@@ -609,6 +611,7 @@ def install(router, rt, founder):
         text: str = Field(min_length=1, max_length=1400)
         business_id: str = Field(min_length=1, max_length=40)
         assisted: bool = False
+        chatgpt: bool = False
         paced: bool = False
         public_goal: str = Field(default="", max_length=500)
         photo: str | None = Field(default=None, max_length=4100000)
@@ -626,12 +629,16 @@ def install(router, rt, founder):
         check(owner, body.business_id)
         try:
             order = parse(body.text)
-            if body.assisted and rt.models.provider.name == "scripted":
+            if body.chatgpt and not {"post", "email"}.intersection(order["steps"]):
+                raise ValueError("ChatGPT plan usage is available for public drafts only.")
+            if body.chatgpt and (not body.assisted or rt.chatgpt is None):
+                raise ValueError("Connect ChatGPT in the desktop office first.")
+            if body.assisted and not body.chatgpt and rt.models.provider.name == "scripted":
                 raise ValueError(
                     "Configure a model provider before enabling AI drafts."
                 )
             order.update(
-                assisted=body.assisted, paced=body.paced, public_goal=body.public_goal
+                assisted=body.assisted, chatgpt=body.chatgpt, paced=body.paced, public_goal=body.public_goal
             )
             if body.photo:
                 if "post" not in order["steps"]:
@@ -662,6 +669,7 @@ def install(router, rt, founder):
             "boxes": service.board(owner, business_id),
             "runs": runs,
             "provider": rt.models.provider.name,
+            "chatgpt": rt.chatgpt is not None,
             "operator": rt.config.code_allowed(owner),
             "daily_limit": rt.daily_tokens,
             "workspace": rt.hub.root.name

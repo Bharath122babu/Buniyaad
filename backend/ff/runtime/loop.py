@@ -470,6 +470,10 @@ class AgentLoop:
                     tools: list[dict[str, Any]]) -> ChatResult | None:
         """Charge, call, refund. None when the task ended (budget, model failure)."""
         rt = self.rt
+        use_plan = row.brief.get("chatgpt") and row.brief.get("skill") in ("post", "email")
+        if use_plan and rt.chatgpt is None:
+            self._finish(row, caller, "failed", None, "Reconnect ChatGPT in the desktop office.")
+            return None
         settings = rt.models.settings
         estimate = estimate_tokens(json.dumps([messages, tools], ensure_ascii=False, default=str))
         upper = estimate + settings.max_tokens
@@ -491,8 +495,12 @@ class AgentLoop:
         def recovered(info: dict[str, Any]) -> None:
             rt.event(row, "recovery", info)
         try:
-            result = rt.models.complete(agent=row.agent, tier=row.tier, messages=messages, tools=tools,
-                                        max_tokens=settings.max_tokens, on_retry=retried, on_recovery=recovered)
+            if use_plan:
+                result = rt.chatgpt.complete(agent=row.agent, tier=row.tier, messages=messages,
+                                            tools=tools, max_tokens=settings.max_tokens)
+            else:
+                result = rt.models.complete(agent=row.agent, tier=row.tier, messages=messages, tools=tools,
+                                            max_tokens=settings.max_tokens, on_retry=retried, on_recovery=recovered)
         except ContextOverflow:
             rt.kernel.tasks.refund(row.task_id, tokens=upper)
             raise
@@ -514,7 +522,9 @@ class AgentLoop:
             rt.kernel.tasks.charge(row.task_id, wall_seconds=time.monotonic() - started)
         except (BudgetExceeded, TaskStateError):
             pass   # what was used is recorded up to the limit; the next charge refuses
-        rt.event(row, "model_called", {"ok": True, "tier": row.tier, "model": rt.models.model_name(row.tier),
+        rt.event(row, "model_called", {"ok": True, "tier": row.tier,
+                                       "model": rt.chatgpt.name if use_plan else rt.models.model_name(row.tier),
+                                       "estimated_usage": bool(use_plan),
                                        "tokens_in": result.tokens_in, "tokens_out": result.tokens_out,
                                        "cached_tokens": result.cached_tokens, "tool_calls": len(result.tool_calls),
                                        "step": row.steps + 1, "tools_offered": len(tools)})

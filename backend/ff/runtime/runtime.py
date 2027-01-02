@@ -142,6 +142,12 @@ class Runtime:
         self.settings = settings or ModelSettings.from_env(e)
         self.models = ModelClient(provider or build_provider(self.config, self.settings), self.settings,
                                   **build_recovery(self.config, e))
+        self.chatgpt = None
+        if port := e.get("FF_CHATGPT_PORT"):
+            from ..providers.chatgpt import ChatGPTDrafts
+            secret = os.environ.pop("FF_CHATGPT_SECRET", None) if e is os.environ else e.get("FF_CHATGPT_SECRET")
+            if secret:
+                self.chatgpt = ChatGPTDrafts(port, secret)
         self.router = Router(self, e)
         self.goals = Goals(self, e)
         self.office = Office(self, e)

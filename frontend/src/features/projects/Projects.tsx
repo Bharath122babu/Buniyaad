@@ -22,6 +22,9 @@ type Job = { who: string; folder: string; tool: string; prompt: string };
 declare global {
   interface Window {
     astra?: {
+      chatgpt: (action: "status" | "login" | "disconnect" | "usage") => Promise<{
+        connected: boolean; allowed: boolean; model?: string; account?: string;
+      }>;
       outputs: (dir: string) => Promise<Doc[]>;
       pick: (name?: string) => Promise<string | null>;
       run: (job: Job) => Promise<string>;
